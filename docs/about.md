@@ -1,14 +1,14 @@
 # About
 
-Kerko was inspired by prior work accomplished by [Whisky Echo
-Bravo][Whisky_Echo_Bravo] on two projects:
+Kerko was inspired by prior work that [Whisky Echo Bravo][Whisky_Echo_Bravo] did
+on two projects:
 
 - [Bibliographie sur l’histoire de
   Montréal](https://bibliographies.uqam.ca/bhm/), developed in 2014 by David
   Lesieur and Patrick Fournier, of Whisky Echo Bravo, for the [Laboratoire
   d'histoire et de patrimoine de Montréal](https://lhpm.uqam.ca/) (Université du
-  Québec à Montréal, Canada). The original custom application got a few minor
-  updates over time, and was eventually replaced with Kerko in 2024.
+  Québec à Montréal, Canada). The original custom application received a few
+  minor updates over time and was eventually replaced with Kerko in 2024.
 - [Bibliography on English-speaking Quebec](http://quescren.concordia.ca/),
   developed in 2017 by David Lesieur, for the [Quebec English-Speaking
   Communities Research Network
@@ -29,8 +29,8 @@ initial development was made possible through the following project:
   (EBSI)](https://ebsi.umontreal.ca/) (Université de Montréal, Canada).
 
 Since then, Kerko has continued to evolve, thanks to work by [Whisky Echo
-Bravo][Whisky_Echo_Bravo] and other contributors, often through funding provided
-by organizations needing new features or customizations of Kerko.
+Bravo][Whisky_Echo_Bravo] and other contributors, often with funding by
+organizations that need new features or customizations.
 
 ## Design choices
 
@@ -44,8 +44,7 @@ far:
   Kerko and should be left to the applications to implement.
 - Use a lightweight framework to avoid carrying many features that are not
   needed by Kerko (Flask was selected for this reason).
-- Use pure Python dependencies to keep installation and deployment simple (Hence
-  the use of Whoosh for search, for example, instead of Elasticsearch or Solr).
+- Use pure-Python dependencies to keep installation and deployment simple.
 - Use a classic server-side rendering architecture. Keep it simple and avoid
   asset management when possible.
 
@@ -58,8 +57,7 @@ Zotero](http://ideophone.org/zotero-etymology/)).
 
 The name _Kerko_ is a nod to Zotero as it takes a similar etymological route: it
 derives from the Albanian word _kërkoj_, which means "to ask, to request, to
-seek, to look for, to demand, to search" and seems fit to describe a search
-tool.
+seek, to look for, to demand, to search" and seems fitting for a search tool.
 
 
 [Whisky_Echo_Bravo]: https://whiskyechobravo.com/

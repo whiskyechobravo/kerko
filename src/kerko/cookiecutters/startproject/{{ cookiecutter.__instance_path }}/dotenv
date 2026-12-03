@@ -1,0 +1,6 @@
+# This file contains private or host-specific environment variables.
+# Do NOT put this file under version control.
+
+# The instance path is where Kerko may find configuration and data files.
+# This MUST be specified as an absolute path.
+KERKO_INSTANCE_PATH="{{ cookiecutter.__instance_path }}"

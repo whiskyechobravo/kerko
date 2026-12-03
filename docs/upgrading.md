@@ -1,75 +1,72 @@
 # How to upgrade
 
-**Before attempting any upgrade**, it is highly recommended that you do a backup
-of all of your code, configuration files, data files, and Python virtual
+**Before attempting any upgrade**, it is highly recommended that you make a
+backup of all your code, configuration files, data files, and Python virtual
 environment.
 
 ## From 1.3.x to 1.4.x
 
-### KerkoApp
+Kerko 1.4.x now provides a built-in application that replaces KerkoApp. If your
+version of KerkoApp works with Kerko 1.3.x, then it should work with Kerko 1.4.x
+as well, but using a separate app like that is now deprecated and no longer
+documented.
 
-The instructions below make the assumption that you have cloned KerkoApp from
-its Git repository.
+Steps for replacing KerkoApp with the new built-in application:
 
-- Go to your KerkoApp directory.
-- Activate your Python [virtual environment][venv].
-- Clean your existing cache and search index:
+1. Create a new instance folder for your project (hereafter referred to as
+   `instance`).
+2. Copy all configuration files from your existing KerkoApp folder to
+   `instance/`. This includes `config.toml`, `instance.toml`, `.secrets.toml`,
+   `.flaskenv`, `.env`, as well as any other relevant configuration file.
+3. In `instance/.env`, change all occurrences of `KERKOAPP_` to `KERKO_`.
+4. In `instance/.env`, set the
+   [`KERKO_INSTANCE_PATH`](config-params.md#instance_path) environment variable
+   to the absolute path to the new `instance` folder.
+5. If you have custom templates, copy them to `instance/templates`, preserving
+   the subdirectory structure. For example, template
+   `kerkoapp/templates/kerko/search.html.jinja2` would be copied to
+   `instance/templates/kerko/search.html.jinja2`.
+6. If you have custom static assets (CSS, JavaScript, images, or fonts), copy
+   them to locations served by your HTTP server.
+7. Move your existing Python [virtual environment][venv] out of the way, create
+   a fresh one with the same name, activate it, and install Kerko. Replace
+   `1.4.x` with the desired version:
 
-    ```
-    flask kerko clean cache && flask kerko clean index
-    ```
-
-- Get the desired version of KerkoApp. You may check the list of [available
-  versions][KerkoApp versions]. To retrieve version 1.4.0, use the command
-  below:
-
-    ```
-    git fetch && git checkout 1.4.0
-    ```
-
-- Install Python dependencies:
-
-    ```
-    pip install --force-reinstall -r requirements/run.txt
-    ```
-
-- Synchronize from Zotero:
-
-    ```
-    flask kerko sync
+    ```bash
+    pip install kerko==1.4.x
     ```
 
-- Restart the application.
-- If you have created shell scripts that use Kerko commands, check the
-  [changelog](changelog.md) for commands that have been removed. Adapt your
-  scripts accordingly.
+8. If your version of KerkoApp incorporates custom Python code, migrate that
+   code to a [custom plugin](customizing.md#plugins) and use `pip` (or a
+   compatible installer) to install the plugin in your virtual environment.
+9. With the Python virtual environment active, go to the `instance` directory
+   and synchronize your Zotero library:
 
-
-### Custom applications
-
-The following changes are relevant if you have a custom application:
-
-- If you wish to enable Kerko's plugin system, insert the following code in your
-  application factory, where `app` is the `Flask` object:
-
-    ```python
-    from kerko.hooks import PluginManager
-
-    # Initialize and register the plugin manager extension.
-    plugin_manager = PluginManager()
-    plugin_manager.init_app(app)
+    ```bash
+    kerko sync
     ```
 
-- Refer to the [changelog](changelog.md) for API changes that may affect your
-  custom code.
+10. If you have created shell scripts that invoke Kerko commands, check the
+    [changelog](changelog.md). Some rarely used commands or command parameters
+    have been removed. Replace `flask kerko` commands with `kerko` commands.
+    Make sure these run within the virtual environment and that they can locate
+    the instance folder. See [Command line interface
+    (CLI)](synchronization.md#command-line-interface-cli) for details.
+11. Edit the WSGI server parameters to invoke Kerko's built-in application at
+    `kerko.app.wsgi:app` (formerly, the typical value was `wsgi:app`). Also
+    ensure that the application uses the new `instance` folder as its working
+    directory.
+12. Edit the cron task to run `kerko sync` with the new `instance` folder as its
+    working directory, or use the `--instance-path` argument.
+13. Start the new application.
 
 
 ## From 1.2.x to 1.3.x
 
 ### KerkoApp
 
-The instructions below make the assumption that you have cloned KerkoApp from
-its Git repository.
+The instructions below assume that you have cloned KerkoApp from its Git
+repository.
 
 - Go to your KerkoApp directory.
 - Get the desired version of KerkoApp. You may check the list of [available
@@ -94,8 +91,8 @@ its Git repository.
 
 ### KerkoApp
 
-The instructions below make the assumption that you have cloned KerkoApp from
-its Git repository.
+The instructions below assume that you have cloned KerkoApp from its Git
+repository.
 
 - Go to your KerkoApp directory.
 - Get the desired version of KerkoApp. You may check the list of [available
@@ -120,8 +117,8 @@ its Git repository.
 
 ### KerkoApp
 
-The instructions below make the assumption that you have cloned KerkoApp from
-its Git repository.
+The instructions below assume that you have cloned KerkoApp from its Git
+repository.
 
 - Go to your KerkoApp directory.
 - Get the desired version of KerkoApp. You may check the list of [available
@@ -172,14 +169,13 @@ If you have a custom application, the following changes will need to be applied:
 
 ## From 0.9 to 1.0.x
 
-Version 1.0.x brings significant changes on how Kerko can be configured. Before
-you attempt an upgrade, reading [Configuration basics](config-basics.md) is a
-must.
+Version 1.0.x brings significant changes to how Kerko is configured. Before
+upgrading, read [Configuration basics](config-basics.md).
 
 ### KerkoApp
 
-The instructions below make the assumption that you have cloned KerkoApp from
-its Git repository.
+The instructions below assume that you have cloned KerkoApp from its Git
+repository.
 
 - Go to your KerkoApp directory.
 - Rename the default branch of your local KerkoApp repository:
@@ -359,9 +355,7 @@ The following views have been renamed. Occurrences of these in your templates (p
 
 Configuration initialization and loading has greatly changed. If you have a
 custom application, it will need to be adapted even if you do not plan to use
-TOML files. See [Creating a custom
-application](getting-started.md#creating-a-custom-application) for a working
-example, and refer to the [changelog](changelog.md) for other breaking changes.
+TOML files. Refer to the [changelog](changelog.md) for breaking changes.
 
 
 [KerkoApp versions]: https://github.com/whiskyechobravo/kerkoapp/tags

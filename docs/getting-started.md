@@ -1,433 +1,127 @@
 # Getting started
 
-For getting started with Kerko, we recommend that you use [KerkoApp]. However,
-if KerkoApp is not suited to your use case, we also have instructions for
-[creating a custom application](#creating-a-custom-application).
+To install [Kerko], choose either a standard or a Docker installation. Just go
+with the option you feel most comfortable with.
+
+Before proceeding, make sure you know:
+
+- Which Zotero library you want Kerko to connect to.
+- Whether that is a personal library or a group library.
+- The identifier of that library. [How to find
+  it](config-params.md#zotero_library_id).
+- The API key that Kerko should use to connect to zotero.org. [How to create
+  one](config-params.md#zotero_api_key).
+- The CSL style that Kerko should use for formatting references. [How to
+  identify one](config-params.md#csl_style).
 
 
-## Getting started with KerkoApp
+## Standard installation
 
-To install KerkoApp, you may choose between a "standard" installation and a
-Docker installation. Just go with the option you feel most comfortable with. If
-you don't know Docker, you should be fine with the standard installation. But if
-you prefer to keep your distance from Python-related stuff, perhaps the Docker
-installation will suit you best.
+This procedure requires that you have [Python] and [pip] on your computer.
 
-
-### Standard installation
-
-This procedure requires that you have [Python], [pip], and [Git] installed on
-your computer.
-
-1. The first step is to install the desired version of KerkoApp. You may check
-   the list of [available versions][KerkoApp versions], but make sure to choose
-   one that matches the documentation version you are currently reading! For
-   version 1.0.0, for example, replace `VERSION` with `1.0.0` in the commands
-   below:
-
-    === "POSIX"
-        ```bash
-        git clone --branch VERSION https://github.com/whiskyechobravo/kerkoapp.git
-        cd kerkoapp
-        python -m venv venv
-        source venv/bin/activate
-        pip install -r requirements/run.txt
-        ```
-
-    === "Windows"
-        ```
-        git clone --branch VERSION https://github.com/whiskyechobravo/kerkoapp.git
-        cd kerkoapp
-        python -m venv venv
-        venv\Scripts\activate.bat
-        pip install -r requirements\run.txt
-        ```
-
-    This will install all packages required by Kerko and KerkoApp within a
-    [virtual environment][venv].
-
-2. Copy the `sample.secrets.toml` file to `.secrets.toml` in the same directory.
-   Open `.secrets.toml` in a text editor to assign proper values to the
-   parameters outlined below:
-
-    - `SECRET_KEY`: This parameter is required for generating secure tokens in
-      web forms. It should have a hard to guess value, and should really remain
-      secret. For this reason, never add your `.secrets.toml` file to a code
-      repository.
-    - `ZOTERO_API_KEY`: Your Zotero API key. [See API key creation
-      instructions](config-params.md#zotero_api_key).
-
-3. Copy the `sample.config.toml` file to `config.toml` in the same directory.
-   Open `config.toml` in a text editor to assign proper values to the parameters
-   outlined below:
-
-    - `ZOTERO_LIBRARY_ID`: The identifier of the Zotero library to get
-      data from. For a personal library the value is your _userID_, as found on
-      https://www.zotero.org/settings/keys (you must be logged-in). For a group
-      library this value is the _groupID_ of the library, as found in the URL of
-      the library (e.g., the _groupID_ of the library at
-      https://www.zotero.org/groups/2348869/kerko_demo is `"2348869"`).
-    - `ZOTERO_LIBRARY_TYPE`: The type of library to get data from,
-      either `"user"` for a personal library, or `"group"` for a group library.
-
-    You do not need to edit other parameters at this point, but later on
-    `config.toml` is where your configuration changes will take place.
-
-4. Have KerkoApp synchronize your data from zotero.org:
+1. Create a Python [virtual environment][venv] for holding Kerko and other
+   required Python packages. The following command will create a folder called
+   `venv` in your current working directory.
 
     ```bash
-    flask --debug kerko sync
+    python3 -m venv venv
     ```
 
-    If you have a large Zotero library and/or large file attachments, that
-    command may take a while to complete. Wait until the command finishes. In
-    production use, this command is usually added to the crontab file for regular
+2. Activate your new virtual environment.
+
+    ```bash
+    source venv/bin/activate
+    ```
+
+3. Install Kerko.
+
+    ```bash
+    pip install kerko[wizard]
+    ```
+
+    This will install the latest version of Kerko. To install version `x.y.z`
+    instead of the latest, use:
+
+    ```bash
+    pip install kerko[wizard]==x.y.z
+    ```
+
+    The `[wizard]` part tells `pip` to also install extras that provide the
+    command you will use next.
+
+4. Generate an initial configuration for Kerko. The following command will ask
+   you a few questions and then create a folder named `my_bibliography` in your
+   current working directory.
+
+    ```bash
+    kerko startproject my_bibliography
+    ```
+
+    This new folder is your **instance folder**. By default, that is where Kerko
+    will locate configuration and data files.
+
+5. Go to your instance folder and ask Kerko to synchronize your data from
+   zotero.org:
+
+    ```bash
+    cd my_bibliography
+    kerko sync
+    ```
+
+    The first synchronization may take less than a minute for a small library or
+    an hour or more for a large one. Because Zotero throttles API requests to
+    prevent its servers from being overloaded, the process may sometimes appear
+    to stall, but be patient and Kerko should eventually finish synchronization.
+
+    Subsequent synchronizations are usually much faster because Kerko processes
+    only items that are new, modified, or deleted.
+
+    In production, this command is usually added to the crontab file for regular
     execution.
 
-    The `--debug` switch is optional and causes additional messages to be
-    displayed during the process. In general this option can be omitted, but it
-    can be useful if you wish to get a better idea of what's happening.
-
-    To list all commands provided by Kerko:
+6. Run the Kerko web application:
 
     ```bash
-    flask kerko --help
+    kerko run
     ```
 
-5. Run KerkoApp:
+7. Open <http://localhost:5000/> in your browser and explore the bibliography!
+
+    Press ++ctrl+c++ in the terminal to stop the application.
+
+    The configuration generated with `startproject` is minimal. Check the
+    documentation, especially the sections on synchronization and configuration,
+    to learn how to make the most of Zotero and Kerko. Don't miss the guide on
+    using Zotero collections to drive a powerful faceted search interface!
+
+!!! info "Running Kerko"
+
+    To launch Kerko again in a future session, you will have to go to your Kerko
+    instance folder and reactivate the virtual environment. The command sequence
+    should look like:
 
     ```bash
-    flask --debug run
+    cd my_bibliography
+    source ../venv/bin/activate
+    kerko run
     ```
-
-6. Open <http://localhost:5000/> in your browser and explore the bibliography!
-
-!!! info "Running your installed application"
-
-    To launch the application again in a future session, make sure to reactivate the
-    virtual environment first. The command sequence should look like:
-
-    === "POSIX"
-        ```bash
-        cd kerkoapp
-        source venv/bin/activate
-        flask --debug run
-        ```
-
-    === "Windows"
-        ```
-        cd kerkoapp
-        venv\Scripts\activate.bat
-        flask --debug run
-        ```
 
 !!! warning "Not suitable for production"
 
-    The above procedure relies on Flask's built-in server, which is not
-    suitable for production. For production use, you should consider better
-    options such as the [WSGI servers suggested in the Flask
-    documentation][Flask production].
+    The `kerko run` command relies on Flask's built-in web server, which is not
+    suitable for production. In production, run Kerko with a robust WSGI server,
+    such as those recommended in the [Flask documentation][Flask production].
 
 
-### Docker installation
+## Docker installation
 
-This procedure requires that [Docker Engine] is installed on your computer.
+**The Docker installation procedure has not been updated for this version.**
 
-1. Copy the `Makefile`, `sample.secrets.toml`, and `sample.config.toml` files
-   from the last released version of [KerkoApp] to an empty directory on your
-   computer. For example, if the latest release of KerkoApp is 1.3.0, you may
-   take the files from <https://github.com/whiskyechobravo/kerkoapp/tree/1.3.0>.
 
-2. Under that directory, create a subdirectory named `instance`. This is where
-   you will put your configuration files, and where Kerko will save its data.
-
-3. Copy `sample.secrets.toml` as `.secrets.toml` into the `instance`
-   subdirectory. Open `instance/.secrets.toml` in a text editor to assign proper
-   values to the configuration parameters outlined below:
-
-    - `SECRET_KEY`: This parameter is required for generating secure tokens in
-      web forms. It should have a hard to guess value, and should really remain
-      secret. For this reason, never add your `.secrets.toml` file to a code
-      repository.
-    - `ZOTERO_API_KEY`: Your Zotero API key. [See API key creation
-      instructions](config-params.md#zotero_api_key).
-
-4. Copy `sample.config.toml` as `config.toml` into the `instance` subdirectory.
-   Open `instance/config.toml` in a text editor to assign proper values to the
-   configuration parameters outlined below:
-
-    - `ZOTERO_LIBRARY_ID`: The identifier of the Zotero library to get
-      data from. For a personal library the value is your _userID_, as found on
-      https://www.zotero.org/settings/keys (you must be logged-in). For a group
-      library this value is the _groupID_ of the library, as found in the URL of
-      the library (e.g., the _groupID_ of the library at
-      https://www.zotero.org/groups/2348869/kerko_demo is `"2348869"`).
-    - `ZOTERO_LIBRARY_TYPE`: The type of library to get data from,
-      either `"user"` for a personal library, or `"group"` for a group library.
-
-    It should not be necessary to change other settings at this point. You can
-    always come back later to this file in order to configure KerkoApp to your
-    liking. For now, we suggest that you proceed to the next step and get it
-    running.
-
-5. From the directory that contains the `Makefile` created at step 1, run
-   KerkoApp:
-
-    ```bash
-    make docker-kerko-run
-    ```
-
-    This command will do many things:
-
-    - Download and install the latest KerkoApp Docker image from DockerHub.
-    - Run the Docker container to have KerkoApp synchronize your data from
-      zotero.org.
-    - Run the Docker container to launch the KerkoApp server.
-
-    If this process fails, check the error messages, correct your
-    `.secrets.toml` and `config.toml` files, and then retry the `make
-    docker-kerko-run` command. If all goes well, you will only have to wait a
-    bit until the data synchronization process finishes. This can take a long
-    time if you have a large Zotero library.
-
-    After synchronization completes, KerkoApp will launch and wait for HTTP
-    requests. When you see the following message in the terminal, proceed to the
-    next step:
-
-    ```
-    [INFO] Listening at: http://0.0.0.0:80
-    ```
-
-6. Open <http://localhost:8080/> in your browser and explore your bibliography!
-
-To stop the KerkoApp server, press ++ctrl+c++ in the terminal where the
-container is running.
-
-The next time you execute `make docker-kerko-run`, Docker will find that the
-image has been already been downloaded and the data synchronized, and thus it
-will just launch the server.
-
-!!! tip "Using the Kerko command line interface (CLI) with Docker"
-
-    To use Kerko's command line interface, enter this command from the
-    directory that contains the `Makefile`:
-
-    ```bash
-    make docker-shell
-    ```
-
-    This will start an interactive shell within the Docker container. From
-    there, you may run Kerko commands to clean Kerko's data, to synchronize
-    from zotero.org, or to check Kerko's configuration. The command below lists
-    all the commands provided by Kerko:
-
-    ```bash
-    flask kerko --help
-    ```
-
-    To exit the interactive shell, enter `exit` or press ++ctrl+d++ at the
-    command prompt.
-
-!!! tip "Customizing the Docker image"
-
-    The `Makefile` shows a way of building and interacting with a dockerized
-    KerkoApp. However, there is no single way to setting up Docker containers.
-
-    For full documentation on how to run Docker containers, including port
-    mapping and volume binding, see the [Docker documentation].
-
-
-## Creating a custom application
-
-This section should help you understand the minimal steps required for setting
-up Kerko within a custom Flask application.
-
-!!! tip
-
-    For a ready-to-use standalone application, you will be better off using
-    [KerkoApp](#getting-started-with-kerkoapp) instead.
-
-Some familiarity with [Flask] should help you make more sense of the
-instructions, but should not be absolutely necessary for getting them to work.
-Let's now build a minimal app:
-
-1. Create an empty directory `myapp` where your application reside.
-
-2. Install Kerko in a new [virtual environment][venv]:
-
-    === "POSIX"
-        ```bash
-        cd myapp
-        python -m venv venv
-        source venv/bin/activate
-        pip install kerko
-        ```
-
-    === "Windows"
-        ```
-        cd myapp
-        python -m venv venv
-        venv\Scripts\activate.bat
-        pip install kerko
-        ```
-
-3. In the `myapp` directory, create a file named `.env`, where parameters
-   required by Kerko will be configured, with content such as the example below:
-
-    ```sh
-    MYAPP_SECRET_KEY="your-random-secret-key"
-    MYAPP_ZOTERO_API_KEY="xxxxxxxxxxxxxxxxxxxxxxxx"
-    MYAPP_ZOTERO_LIBRARY_ID="9999999"
-    MYAPP_ZOTERO_LIBRARY_TYPE="group"
-    ```
-
-    Replace each value with a proper one. The meaning of each parameter is
-    outlined below:
-
-    - `MYAPP_SECRET_KEY`: This parameter is required for generating secure
-      tokens in web forms. It should have a hard to guess value, and should
-      really remain secret. For this reason, never add your `.env` file to a
-      code repository.
-    - `MYAPP_ZOTERO_API_KEY`: Your Zotero API key. [See API key creation
-      instructions](config-params.md#zotero_api_key).
-    - `MYAPP_ZOTERO_LIBRARY_ID`: The identifier of the Zotero library to get
-      data from. For a personal library the value is your _userID_, as found on
-      https://www.zotero.org/settings/keys (you must be logged-in). For a group
-      library this value is the _groupID_ of the library, as found in the URL of
-      the library (e.g., the _groupID_ of the library at
-      https://www.zotero.org/groups/2348869/kerko_demo is `"2348869"`).
-    - `MYAPP_ZOTERO_LIBRARY_TYPE`: The type of library to get data from,
-      either `"user"` for a personal library, or `"group"` for a group library.
-
-    A `.env` file is a good place to store an application's secrets. It is good
-    practice to keep this file only on the machine where the application is
-    hosted, and to never push it to a code repository.
-
-4. Create a file named `wsgi.py` with the following content:
-
-    ```python title="wsgi.py" linenums="1"
-    import kerko
-    from flask import Flask
-    from flask_babel import Babel
-    from flask_bootstrap import Bootstrap4
-    from kerko.composer import Composer
-    from kerko.config_helpers import config_set, config_update, parse_config
-    from kerko.hooks import PluginManager
-
-    app = Flask(__name__)
-    ```
-
-    The above imports required modules and creates the Flask application object
-    (`app`). Then, load the default Kerko configuration, and update it from
-    values set in `.env`:
-
-    ```python title="wsgi.py" linenums="11"
-    # Initialize app configuration with Kerko's defaults.
-    config_update(app.config, kerko.DEFAULTS)
-
-    # Update app configuration from environment variables.
-    app.config.from_prefixed_env(prefix="MYAPP")
-    ```
-
-    Next, adjust general application parameters to your liking. For example, we
-    can use the `config_set` function to set the main title of the web
-    application to `"My App"`. This function can be called each time you wish to
-    set a [configuration option](config-basics.md).
-
-    ```python title="wsgi.py" linenums="17"
-    # Make changes to the Kerko configuration here, if desired.
-    config_set(app.config, "kerko.meta.title", "My App")
-    ```
-
-    Next, have Kerko parse and validate the configuration. Then create the
-    `kerko_composer` object, which provides key elements needed by Kerko such as
-    the fields to display and search, and the facets made available for
-    filtering:
-
-    ```python title="wsgi.py" linenums="20"
-    # Validate configuration and save its parsed version.
-    parse_config(app.config)
-
-    # Initialize the Composer object.
-    app.config["kerko_composer"] = Composer(app.config)
-
-    # Make changes to the Kerko composer object here, if desired.
-    ```
-
-    Using methods of the `Composer` class, your application could alter the
-    `kerko_composer` object if needed, to add, remove or alter fields, facets,
-    sort options, search scopes, record download formats, or badges.
-
-    Finally, initialize extensions required by Kerko (see the respective
-    documentations of [Flask-Babel][Flask-Babel documentation] and
-    [Bootstrap-Flask][Bootstrap-Flask documentation] for more details).
-    Adding the `PluginManager` is actually optional, but allows plugins to
-    extend Kerko. Then register the Kerko blueprint with the application object:
-
-    ```python title="wsgi.py" linenums="28"
-    babel = Babel(app)
-    bootstrap = Bootstrap4(app)
-    plugin_manager = PluginManager(app)
-
-    app.register_blueprint(kerko.make_blueprint(), url_prefix="/bibliography")
-    ```
-
-    The `url_prefix` argument given above defines the base path for every URL
-    provided by Kerko.
-
-    !!! note
-
-        The full code example is available [on GitHub][KerkoStart].
-
-5. In the same directory as `wsgi.py` with your virtual environment active, run
-   the following shell commands:
-
-    ```bash
-    flask --debug kerko sync
-    ```
-
-    If you have a large Zotero library and/or large file attachments, that
-    command may take a while to complete. Wait until the command finishes. In
-    production use, this command is usually added to the crontab file for regular
-    execution.
-
-    The `--debug` switch is optional. If you use it, some messages will give you
-    an idea of the sync process' progress. If you omit it, the command will run
-    silently unless there are warnings or errors.
-
-    To list all commands provided by Kerko:
-
-    ```bash
-    flask kerko --help
-    ```
-
-6.  Run your application:
-
-    ```bash
-    flask --debug run
-    ```
-
-7. Open <http://127.0.0.1:5000/bibliography/> in your browser and explore the
-   bibliography!
-
-You have just built a really minimal application for Kerko. However, if you are
-looking at developing a custom Kerko application, we recommend that you still
-look at [KerkoApp] for a more advanced starting point. While still small,
-KerkoApp adds some structure as well as features such as TOML configuration
-files, translations loading, a syslog logging handler, and error pages.
-
-
-[Bootstrap-Flask documentation]: https://bootstrap-flask.readthedocs.io/en/latest/basic.html
 [Docker documentation]: https://docs.docker.com/
 [Docker Engine]: https://docs.docker.com/engine/
-[Flask production]: https://flask.palletsprojects.com/en/latest/deploying/
-[Flask-Babel documentation]: https://python-babel.github.io/flask-babel/
-[Flask]: https://pypi.org/project/Flask/
-[Git]: https://git-scm.com/
+[Flask production]: https://flask.palletsprojects.com/en/stable/deploying/
 [Kerko]: https://github.com/whiskyechobravo/kerko
-[KerkoApp]: https://github.com/whiskyechobravo/kerkoapp
-[KerkoApp versions]: https://github.com/whiskyechobravo/kerkoapp/tags
-[KerkoStart]: https://github.com/whiskyechobravo/kerkostart
 [pip]: https://pip.pypa.io/
 [Python]: https://www.python.org/
-[venv]: https://docs.python.org/3.11/tutorial/venv.html
+[venv]: https://docs.python.org/3.15/tutorial/venv.html

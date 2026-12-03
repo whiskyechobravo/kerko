@@ -7,298 +7,393 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kerko 0.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-08 23:17+0200\n"
+"POT-Creation-Date: 2026-11-30 00:43-0500\n"
 "PO-Revision-Date: 2020-08-08 23:17+0200\n"
 "Last-Translator: Sven Rothe <mmoole@gmail.com>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.8.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: kerko/codecs.py:92
+#: src/kerko/codecs.py:91
 msgid "yes"
 msgstr "ja"
 
-#: kerko/codecs.py:92
+#: src/kerko/codecs.py:91
 msgid "no"
 msgstr "nein"
 
-#: kerko/codecs.py:215
+#: src/kerko/codecs.py:211
+#, python-brace-format
 msgid "In {}"
 msgstr "In {}"
 
-#: kerko/codecs.py:216
+#: src/kerko/codecs.py:212
+#, python-brace-format
 msgid "Between {} and {}"
 msgstr "Zwischen {} und {}"
 
-#: kerko/composer.py:197
-msgid "In any field"
-msgstr "In allen Feldern"
-
-#: kerko/composer.py:198
-msgid "Any field"
-msgstr "Alle Felder"
-
-#: kerko/composer.py:200
-msgid ""
-"Finds entries where any of the available fields contains your keywords. "
-"This is the default option."
+#: src/kerko/composer.py:104 src/kerko/composer.py:112
+msgid "Everywhere"
 msgstr ""
-"Findet Einträge bei denen irgendeines der verfügbaren Felder Ihre Suchbegriffe enthält. "
-"Dies ist die Standardeinstellung."
 
-#: kerko/composer.py:210
-msgid "In authors/contributors"
+#: src/kerko/composer.py:105 src/kerko/composer.py:113
+#, fuzzy
+msgid "In authors or contributors"
 msgstr "In Autoren/Mitwirkende"
 
-#: kerko/composer.py:211
-msgid "Author or contributor"
-msgstr "Autor oder Mitwirkende"
-
-#: kerko/composer.py:213
-msgid ""
-"Finds entries where any of its authors' or contributors' names contains "
-"your keywords."
-msgstr ""
-"Findet Einträge, bei denen der Name eines ihrer Autoren oder Mitwirkenden "
-"ihre Suchbegriffe enthält."
-
-#: kerko/composer.py:223
+#: src/kerko/composer.py:106 src/kerko/composer.py:114
 msgid "In titles"
 msgstr "In Titeln"
 
-#: kerko/composer.py:224
-msgid "Title"
-msgstr "Titel"
-
-#: kerko/composer.py:226
-msgid "Finds entries whose title contains your keywords."
-msgstr "Findet Einträge, deren Titel Ihre Suchbegriffe enthält."
-
-#: kerko/composer.py:1362
-msgid "Topic"
-msgstr "Thema"
-
-#: kerko/composer.py:1383 kerko/templates/kerko/item.html.jinja2:104
-msgid "Resource type"
-msgstr "Eintragsart"
-
-#: kerko/composer.py:1401
-msgid "Publication year"
+#: src/kerko/composer.py:107 src/kerko/composer.py:115
+#, fuzzy
+msgid "In publication years"
 msgstr "Erscheinungsjahr"
 
-#: kerko/composer.py:1407
-msgid "Unknown"
-msgstr "Unbekannt"
+#: src/kerko/composer.py:108 src/kerko/composer.py:116
+#, fuzzy
+msgid "In all fields"
+msgstr "In allen Feldern"
 
-#: kerko/composer.py:1419
-msgid "Online resource"
-msgstr "Online-Quelle"
+#: src/kerko/composer.py:109 src/kerko/composer.py:117
+#, fuzzy
+msgid "In documents"
+msgstr "Dokument"
 
-#: kerko/composer.py:1450
-msgid "Relevance"
-msgstr "Relevanz"
+#: src/kerko/composer.py:121
+msgid ""
+"Search your keywords in all bibliographic record fields and in the text "
+"content of the available documents."
+msgstr ""
 
-#: kerko/composer.py:1461
-msgid "Newest first"
-msgstr "Neueste zuerst"
+#: src/kerko/composer.py:124
+msgid "Search your keywords in author or contributor names."
+msgstr ""
 
-#: kerko/composer.py:1475
-msgid "Oldest first"
-msgstr "Älteste zuerst"
+#: src/kerko/composer.py:125
+msgid "Search your keywords in titles."
+msgstr ""
 
-#: kerko/composer.py:1488
-msgid "Author A-Z"
-msgstr "Autor A-Z"
+#: src/kerko/composer.py:127
+#, python-format
+msgid ""
+"Search a specific publication year (you may use the "
+"<strong>%(or_op)s</strong> operator with your keywords to find records "
+"having different publication years, e.g., <code>2020 %(or_op)s "
+"2021</code>)."
+msgstr ""
 
-#: kerko/composer.py:1501
-msgid "Author Z-A"
-msgstr "Autor Z-A"
-
-#: kerko/composer.py:1515
-msgid "Title A-Z"
-msgstr "Titel A-Z"
-
-#: kerko/composer.py:1528
-msgid "Title Z-A"
-msgstr "Titel Z-A"
-
-#: kerko/composer.py:1556
-msgid "RIS"
-msgstr "RIS"
-
-#: kerko/composer.py:1557
-msgid "Recommended format for most reference management software"
-msgstr "Empfohlenes Format für die meisten Literaturverwaltungsprogramme"
-
-#: kerko/composer.py:1568
-msgid "BibTeX"
-msgstr "BibTeX"
-
-#: kerko/composer.py:1569
-msgid "Recommended format for BibTeX-specific software"
-msgstr "Empfohlenes Format für BibTeX-fähige software"
-
-#: kerko/query.py:28 kerko/templates/kerko/_search-help.html.jinja2:36
-#: kerko/templates/kerko/_search-help.html.jinja2:41
-msgid "AND"
-msgstr "UND"
-
-#: kerko/query.py:29 kerko/templates/kerko/_search-help.html.jinja2:37
-#: kerko/templates/kerko/_search-help.html.jinja2:41
+#: src/kerko/composer.py:130 src/kerko/searcher.py:109
+#: src/kerko/templates/kerko/_search-help.html.jinja2:38
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
 msgid "OR"
 msgstr "ODER"
 
-#: kerko/query.py:30 kerko/templates/kerko/_search-help.html.jinja2:38
+#: src/kerko/composer.py:132
+msgid "Search your keywords in all bibliographic record fields."
+msgstr ""
+
+#: src/kerko/composer.py:133
+msgid "Search your keywords in the text content of the available documents."
+msgstr ""
+
+#: src/kerko/composer.py:617
+msgid "Topic"
+msgstr "Thema"
+
+#: src/kerko/composer.py:633 src/kerko/templates/kerko/item.html.jinja2:125
+msgid "Resource type"
+msgstr "Eintragsart"
+
+#: src/kerko/composer.py:647
+msgid "Publication year"
+msgstr "Erscheinungsjahr"
+
+#: src/kerko/composer.py:648
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/kerko/composer.py:658
+#, fuzzy
+msgid "Resource language"
+msgstr "Eintragsart"
+
+#: src/kerko/composer.py:670
+msgid "Online resource"
+msgstr "Online-Quelle"
+
+#: src/kerko/composer.py:701
+msgid "Relevance"
+msgstr "Relevanz"
+
+#: src/kerko/composer.py:712
+msgid "Recently added"
+msgstr ""
+
+#: src/kerko/composer.py:732
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+#: src/kerko/composer.py:750
+msgid "Oldest first"
+msgstr "Älteste zuerst"
+
+#: src/kerko/composer.py:763
+msgid "Author A-Z"
+msgstr "Autor A-Z"
+
+#: src/kerko/composer.py:776
+msgid "Author Z-A"
+msgstr "Autor Z-A"
+
+#: src/kerko/composer.py:794
+msgid "Title A-Z"
+msgstr "Titel A-Z"
+
+#: src/kerko/composer.py:807
+msgid "Title Z-A"
+msgstr "Titel Z-A"
+
+#: src/kerko/composer.py:841
+msgid "RIS"
+msgstr "RIS"
+
+#: src/kerko/composer.py:843
+msgid "Recommended format for most reference management software"
+msgstr "Empfohlenes Format für die meisten Literaturverwaltungsprogramme"
+
+#: src/kerko/composer.py:852
+msgid "BibTeX"
+msgstr "BibTeX"
+
+#: src/kerko/composer.py:854
+msgid "Recommended format for BibTeX-specific software"
+msgstr "Empfohlenes Format für BibTeX-fähige software"
+
+#: src/kerko/composer.py:873
+#, fuzzy
+msgid "Cites"
+msgstr "Titel"
+
+#: src/kerko/composer.py:879
+msgid "Cited by"
+msgstr ""
+
+#: src/kerko/composer.py:887
+#, fuzzy
+msgid "Related"
+msgstr "Lesen"
+
+#: src/kerko/searcher.py:108
+#: src/kerko/templates/kerko/_search-help.html.jinja2:37
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
+msgid "AND"
+msgstr "UND"
+
+#: src/kerko/searcher.py:110
+#: src/kerko/templates/kerko/_search-help.html.jinja2:39
 msgid "NOT"
 msgstr "NICHT"
 
-#: kerko/views.py:95
-msgid "Result"
-msgid_plural "Results"
-msgstr[0] "Ergebnis"
-msgstr[1] "Ergebnisse"
-
-#: kerko/templates/kerko/search-item.html.jinja2:14 kerko/views.py:97
-msgid "Full bibliography"
-msgstr "Vollständige Literaturliste"
-
-#: kerko/views.py:99
-msgid "Your search did not match any resources"
-msgstr "Ihre Suche ergab keine Treffer"
-
-#: kerko/views.py:164
-msgid ""
-"The document you have requested has been removed. Please check below for "
-"the latest documents available."
-msgstr ""
-"Das von Ihnen angeforderte Dokument wurde entfernt. Bitte prüfen Sie unten, ob "
-"neuere Dokumente verfügbar sind."
-
-#: kerko/templates/kerko/_breadbox.html.jinja2:15
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:15
+#, python-brace-format
 msgid "Remove the '{}' search term"
 msgstr "Entfernen Sie diesen Suchbegriff '{}'"
 
-#: kerko/templates/kerko/_breadbox.html.jinja2:28
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:28
 msgid "None of your search criteria could be recognized."
 msgstr "Keiner Ihrer Suchkbegriffe konnte erkannt werden."
 
-#: kerko/templates/kerko/_breadbox.html.jinja2:29
-#: kerko/templates/kerko/_search-help.html.jinja2:22
-#: kerko/templates/kerko/search.html.jinja2:35
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:29
+#: src/kerko/templates/kerko/_search-help.html.jinja2:22
+#: src/kerko/templates/kerko/search.html.jinja2:50
 msgid "Reset search"
 msgstr "Suche zurücksetzen"
 
-#: kerko/templates/kerko/_facet_field.html.jinja2:10
+#: src/kerko/templates/kerko/_breadcrumb.html.jinja2:42
+#, fuzzy
+msgid "Breadcrumb"
+msgstr "Dokument lesen"
+
+#: src/kerko/templates/kerko/_collapse.html.jinja2:6
+msgid "Show more"
+msgstr ""
+
+#: src/kerko/templates/kerko/_collapse.html.jinja2:9
+msgid "Show less"
+msgstr ""
+
+#: src/kerko/templates/kerko/_facet_field.html.jinja2:8
+#, python-brace-format
 msgid "Search with the '{}' filter"
 msgstr "Suche mit dem '{}'-Filter"
 
-#: kerko/templates/kerko/_facets.html.jinja2:10
+#: src/kerko/templates/kerko/_facets.html.jinja2:11
+#, python-brace-format
 msgid "Add the '{}' filter"
 msgstr "'{}' als Filter hinzufügen"
 
-#: kerko/templates/kerko/_facets.html.jinja2:11
+#: src/kerko/templates/kerko/_facets.html.jinja2:13
+#, python-brace-format
 msgid "Remove the '{}' filter"
 msgstr "Den Filter nach '{}' entfernen"
 
-#: kerko/templates/kerko/_facets.html.jinja2:79
-msgid "Toggle filters display"
-msgstr "Filteranzeige umschalten"
+#: src/kerko/templates/kerko/_facets.html.jinja2:18
+msgid "Expand subfilters"
+msgstr ""
 
-#: kerko/templates/kerko/_navbar_items.html.jinja2:3
-msgid "Bibliography"
-msgstr "Literaturliste"
+#: src/kerko/templates/kerko/_facets.html.jinja2:20
+msgid "Collapse subfilters"
+msgstr ""
 
-#: kerko/templates/kerko/_pager.html.jinja2:5
+#: src/kerko/templates/kerko/_pager.html.jinja2:5
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:13
+#: src/kerko/templates/kerko/_pager.html.jinja2:13
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 #, python-format
 msgid "Page %(page_num)s"
 msgstr "Seite %(page_num)s"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 msgid "Current page"
 msgstr "Aktuelle Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 msgid "Last page"
 msgstr "Letzte Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:46
+#: src/kerko/templates/kerko/_pager.html.jinja2:46
 msgid "Search results pagination"
 msgstr "Paginierung der Suchergebnisse"
 
-#: kerko/templates/kerko/_pager.html.jinja2:89
+#: src/kerko/templates/kerko/_pager.html.jinja2:89
 #, python-format
 msgid "Page %(current)s of %(total)s"
 msgstr "Seite %(current)s von %(total)s"
 
-#: kerko/templates/kerko/_search-form.html.jinja2:7
+#: src/kerko/templates/kerko/_preferences.html.jinja2:8
+#: src/kerko/templates/kerko/item.html.jinja2:279
+#, fuzzy
+msgid "Preferences"
+msgstr "Relevanz"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:9
+#: src/kerko/templates/kerko/_preferences.html.jinja2:41
+#, fuzzy
+msgid "Close preferences"
+msgstr "Den Bereich <strong>{explore}</strong> schließen"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:22
+#: src/kerko/templates/kerko/_preferences.html.jinja2:32
+#, python-brace-format
+msgid "\"{}\" button"
+msgstr ""
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:22
+#: src/kerko/templates/kerko/_preferences.html.jinja2:24
+#: src/kerko/templates/kerko/item.html.jinja2:111
+msgid "Open in Zotero"
+msgstr ""
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:24
+#, python-brace-format
+msgid ""
+"Show or hide the \"{}\" button on full bibliographic record pages. This "
+"button allows you to open the record in the Zotero application. It might "
+"be useful only if you have the Zotero application installed on your "
+"device, and if you were granted access to the Zotero library that holds "
+"the record."
+msgstr ""
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:32
+#: src/kerko/templates/kerko/_preferences.html.jinja2:34
+#: src/kerko/templates/kerko/item.html.jinja2:116
+msgid "View on zotero.org"
+msgstr ""
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:34
+#, python-brace-format
+msgid ""
+"Show or hide the \"{}\" button on full bibliographic record pages. This "
+"button allows you to view the record on zotero.org. It might be useful "
+"only if you were granted access to the Zotero library that holds the "
+"record."
+msgstr ""
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:41
+#: src/kerko/templates/kerko/_search-help.html.jinja2:74
+#: src/kerko/templates/kerko/search.html.jinja2:203
+msgid "Close"
+msgstr "Schließen"
+
+#: src/kerko/templates/kerko/_search-form.html.jinja2:8
 msgid "Search within results for..."
 msgstr "Suche innerhalb der Ergebnisse nach..."
 
-#: kerko/templates/kerko/_search-form.html.jinja2:7
+#: src/kerko/templates/kerko/_search-form.html.jinja2:8
 msgid "Search for..."
 msgstr "Suche nach..."
 
-#: kerko/templates/kerko/_search-form.html.jinja2:12
+#: src/kerko/templates/kerko/_search-form.html.jinja2:15
 msgid "Search in..."
 msgstr "Suche in..."
 
-#: kerko/templates/kerko/_search-form.html.jinja2:15
-#: kerko/templates/kerko/_search-help.html.jinja2:16
-#: kerko/templates/kerko/_search-help.html.jinja2:17
-#: kerko/templates/kerko/_search-help.html.jinja2:18
-#: kerko/templates/kerko/_search-help.html.jinja2:60
-#: kerko/templates/kerko/search.html.jinja2:17
+#: src/kerko/templates/kerko/_search-form.html.jinja2:19
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#: src/kerko/templates/kerko/_search-help.html.jinja2:18
+#: src/kerko/templates/kerko/_search-help.html.jinja2:67
+#: src/kerko/templates/kerko/search.html.jinja2:30
 msgid "Search"
 msgstr "Suche"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:8
-#: kerko/templates/kerko/search.html.jinja2:22
+#: src/kerko/templates/kerko/_search-help.html.jinja2:8
+#: src/kerko/templates/kerko/search.html.jinja2:37
 msgid "Help"
 msgstr "Hilfe"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:9
-#: kerko/templates/kerko/_search-help.html.jinja2:65
+#: src/kerko/templates/kerko/_search-help.html.jinja2:9
+#: src/kerko/templates/kerko/_search-help.html.jinja2:74
 msgid "Close Help panel"
 msgstr "Hilfe-Panel schließen"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#, python-brace-format
 msgid ""
 "The search interface is made of three sections: <strong>{}</strong>, "
 "<strong>{}</strong>, and <strong>{}</strong>. These are described in "
 "detail below."
 msgstr ""
 "Die Suchoberfläche besteht aus drei Bereichen: <strong>{}</strong>, "
-"<strong>{}</strong>, und <strong>{}</strong>. Diese sind unten "
-"in Einzelheiten beschrieben."
+"<strong>{}</strong>, und <strong>{}</strong>. Diese sind unten in "
+"Einzelheiten beschrieben."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:16
-#: kerko/templates/kerko/_search-help.html.jinja2:17
-#: kerko/templates/kerko/_search-help.html.jinja2:47
-#: kerko/templates/kerko/_search-help.html.jinja2:61
-#: kerko/templates/kerko/search.html.jinja2:28
-#: kerko/templates/kerko/search.html.jinja2:178
-#: kerko/templates/kerko/search.html.jinja2:189
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#: src/kerko/templates/kerko/_search-help.html.jinja2:49
+#: src/kerko/templates/kerko/_search-help.html.jinja2:68
+#: src/kerko/templates/kerko/search.html.jinja2:43
+#: src/kerko/templates/kerko/search.html.jinja2:182
+#: src/kerko/templates/kerko/search.html.jinja2:194
 msgid "Explore"
 msgstr "Erkunden"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:16
-#: kerko/templates/kerko/_search-help.html.jinja2:54
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:57
 msgid "Results"
 msgstr "Ergebnisse"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:17
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#, python-brace-format
 msgid ""
 "You may start searching either from the <strong>{}</strong> section or "
 "from the <strong>{}</strong> section."
@@ -306,71 +401,74 @@ msgstr ""
 "Sie können die Suche entweder aus dem Abschnitt <strong>{}</strong> oder "
 "<strong>{}</strong> beginnen."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:19
+#: src/kerko/templates/kerko/_search-help.html.jinja2:19
 msgid ""
 "This section shows your current search criteria and allows you to submit "
 "keywords to search in the bibliography."
 msgstr ""
-"Dieser Abschnitt zeigt Ihre aktuellen Suchkriterien an und ermöglicht Ihnen "
-"die Eingabe von Suchbegriffen für die Suche in der Literaturdatenbank."
+"Dieser Abschnitt zeigt Ihre aktuellen Suchkriterien an und ermöglicht "
+"Ihnen die Eingabe von Suchbegriffen für die Suche in der "
+"Literaturdatenbank."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:21
+#: src/kerko/templates/kerko/_search-help.html.jinja2:21
 msgid ""
 "Each new submission adds the entered keywords to the list of search "
 "criteria."
-msgstr ""
-"Jede neue Eingabe ergänzt die eingegebenen Begriffe in den "
-"Suchkriterien."
+msgstr "Jede neue Eingabe ergänzt die eingegebenen Begriffe in den Suchkriterien."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:22
+#: src/kerko/templates/kerko/_search-help.html.jinja2:22
+#, python-brace-format
 msgid ""
 "To start a new search instead of adding keywords to the current search, "
 "use the <strong>{}</strong> button, then enter your new keywords."
 msgstr ""
-"Um eine neue Suche zu starten, anstatt weitere Suchbegriffe zur aktuellen "
-"Suche hinzuzufügen, verwenden Sie die Schaltfläche <strong>{}</strong> und "
-"geben Sie dann Ihre neuen Suchbegriffe ein."
+"Um eine neue Suche zu starten, anstatt weitere Suchbegriffe zur aktuellen"
+" Suche hinzuzufügen, verwenden Sie die Schaltfläche <strong>{}</strong> "
+"und geben Sie dann Ihre neuen Suchbegriffe ein."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:23
+#: src/kerko/templates/kerko/_search-help.html.jinja2:23
 msgid ""
 "To replace an already submitted keyword, first remove it by unchecking "
 "its checkbox, then submit a new keyword."
 msgstr ""
-"Um ein bereits eingegebenes Suchwort zu ersetzen, entfernen Sie es zunächst, "
-"indem Sie auf das entsprechende Ankreuzfeld klicken, "
-"und geben Sie dann einen neuen Suchbegriff ein."
+"Um ein bereits eingegebenes Suchwort zu ersetzen, entfernen Sie es "
+"zunächst, indem Sie auf das entsprechende Ankreuzfeld klicken, und geben "
+"Sie dann einen neuen Suchbegriff ein."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:25
+#: src/kerko/templates/kerko/_search-help.html.jinja2:25
+#, fuzzy
 msgid ""
-"You may scope the search by selecting which fields to search, for "
-"instance:"
+"You may control the extent of your search by selecting where to search. "
+"The options are:"
 msgstr ""
 "Sie können die Suche eingrenzen, indem Sie auswählen, welche Felder "
 "durchsucht werden sollen, zum Beispiel:"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:29
+#: src/kerko/templates/kerko/_search-help.html.jinja2:29
 msgid ": "
 msgstr ": "
 
-#: kerko/templates/kerko/_search-help.html.jinja2:34
+#: src/kerko/templates/kerko/_search-help.html.jinja2:35
 msgid "You may use boolean operators with your keywords. For instance:"
 msgstr ""
-"Sie können bei Ihren Suchbegriffen boolesche Operatoren verwenden. "
-"Zum Beispiel:"
+"Sie können bei Ihren Suchbegriffen boolesche Operatoren verwenden. Zum "
+"Beispiel:"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:36
+#: src/kerko/templates/kerko/_search-help.html.jinja2:37
+#, python-brace-format
 msgid ""
 "<strong>{and_op}</strong>: Finds entries that contain all specified "
 "terms. This is the default relation between terms when no operator is "
 "specified, e.g., <code>a b</code> is the same as <code>a {and_op} "
 "b</code>."
 msgstr ""
-"<strong>{and_op}</strong>: Findet Einträge, die alle angegebenen Begriffe "
-"enthalten. Dies ist die standardmäßige Verknüpfung zwischen Suchbegriffen, "
-"wenn kein Operator angegeben wird, z.B. <code>a b</code> ist das gleiche "
-"wie <code>a {and_op} b</code>."
+"<strong>{and_op}</strong>: Findet Einträge, die alle angegebenen Begriffe"
+" enthalten. Dies ist die standardmäßige Verknüpfung zwischen "
+"Suchbegriffen, wenn kein Operator angegeben wird, z.B. <code>a b</code> "
+"ist das gleiche wie <code>a {and_op} b</code>."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:37
+#: src/kerko/templates/kerko/_search-help.html.jinja2:38
+#, python-brace-format
 msgid ""
 "<strong>{or_op}</strong>: Finds entries that contain any of the specified"
 " terms, e.g., <code>a {or_op} b</code>."
@@ -378,7 +476,8 @@ msgstr ""
 "<strong>{or_op}</strong>: Findet Einträge, die einen der angegebenen "
 "Begriffe enthalten, z.B. <code>a {or_op} b</code>."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:38
+#: src/kerko/templates/kerko/_search-help.html.jinja2:39
+#, python-brace-format
 msgid ""
 "<strong>{not_op}</strong>: Excludes entries that contain the specified "
 "terms, e.g., <code>{not_op} a</code>."
@@ -386,11 +485,12 @@ msgstr ""
 "<strong>{not_op}</strong>: Schließt Einträge aus, die die angegebenen "
 "Begriffe enthalten, z.B. <code>{not_op} a</code>."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:39
+#: src/kerko/templates/kerko/_search-help.html.jinja2:40
 msgid "Boolean operators must be entered in UPPERCASE."
 msgstr "Boolesche Operatoren müssen in GROSSBUCHSTABEN eingegeben werden."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:41
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
+#, python-brace-format
 msgid ""
 "You may use logical groupings (with parentheses) to eliminate ambiguities"
 " when using multiple boolean operators, e.g., <code>(a {or_op} b) "
@@ -400,7 +500,7 @@ msgstr ""
 "Mehrdeutigkeiten zu vermeiden, wenn Sie mehrere boolesche Operatoren "
 "verwenden, z.B. <code>(a {or_op} b) {and_op} c</code>."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:42
+#: src/kerko/templates/kerko/_search-help.html.jinja2:44
 msgid ""
 "You may require exact sequences of words (with double quotes), e.g., "
 "<code>\"a b c\"</code>. The default difference between word positions is "
@@ -414,13 +514,13 @@ msgstr ""
 "eingeben, zum Beispiel <code>\"a b c\"</code>. Standardmäßig ist der "
 "Abstand zwischen den Positionen der Wörter 1, was bedeutet, dass ein "
 "Eintrag gefunden wird, wenn er die Wörter enthält und diese aufeinander "
-"folgen. Es kann ein anderer maximaler Abstand angegeben werden "
-"(mit der Tilde), z.B. <code>\"Web Suche\"~2</code> erlaubt bis zu einem "
-"Begriff zwischen <code>Web</code> und <code>Suche</code>, d.h. die "
-"Reihenfolge im Suchtreffer könnte ebenso gut <code>Web Browser Suche"
-"</code> oder <code>Web Suche</code> sein."
+"folgen. Es kann ein anderer maximaler Abstand angegeben werden (mit der "
+"Tilde), z.B. <code>\"Web Suche\"~2</code> erlaubt bis zu einem Begriff "
+"zwischen <code>Web</code> und <code>Suche</code>, d.h. die Reihenfolge im"
+" Suchtreffer könnte ebenso gut <code>Web Browser Suche</code> oder "
+"<code>Web Suche</code> sein."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:43
+#: src/kerko/templates/kerko/_search-help.html.jinja2:45
 msgid ""
 "You may specify that some words are more important than others (with the "
 "caret), e.g., <code>faceted^2 search browsing^0.5</code> specifies that "
@@ -429,24 +529,23 @@ msgid ""
 " is half as important. Such term boosting may be applied to a logical "
 "grouping, e.g., <code>(a b)^3 c</code>."
 msgstr ""
-"Sie können angeben, dass einige Begriffe wichtiger sind als andere "
-"(mit dem Zirkumflex-Zeichen). Zum Beispiel bedeutet "
-"<code>Web^2 Browser Suche^0.5</code>, dass <code>Web</code> bei der "
-"Berechnung der Relevanz der Ergebnisse doppelt so wichtig ist wie "
-"<code>Browser</code>, während <code>Suche</code> halb so wichtig ist. "
-"Diese Art von "
-"Gewichtung kann auf eine logische Gruppierung angewendet werden, z.B. "
-"<code>(Web Browser)^3 Suche</code>."
+"Sie können angeben, dass einige Begriffe wichtiger sind als andere (mit "
+"dem Zirkumflex-Zeichen). Zum Beispiel bedeutet <code>Web^2 Browser "
+"Suche^0.5</code>, dass <code>Web</code> bei der Berechnung der Relevanz "
+"der Ergebnisse doppelt so wichtig ist wie <code>Browser</code>, während "
+"<code>Suche</code> halb so wichtig ist. Diese Art von Gewichtung kann auf"
+" eine logische Gruppierung angewendet werden, z.B. <code>(Web Browser)^3 "
+"Suche</code>."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:44
+#: src/kerko/templates/kerko/_search-help.html.jinja2:46
 msgid ""
 "Keyword search is case-insentitive, accents are folded, and punctuation "
 "is ignored."
 msgstr ""
-"Die Suche ignoriert Groß-/Kleinschreibung, Akzente entfallen "
-"und Zeichensetzung wird ignoriert."
+"Die Suche ignoriert Groß-/Kleinschreibung, Akzente entfallen und "
+"Zeichensetzung wird ignoriert."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:45
+#: src/kerko/templates/kerko/_search-help.html.jinja2:47
 msgid ""
 "Stemming is performed on terms from most text fields, e.g., title, "
 "abstract, notes. Words are thus reduced to their root form, saving you "
@@ -456,81 +555,110 @@ msgid ""
 "<em>not</em> applied to text in name fields, e.g., authors/contributors, "
 "publisher, publication."
 msgstr ""
-"Stemming wird auf Begriffe in den meisten Textfeldern angewendet, "
-"z.B. Titel, Zusammenfassung, Notizen. Die Wörter werden so auf ihre "
-"Stammform reduziert, was Ihnen erspart, bei der Suche alle Varianten eines "
-"Wortes angeben zu müssen, z.B. führen Begriffe wie <code>Suche</code>, "
+"Stemming wird auf Begriffe in den meisten Textfeldern angewendet, z.B. "
+"Titel, Zusammenfassung, Notizen. Die Wörter werden so auf ihre Stammform "
+"reduziert, was Ihnen erspart, bei der Suche alle Varianten eines Wortes "
+"angeben zu müssen, z.B. führen Begriffe wie <code>Suche</code>, "
 "<code>Suchen</code> und <code>suchend</code> alle zu den gleichen "
 "Ergebnissen. Stemming wird <em>nicht</em> auf Text in Namensfeldern "
 "angewendet, wie z.B. Autoren/Beitragende, Verlag, Publikation."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:48
+#: src/kerko/templates/kerko/_search-help.html.jinja2:50
 msgid ""
 "This section allows you to explore categories associated with the "
 "references."
 msgstr ""
-"In diesem Bereich können Sie die mit den Referenzen verbundenen Kategorien "
-" erkunden."
+"In diesem Bereich können Sie die mit den Referenzen verbundenen "
+"Kategorien  erkunden."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:50
+#: src/kerko/templates/kerko/_search-help.html.jinja2:52
+#, fuzzy
 msgid ""
-"Check a category to add it to your search criteria and narrow your "
-"search. The results will only show entries that are associated with the "
-"category, and more specific terms may appear under the newly selected "
-"category."
+"Categories can be used to filter your search. Check a category to add it "
+"to your search criteria and narrow your search. Your search results will "
+"then only show entries that are associated with that category."
 msgstr ""
 "Markieren Sie eine Kategorie, um sie zu Ihren Suchkriterien hinzuzufügen "
 "und Ihre Suche einzugrenzen. In den Ergebnissen werden nur Einträge "
-"angezeigt, die mit der Kategorie verknüpft sind, und unter der neu gewählten "
-"Kategorie können spezifischere Begriffe erscheinen."
+"angezeigt, die mit der Kategorie verknüpft sind, und unter der neu "
+"gewählten Kategorie können spezifischere Begriffe erscheinen."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:51
+#: src/kerko/templates/kerko/_search-help.html.jinja2:53
 msgid ""
 "Uncheck a category to remove it from your search criteria and broaden "
 "your search results."
 msgstr ""
-"Entfernen Sie die Markierung einer Kategorie, um sie aus Ihren Suchkriterien "
-"zu entfernen und Ihre Suchergebnisse zu erweitern."
+"Entfernen Sie die Markierung einer Kategorie, um sie aus Ihren "
+"Suchkriterien zu entfernen und Ihre Suchergebnisse zu erweitern."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:52
+#: src/kerko/templates/kerko/_search-help.html.jinja2:54
+#, fuzzy
 msgid ""
 "The numbers shown next to the categories indicate how many entries are "
 "associated with each category in the current set of results. Those "
-"numbers will vary based on your search criteria to always describe what's"
-" in the current set of results. Likewise, categories and whole facets "
-"will disappear when the result set has no entry associated to them."
+"numbers will vary based on your search criteria to always describe the "
+"current set of results. Likewise, categories and whole facets will "
+"disappear when the result set has no entry associated to them."
 msgstr ""
-"Die neben den Kategorien angezeigten Zahlen geben an, wie viele Einträge den "
-"einzelnen Kategorien unter Berücksichtigung der aktuellen Suchergebnisse "
-"zugeordnet sind. Diese Zahlen hängen von Ihren Suchkriterien ab, so dass sie "
-"immer anzeigen, was in den aktuellen Ergebnissen enthalten ist. Ebenso können "
-"ganze Kategorien und Facetten verschwinden, wenn die Suchergebnisse keine "
-"damit verbundenen Einträge enthalten."
+"Die neben den Kategorien angezeigten Zahlen geben an, wie viele Einträge "
+"den einzelnen Kategorien unter Berücksichtigung der aktuellen "
+"Suchergebnisse zugeordnet sind. Diese Zahlen hängen von Ihren "
+"Suchkriterien ab, so dass sie immer anzeigen, was in den aktuellen "
+"Ergebnissen enthalten ist. Ebenso können ganze Kategorien und Facetten "
+"verschwinden, wenn die Suchergebnisse keine damit verbundenen Einträge "
+"enthalten."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:55
+#: src/kerko/templates/kerko/_search-help.html.jinja2:55
+#, python-brace-format
+msgid ""
+"An arrow icon ({}) appearing next to a category indicates that "
+"subcategories are available. You may press it to expand a list of more "
+"specific categories. You may press it again later to collapse the list. "
+"Expanding or collapsing subcategories will not change your current "
+"search; this allows you to quickly explore a hierarchy of categories if "
+"desired."
+msgstr ""
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:58
+#, python-brace-format
 msgid ""
 "This section shows the search results. When no search criteria has been "
 "given, it shows the full content of the bibliography (up to {page_len} "
 "entries per page)."
 msgstr ""
-"Dieser Bereich zeigt die Suchergebnisse an. Wenn keine Suchbegriffe angegeben "
-"wurden, wird der vollständige Inhalt der Literaturdatenbank angezeigt "
-"(bis zu {page_len} Einträge pro Seite)."
+"Dieser Bereich zeigt die Suchergebnisse an. Wenn keine Suchbegriffe "
+"angegeben wurden, wird der vollständige Inhalt der Literaturdatenbank "
+"angezeigt (bis zu {page_len} Einträge pro Seite)."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:57
+#: src/kerko/templates/kerko/_search-help.html.jinja2:60
 msgid ""
 "Each entry of the results list is a link to its full bibliographic "
 "record. From the bibliographic record view, you may continue exploring "
 "the search results by going to previous or following records in your "
 "search results, or you may return to the list of results."
 msgstr ""
-"Jeder Treffer in den Suchergebnissen ist ein Link zu seinem vollständigen "
-"Eintrag. Von der Ansicht der einzelnen Einträge aus können Sie die "
+"Jeder Treffer in den Suchergebnissen ist ein Link zu seinem vollständigen"
+" Eintrag. Von der Ansicht der einzelnen Einträge aus können Sie die "
 "Suchergebnisse weiter durchsuchen, indem Sie zu den vorherigen oder "
-"nachfolgenden Treffern in Ihren Suchergebnissen gehen, oder Sie können zur "
-"Ergebnisliste zurückkehren."
+"nachfolgenden Treffern in Ihren Suchergebnissen gehen, oder Sie können "
+"zur Ergebnisliste zurückkehren."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:59
+#: src/kerko/templates/kerko/_search-help.html.jinja2:61
+msgid ""
+"Additional links, such as <strong>Read document</strong> or <strong>View "
+"on <em>[website name]</em></strong>, may appear under a result. These "
+"give you quick access to the resource. Those links will also be available"
+" in the full bibliographic record."
+msgstr ""
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:63
+msgid ""
+"The <strong>Abstracts</strong> button lets you toggle the display of "
+"abstracts within the list of search results. Enabling abstracts, however,"
+" will have no effect on results for which no abstract is available."
+msgstr ""
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:66
 msgid ""
 "Various options are provided to let you sort the search results. One of "
 "them is the <strong>Relevance</strong> option, which ranks the results "
@@ -546,29 +674,32 @@ msgid ""
 "in a less important field such as the abstract."
 msgstr ""
 "Die Suchergebnisse können nach verschiedenen Kriterien sortiert werden. "
-"Eines davon ist die Option <strong>Relevanz</strong>, mit der die Ergebnisse "
-"von der höchsten bis zur niedrigsten Relevanz geordnet werden. Die für das "
-"Ranking verwendete Wertung berücksichtigt sowohl die Worthäufigkeiten "
-"als auch die Felder, in denen die Begriffe vorkommen. Wenn zum Beispiel ein "
-"Suchbegriff in einem Eintrag häufig vorkommt oder einer von sehr wenigen "
-"Begriffen ist, die dieser Eintrag enthält, wird der Eintrag wahrscheinlich "
-"höher eingestuft als ein anderer, in dem der Suchbegriff weniger häufig "
-"vorkommt oder in dem auch viele andere Wörter vorkommen. Ebenso wird ein "
-"Suchbegriff, wenn er in der gesamten Literaturdatenbank selten vorkommt, "
-"einen größeren Einfluss auf die Ergebnisse haben als wenn er sehr häufig "
-"vorkommt. Auch wenn ein Suchbegriff z.B. im Titel eines Eintrags enthalten "
-"ist, hat er mehr Einfluss auf die Bewertung dieses Eintrages, als wenn er "
-"in einem weniger wichtigen Feld wie der Zusammenfassung vorkommt."
+"Eines davon ist die Option <strong>Relevanz</strong>, mit der die "
+"Ergebnisse von der höchsten bis zur niedrigsten Relevanz geordnet werden."
+" Die für das Ranking verwendete Wertung berücksichtigt sowohl die "
+"Worthäufigkeiten als auch die Felder, in denen die Begriffe vorkommen. "
+"Wenn zum Beispiel ein Suchbegriff in einem Eintrag häufig vorkommt oder "
+"einer von sehr wenigen Begriffen ist, die dieser Eintrag enthält, wird "
+"der Eintrag wahrscheinlich höher eingestuft als ein anderer, in dem der "
+"Suchbegriff weniger häufig vorkommt oder in dem auch viele andere Wörter "
+"vorkommen. Ebenso wird ein Suchbegriff, wenn er in der gesamten "
+"Literaturdatenbank selten vorkommt, einen größeren Einfluss auf die "
+"Ergebnisse haben als wenn er sehr häufig vorkommt. Auch wenn ein "
+"Suchbegriff z.B. im Titel eines Eintrags enthalten ist, hat er mehr "
+"Einfluss auf die Bewertung dieses Eintrages, als wenn er in einem weniger"
+" wichtigen Feld wie der Zusammenfassung vorkommt."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:60
+#: src/kerko/templates/kerko/_search-help.html.jinja2:67
+#, fuzzy, python-brace-format
 msgid ""
-"The <strong>Relevance</strong> sort is only available when keywords have "
-"been entered in the <strong>{search}</strong> section."
+"The <strong>Relevance</strong> sort is only available after keywords have"
+" been submitted using the <strong>{search}</strong> section."
 msgstr ""
 "Die Sortierung nach <strong>Relevanz</strong> ist nur verfügbar, wenn "
 "Suchbegriffe in den Bereich <strong>{search}</strong> eingegeben wurden."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:61
+#: src/kerko/templates/kerko/_search-help.html.jinja2:68
+#, python-brace-format
 msgid ""
 "Categories selected in the <strong>{explore}</strong> section have no "
 "effect on the relevance score. Their only effect is to filter the list of"
@@ -578,162 +709,322 @@ msgstr ""
 "haben keinen Einfluss auf die Bewertung der Relevanz. Durch sie wird "
 "lediglich die Liste der Suchergebnisse gefiltert."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:65
-#: kerko/templates/kerko/search.html.jinja2:196
-msgid "Close"
-msgstr "Schließen"
+#: src/kerko/templates/kerko/_search-result.html.jinja2:14
+msgid "View details"
+msgstr "Details anzeigen"
 
-#: kerko/templates/kerko/_sorter.html.jinja2:4
-msgid "Sort by {sort_option}"
-msgstr "Sortieren nach {sort_option}"
-
-#: kerko/templates/kerko/_sorter.html.jinja2:5
-msgid "Current sort"
-msgstr "Aktuelle Sortierung"
-
-#: kerko/templates/kerko/_sorter.html.jinja2:10
-msgid "Sort by..."
-msgstr "Sortieren nach ..."
-
-#: kerko/templates/kerko/_sorter.html.jinja2:11
-msgid "Sort by: {sort_option}"
-msgstr "Sortieren nach: {sort_option}"
-
-#: kerko/templates/kerko/item.html.jinja2:41
-msgid "Permanent link to this bibliographic record"
-msgstr "Dauerhafter Link zu diesem Eintrag"
-
-#: kerko/templates/kerko/item.html.jinja2:58
-#: kerko/templates/kerko/search.html.jinja2:92
+#: src/kerko/templates/kerko/_search-result.html.jinja2:46
+#: src/kerko/templates/kerko/item.html.jinja2:67
 msgid "Read documents"
 msgstr "Dokumente lesen"
 
-#: kerko/templates/kerko/item.html.jinja2:71
-#: kerko/templates/kerko/search.html.jinja2:107
+#: src/kerko/templates/kerko/_search-result.html.jinja2:59
+#: src/kerko/templates/kerko/item.html.jinja2:80
+#, python-brace-format
 msgid "Read '{}'"
 msgstr "'{}' lesen"
 
-#: kerko/templates/kerko/item.html.jinja2:72
+#: src/kerko/templates/kerko/_search-result.html.jinja2:60
+#: src/kerko/templates/kerko/item.html.jinja2:81
 msgid "Read document"
 msgstr "Dokument lesen"
 
-#: kerko/templates/kerko/item.html.jinja2:79
-#: kerko/templates/kerko/search.html.jinja2:132
-#, python-format
-msgid "Print this citation"
-msgid_plural "Print %(count_formatted)s citations"
-msgstr[0] "Diese Zitierung drucken"
-msgstr[1] "%(count_formatted)s als Zitierung drucken"
+#: src/kerko/templates/kerko/_search-result.html.jinja2:66
+#, fuzzy, python-brace-format
+msgid "View on {}"
+msgstr "In {}"
 
-#: kerko/templates/kerko/item.html.jinja2:87
-#: kerko/templates/kerko/search.html.jinja2:140
-#, python-format
-msgid "Download this citation"
-msgid_plural "Download %(count_formatted)s citations"
+#: src/kerko/templates/kerko/_sorter.html.jinja2:4
+#, python-brace-format
+msgid "Sort by {sort_option}"
+msgstr "Sortieren nach {sort_option}"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:5
+msgid "Current sort"
+msgstr "Aktuelle Sortierung"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:10
+msgid "Sort by..."
+msgstr "Sortieren nach ..."
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:11
+#, python-brace-format
+msgid "Sort by: {sort_option}"
+msgstr "Sortieren nach: {sort_option}"
+
+#: src/kerko/templates/kerko/item.html.jinja2:40
+msgid "Permanent link to this bibliographic record"
+msgstr "Dauerhafter Link zu diesem Eintrag"
+
+#: src/kerko/templates/kerko/item.html.jinja2:88
+#, fuzzy
+msgid "Print this record"
+msgstr "Link zu diesem Eintrag"
+
+#: src/kerko/templates/kerko/item.html.jinja2:96
+#: src/kerko/templates/kerko/search.html.jinja2:133
+#, fuzzy, python-format
+msgid "Download this record"
+msgid_plural "Download %(count_formatted)s records"
 msgstr[0] "Diese Zitierung herunterladen"
 msgstr[1] "%(count_formatted)s als Zitierung herunterladen"
 
-#: kerko/templates/kerko/item.html.jinja2:91
-#: kerko/templates/kerko/search.html.jinja2:144
+#: src/kerko/templates/kerko/item.html.jinja2:100
+#: src/kerko/templates/kerko/search.html.jinja2:137
+#, python-brace-format
 msgid "Download in {download_option} format"
 msgstr "Herunterladen im {download_option}-Format"
 
-#: kerko/templates/kerko/item.html.jinja2:104
+#: src/kerko/templates/kerko/item.html.jinja2:125
+#, python-brace-format
 msgid "Search the '{}' resource type"
 msgstr "Nach Einträgen vom Typ '{}' suchen"
 
-#: kerko/templates/kerko/item.html.jinja2:107
+#: src/kerko/templates/kerko/item.html.jinja2:130
 msgid "Author/contributor"
 msgid_plural "Authors/contributors"
 msgstr[0] "Autor(in)/Mitwirkende(r)"
 msgstr[1] "Autoren/Mitwirkende"
 
-#: kerko/templates/kerko/item.html.jinja2:112
+#: src/kerko/templates/kerko/item.html.jinja2:135
+#, python-brace-format
 msgid "Search '{}'"
 msgstr "Suche nach '{}'"
 
-#: kerko/templates/kerko/item.html.jinja2:130
+#: src/kerko/templates/kerko/item.html.jinja2:172
+msgid "Link"
+msgid_plural "Links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/kerko/templates/kerko/item.html.jinja2:184
 msgid "Notes"
 msgstr "Notizen"
 
-#: kerko/templates/kerko/item.html.jinja2:131
+#: src/kerko/templates/kerko/item.html.jinja2:187
 msgid "Citation"
 msgstr "Zitierung"
 
-#: kerko/templates/kerko/item.html.jinja2:139
+#: src/kerko/templates/kerko/item.html.jinja2:199
 msgid "Document"
 msgid_plural "Documents"
 msgstr[0] "Dokument"
 msgstr[1] "Dokumente"
 
-#: kerko/templates/kerko/item.html.jinja2:149
+#: src/kerko/templates/kerko/item.html.jinja2:211
 msgid "Link to this record"
 msgstr "Link zu diesem Eintrag"
 
-#: kerko/templates/kerko/item.html.jinja2:156
-#: kerko/templates/kerko/search.html.jinja2:156
+#: src/kerko/templates/kerko/item.html.jinja2:227
+msgid "Relations"
+msgstr ""
+
+#: src/kerko/templates/kerko/item.html.jinja2:269
+#: src/kerko/templates/kerko/search.html.jinja2:158
 #, python-format
 msgid "Processing time: %(time)s seconds"
 msgstr "Verarbeitungszeit: %(time)s Sekunden"
 
-#: kerko/templates/kerko/layout.html.jinja2:42
+#: src/kerko/templates/kerko/item.html.jinja2:295 src/kerko/views/search.py:98
+#: src/kerko/views/search.py:184
+msgid "Full bibliography"
+msgstr "Vollständige Literaturliste"
+
+#: src/kerko/templates/kerko/layout.html.jinja2:43
 msgid "Toggle navigation"
 msgstr "Navigation umschalten"
 
-#: kerko/templates/kerko/layout.html.jinja2:74
+#: src/kerko/templates/kerko/layout.html.jinja2:82
 msgid "Remove this message"
 msgstr "Diese Meldung entfernen"
 
-#: kerko/templates/kerko/layout.html.jinja2:102
+#: src/kerko/templates/kerko/layout.html.jinja2:110
+#, python-brace-format
 msgid "Powered by {zotero} and {kerko}."
 msgstr "Ermöglicht durch {zotero} und {kerko}."
 
-#: kerko/templates/kerko/search-item.html.jinja2:12
-#: kerko/templates/kerko/search.html.jinja2:17
+#: src/kerko/templates/kerko/search-item.html.jinja2:12
+#: src/kerko/templates/kerko/search.html.jinja2:18
+#: src/kerko/templates/kerko/search.html.jinja2:28 src/kerko/views/search.py:96
 msgid "Your search"
 msgstr "Ihre Suche"
 
-#: kerko/templates/kerko/search-item.html.jinja2:20
+#: src/kerko/templates/kerko/search-item.html.jinja2:26
 msgid "Return to list of results"
 msgstr "Zurück zu den Suchergebnissen"
 
-#: kerko/templates/kerko/search.html.jinja2:61
+#: src/kerko/templates/kerko/search.html.jinja2:9
+msgid "Hide abstracts"
+msgstr ""
+
+#: src/kerko/templates/kerko/search.html.jinja2:9
+msgid "Show abstracts"
+msgstr ""
+
+#: src/kerko/templates/kerko/search.html.jinja2:77
 #, python-format
 msgid "%(count_formatted)s resource"
 msgid_plural "%(count_formatted)s resources"
 msgstr[0] "%(count_formatted)s Eintrag"
 msgstr[1] "%(count_formatted)s Einträge"
 
-#: kerko/templates/kerko/search.html.jinja2:85
-msgid "View details"
-msgstr "Details anzeigen"
+#: src/kerko/templates/kerko/search.html.jinja2:102
+msgid "Abstracts"
+msgstr ""
 
-#: kerko/templates/kerko/search.html.jinja2:94
-#: kerko/templates/kerko/search.html.jinja2:109
-msgid "Read"
-msgstr "Lesen"
+#: src/kerko/templates/kerko/search.html.jinja2:125
+#, python-format
+msgid "Print this citation"
+msgid_plural "Print %(count_formatted)s citations"
+msgstr[0] "Diese Zitierung drucken"
+msgstr[1] "%(count_formatted)s als Zitierung drucken"
 
-#: kerko/templates/kerko/search.html.jinja2:157
-msgid "Last update from database: {}"
-msgstr "Letztes Update der Datenbank: {}"
+#: src/kerko/templates/kerko/search.html.jinja2:161
+#, python-format
+msgid "Last update: %(when)s"
+msgstr ""
 
-#: src/kerko/templates/kerko/search.html.jinja2:166
+#: src/kerko/templates/kerko/search.html.jinja2:167
 msgid "Suggestions:"
 msgstr "Vorschläge:"
 
-#: src/kerko/templates/kerko/search.html.jinja2:168
+#: src/kerko/templates/kerko/search.html.jinja2:169
 msgid "Make sure that all words are spelled correctly."
 msgstr "Stellen Sie sicher, dass alle Wörter richtig geschrieben sind."
 
-#: src/kerko/templates/kerko/search.html.jinja2:169
+#: src/kerko/templates/kerko/search.html.jinja2:170
 msgid "Try different words."
 msgstr "Probieren Sie andere Suchbegriffe aus."
 
-#: src/kerko/templates/kerko/search.html.jinja2:170
+#: src/kerko/templates/kerko/search.html.jinja2:171
 msgid "Try more general terms."
 msgstr "Versuchen Sie es mit allgemeineren Suchbegriffen."
 
-#: kerko/templates/kerko/search.html.jinja2:190
-#: kerko/templates/kerko/search.html.jinja2:196
+#: src/kerko/templates/kerko/search.html.jinja2:195
+#: src/kerko/templates/kerko/search.html.jinja2:203
 msgid "Close Explore panel"
 msgstr "Den Bereich <strong>{explore}</strong> schließen"
+
+#: src/kerko/templates/kerko/app/400.html.jinja2:1
+msgid "Bad request"
+msgstr "Ungültige Anforderung"
+
+#: src/kerko/templates/kerko/app/400.html.jinja2:5
+msgid ""
+"The browser (or a proxy) sent a request that this site could not "
+"understand."
+msgstr ""
+"Der Browser (oder ein Proxy) hat eine Anfrage gesendet, die diese Website"
+" nicht verstehen konnte."
+
+#: src/kerko/templates/kerko/app/403.html.jinja2:1
+msgid "Access denied"
+msgstr "Zugriff verboten"
+
+#: src/kerko/templates/kerko/app/403.html.jinja2:5
+msgid "Access to the required page is not authorized."
+msgstr "Der Zugriff auf die gewünschte Seite ist nicht erlaubt."
+
+#: src/kerko/templates/kerko/app/404.html.jinja2:1
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: src/kerko/templates/kerko/app/404.html.jinja2:5
+msgid "The required page does not exists or has moved."
+msgstr "Die gewünschte Seite existiert nicht oder ist umgezogen."
+
+#: src/kerko/templates/kerko/app/404.html.jinja2:6
+#, python-format
+msgid ""
+"You might want to use our <a href=\"%(url)s\">search engine</a> to try "
+"finding the desired resource."
+msgstr ""
+"Vielleicht möchten Sie unsere <a href=\"%(url)s\">Suchmaschine</a> "
+"verwenden, um die gewünschte Information zu finden."
+
+#: src/kerko/templates/kerko/app/500.html.jinja2:1
+msgid "Internal server error"
+msgstr "Interner Server-Fehler"
+
+#: src/kerko/templates/kerko/app/500.html.jinja2:5
+msgid ""
+"The required page could not be loaded because of an internal server "
+"error. Please try again later. If the error persists, please contact the "
+"site's administrators."
+msgstr ""
+"Die gewünschte Seite konnte aufgrund eines internen Serverfehlers nicht "
+"geladen werden. Bitte versuchen Sie es später noch einmal. Wenn der "
+"Fehler weiterhin besteht, wenden Sie sich bitte an die Administratoren "
+"der Website."
+
+#: src/kerko/templates/kerko/app/503.html.jinja2:1
+msgid "Service unavailable"
+msgstr ""
+
+#: src/kerko/templates/kerko/app/503.html.jinja2:5
+msgid "The service is temporarily unavailable. Please try again later."
+msgstr ""
+
+#: src/kerko/views/routes.py:133 src/kerko/views/search.py:243
+msgid "Custom feed"
+msgstr ""
+
+#: src/kerko/views/routes.py:135 src/kerko/views/search.py:245
+#, fuzzy
+msgid "Main feed"
+msgstr "Alle Felder"
+
+#: src/kerko/views/routes.py:266
+msgid ""
+"The document you have requested has been removed. Please check below for "
+"the latest documents available."
+msgstr ""
+"Das von Ihnen angeforderte Dokument wurde entfernt. Bitte prüfen Sie "
+"unten, ob neuere Dokumente verfügbar sind."
+
+#: src/kerko/views/search.py:41
+msgid "Your search did not match any resources"
+msgstr "Ihre Suche ergab keine Treffer"
+
+#: src/kerko/views/search.py:182
+msgid "Result"
+msgid_plural "Results"
+msgstr[0] "Ergebnis"
+msgstr[1] "Ergebnisse"
+
+#: src/kerko/views/search.py:242
+msgid "Custom feed based on your search"
+msgstr ""
+
+#~ msgid ""
+#~ "Finds entries where any of the "
+#~ "available fields contains your keywords. "
+#~ "This is the default option."
+#~ msgstr ""
+#~ "Findet Einträge bei denen irgendeines "
+#~ "der verfügbaren Felder Ihre Suchbegriffe "
+#~ "enthält. Dies ist die Standardeinstellung."
+
+#~ msgid "Author or contributor"
+#~ msgstr "Autor oder Mitwirkende"
+
+#~ msgid ""
+#~ "Finds entries where any of its "
+#~ "authors' or contributors' names contains "
+#~ "your keywords."
+#~ msgstr ""
+#~ "Findet Einträge, bei denen der Name "
+#~ "eines ihrer Autoren oder Mitwirkenden "
+#~ "ihre Suchbegriffe enthält."
+
+#~ msgid "Finds entries whose title contains your keywords."
+#~ msgstr "Findet Einträge, deren Titel Ihre Suchbegriffe enthält."
+
+#~ msgid "Toggle filters display"
+#~ msgstr "Filteranzeige umschalten"
+
+#~ msgid "Bibliography"
+#~ msgstr "Literaturliste"
+
+#~ msgid "Last update from database: {}"
+#~ msgstr "Letztes Update der Datenbank: {}"

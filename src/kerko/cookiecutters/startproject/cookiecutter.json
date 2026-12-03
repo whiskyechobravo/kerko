@@ -1,0 +1,47 @@
+{
+  "__instance_path": "",
+  "project_name": "My bibliography",
+  "__project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '_') }}",
+  "zotero_library_type": ["group", "user"],
+  "zotero_library_id": "9999999",
+  "zotero_api_key": "",
+  "zotero_csl_style": "apa",
+  "zotero_locale": "en-US",
+  "babel_locale": "en_US",
+  "search_language": [
+    "en",
+    "ar",
+    "da",
+    "nl",
+    "fi",
+    "fr",
+    "de",
+    "hu",
+    "it",
+    "no",
+    "pt",
+    "ro",
+    "ru",
+    "es",
+    "sv",
+    "tr"
+  ],
+  "search_fulltext": true,
+  "zotero_files": true,
+  "__prompts__": {
+    "project_name": "Enter the desired title of your Kerko site",
+    "zotero_library_type": {
+      "__prompt__": "Select the type of your Zotero library",
+      "group": "Group library",
+      "user": "Personal library"
+    },
+    "zotero_library_id": "Enter the identifier of your Zotero library",
+    "zotero_api_key": "Enter your Zotero API key as created on https://www.zotero.org/settings/keys/new",
+    "zotero_csl_style": "Enter the identifier of desired CSL style as found on https://www.zotero.org/styles",
+    "zotero_locale": "Enter the locale to use for Zotero item types, field names, creator types and citation formatting. Supported locales are listed at https://api.zotero.org/schema, under 'locales'",
+    "babel_locale": "Enter the locale to use for the Kerko user interface. Unsupported locales will fall back to 'en_US'.",
+    "search_language": "Select the language to use for stemming in the search engine.",
+    "search_fulltext": "Enable fulltext search?",
+    "zotero_files": "Make file attachments from Zotero available on your Kerko site?"
+  }
+}

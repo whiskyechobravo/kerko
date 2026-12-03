@@ -1,7 +1,6 @@
 # Configuration parameters
 
-This section describes most configuration parameters available to Kerko and
-[KerkoApp].
+This section describes most configuration parameters available in Kerko.
 
 Unless indicated otherwise, all parameters are optional and will take a default
 value if omitted from your configuration.
@@ -14,27 +13,26 @@ value if omitted from your configuration.
 
 !!! warning "Changing the Kerko configuration can be disruptive"
 
-    Making any change to a Kerko configuration file requires that you at least
-    restart the application afterwards for the change to become effective.
+    Any change to a Kerko configuration file requires restarting the application
+    before the change takes effect.
 
     Moreover, some parameters have an effect on the structure of the cache or
     the search index that Kerko depends on. Changing this kind of parameter may
-    require that you rebuild either. Refer to the documentation of the parameter
-    to check if specific actions need to be taken after a change.
+    require rebuilding the cache, the search index, or both. Refer to the
+    parameter documentation to check whether additional actions are needed
+    after a change.
 
 !!! warning "Prefix your environment variables"
 
-    KerkoApp users must prefix parameter names with `KERKOAPP_` when configuring
-    them as environment variables. However, that prefix should be omitted when
-    the same parameter is set in a TOML file. See [environment variables] for
-    details.
+    Setting parameters in environment variables requires that you prefix their
+    names with `KERKO_`. However, omit that prefix when setting the same
+    parameter in a TOML file. See [environment variables] for details.
 
-!!! tip "Be a minimalist, only set a parameter when necessary"
+!!! tip "Be a minimalist, configure only what you need"
 
-    If a parameter's default value works for you, just omit that parameter from
-    your configuration file. Your configuration file will be much smaller and
-    easier to read, and you will have less things to check when eventually
-    upgrading Kerko.
+    If a parameter's default value works for you, omit it from your
+    configuration file. This keeps the file smaller and easier to read, and
+    leaves you with fewer settings to check when upgrading Kerko.
 
 ---
 
@@ -49,7 +47,7 @@ Default value: `"en"`
 
 ## `BABEL_DEFAULT_TIMEZONE`
 
-The timezone to use for user facing times. Any timezone name supported by the
+The timezone to use for user-facing times. Any timezone name supported by the
 [pytz] package should work.
 
 Type: String <br>
@@ -62,24 +60,20 @@ Default value: `"UTC"`
 Specifies where to look for one or more TOML configuration files. The value must
 be a semicolon-separated list of file paths.
 
-The files are loaded in the specified order. The parameters from each file get
-merged into the previously known configuration. If a given parameter was already
-set, its value is overwritten by the one from the later file.
+Kerko processes files in the order listed, skipping those that do not exist. It
+merges each file's parameters into the configuration loaded so far; values in
+later files overwrite earlier values.
 
-Paths may be absolute or relative. Relative paths are resolved from the current
-working directory. If a specified file is not found there, it is searched by
-traversing the directories upwards. If the root directory is reached and the
-file is still not found, then the same search method is reapplied, but this time
-starting from the [`INSTANCE_PATH`](#instance_path).
+Paths may be absolute or relative. Relative paths are resolved from the
+[`INSTANCE_PATH`](#instance_path).
 
 Type: String <br>
 Default value: `"config.toml;instance.toml;.secrets.toml"`
 
 !!! warning "Environment variable only"
 
-    This parameter is specific to KerkoApp and cannot be set in a TOML file. It
-    can only be set as an environment variable, therefore it should actually be
-    referenced as `KERKOAPP_CONFIG_FILES`. See [environment variables] for
+    This parameter cannot be set in a TOML file. Set it as an environment
+    variable named `KERKO_CONFIG_FILES`. See [environment variables] for
     details.
 
 ---
@@ -92,27 +86,27 @@ relative path. If a relative path is given, it will be relative to
 [`INSTANCE_PATH`](#instance_path).
 
 Type: String <br>
-Default value: `"kerko"`
+Default value: `"data/kerko"`
 
 ---
 
 ## `INSTANCE_PATH`
 
-The instance path specifies a directory where the application may store data and
-configuration files.
+The instance path specifies the main folder of your project. This is where Kerko
+looks by default for configuration files. Other configuration parameters can use
+paths relative to the instance path.
+
+This parameter is **required**, and its value must be an **absolute path**.
 
 Type: String <br>
-Default value: [Determined by Flask][Flask instance folder]. In practice, the
-default for KerkoApp users is a directory named `instance` located at the same
-level as the `wsgi.py` file. You may set `INSTANCE_PATH` to a different
-directory, which you must specify as an **absolute path**.
 
-!!! warning "Environment variable only"
+!!! warning "Environment variable or command line option only"
 
-    This parameter is specific to KerkoApp and cannot be set in a TOML file. It
-    can only be set as an environment variable, therefore it should actually be
-    referenced as `KERKOAPP_INSTANCE_PATH`. See [environment variables] for
-    details.
+    This parameter cannot be set in a TOML file. It should be set either by the
+    `KERKO_INSTANCE_PATH` environment variable (see [environment variables] for
+    details), or with the `--instance-path` command line option (see
+    [command line options](synchronization.md#command-line-interface-cli) for
+    details).
 
 ---
 
@@ -159,7 +153,7 @@ Default value: `"DEBUG"` if the application is running in debug mode, or
 ## `SECRET_KEY`
 
 This parameter is required for generating secure tokens in web forms. It should
-have a hard to guess value, and should really remain secret.
+have a hard-to-guess value and should remain secret.
 
 This parameter is **required** and has no default value.
 
@@ -169,31 +163,28 @@ Type: String
 
 ## `ZOTERO_API_KEY`
 
-This parameter specifies your Zotero API key, as [created on
-zotero.org](https://www.zotero.org/settings/keys/new).
+This parameter specifies your Zotero API key.
 
-Kerko does not need to write to your library. Thus, we recommend that your API
-key be read-only, and that it does not grant any more access to your Zotero data
-than strictly necessary.
+You can [create your API key on
+zotero.org](https://www.zotero.org/settings/keys/new) (you must be logged in).
 
-On zotero.org, the API key creation options vary on whether you want to connect
-Kerko to a personal library or to a group library:
+We recommend that you grant this API key only the strictly necessary permissions
+for read-only access to your library.
+
+Personal and group libraries have different API key options:
 
 === "Personal library"
 
-    Make sure to check **Allow library access**, as well as **Allow notes
-    access**, unless you are certain you won't need any Kerko feature that
-    relies on notes. If you are unsure at this point, we recommend that you
-    allow notes access, otherwise some features might not work, and when that
-    happens you might not remember that it is the API key that is blocking notes
-    access. You can always edit the API key later.
+    Enable **Allow library access**. Also enable **Allow notes access** unless
+    you are certain you will not use Kerko features that rely on notes. If in
+    doubt, enable notes access; otherwise, those features will not work. You can
+    edit the key's permissions later.
 
 === "Group library"
 
-    We recommend that you use **Per group permissions** so that access is
-    strictly restricted to the chosen group. Make sure that **Read Only** is
-    selected for that group. This will grant read-only access to all items of
-    that group, including notes.
+    Select **Per group permissions** to restrict access to the chosen group, and
+    make sure **Read Only** is selected. This grants read-only access to all
+    items in that group, including notes.
 
 This parameter is **required** and has no default value.
 
@@ -209,14 +200,15 @@ Finding your library ID:
 
 === "Personal library"
 
-    For a personal library, the value is your _userID_, as [found on
-    zotero.org](https://www.zotero.org/settings/keys) (you must be logged-in).
+    For a personal library, use your **User ID**, which you can find on your
+    zotero.org [Security settings](https://www.zotero.org/settings/keys) (you
+    must be logged in).
 
 === "Group library"
 
-    For a group library this value is the _groupID_ of the library, as found in
-    the URL of the library (e.g., the _groupID_ of the library at
-    `https://www.zotero.org/groups/2348869/kerko_demo` is `"2348869"`).
+    For a group library, use the **Group ID** found in the library's URL. For
+    example, the Group ID in `https://www.zotero.org/groups/2348869/kerko_demo`
+    is `"2348869"`.
 
 This parameter is **required** and has no default value.
 
@@ -226,7 +218,7 @@ Type: String
 
 ## `ZOTERO_LIBRARY_TYPE`
 
-The type of library to get data from, either `"user"` for a personal library, or
+The type of library to get data from: `"user"` for a personal library or
 `"group"` for a group library.
 
 This parameter is **required** and has no default value.
@@ -262,7 +254,7 @@ Type: Boolean
 !!! warning "Modifies the cache and the search index schema"
 
     Changing this parameter will require that you run the
-    `flask kerko clean everything && flask kerko sync` command.
+    `kerko clean everything && kerko sync` command.
     See [synchronization commands] for details.
 
 ### `extension`
@@ -303,11 +295,10 @@ Type: Integer
 A breadcrumb is a navigational aid that displays the location of the current
 page in relation to the structure of a website.
 
-If enabled, the breadcrumb works in relation with the
-[`kerko.link_groups.breadcrumb_base`](#kerkolink_groups) parameter, which
-defines the base (starting links) of the breadcrumb trail, which Kerko
-dynamically completes with one or more links based on the current location
-within Kerko.
+If the breadcrumb is enabled, it uses the
+[`kerko.link_groups.breadcrumb_base`](#kerkolink_groups) parameter to define the
+base links of the trail. Kerko dynamically appends one or more links based on
+the current location within Kerko.
 
 ### `enabled`
 
@@ -328,7 +319,7 @@ Default value: `true`
 
 Maximum length for a breadcrumb item's text (in number of characters). If text
 is to be truncated in the middle of a word, the whole word is discarded instead.
-Truncated text is appended with an ellipsis sign ("...").
+Truncated text will end with an ellipsis (...).
 
 If set to `0`, no truncation will be applied.
 
@@ -366,8 +357,8 @@ You may define additional facets. See [Defining custom facets based on Zotero co
 !!! warning "Modifies the search index schema"
 
     Most of the `kerko.facets.*` parameters require that you run the
-    `flask kerko clean index && flask kerko sync index` command after you have
-    changed them. See [synchronization commands] for details.
+    `kerko clean index && kerko sync index` command after you have changed them.
+    See [synchronization commands] for details.
 
 ### `collection_key`
 
@@ -508,11 +499,11 @@ Default value: `"en"`
 
 Normalize language names using the [pycountry] language database.
 
-If this parameter is set to `true`, then slight inconsistencies in your data may
-be attenuated, preventing unwanted duplicates in the facet. For example, values
-such as `fr`, `FR`, `fra`, `Fra`, `fre`, `fr-FR`, `fr-fr`, `fr-CA`, or `French`
-will all fall under a single `French` term in the facet. The normalization
-process is case insensitive, ignores country or area codes, and recognizes:
+When set to `true`, this parameter normalizes minor inconsistencies in your data
+to prevent unwanted duplicates in the facet. For example, values such as `fr`,
+`FR`, `fra`, `Fra`, `fre`, `fr-FR`, `fr-fr`, `fr-CA`, or `French` are all
+grouped under the same `French` term. Normalization is case-insensitive, ignores
+country or area codes, and recognizes:
 
 - 3-letter ISO 639-3 language codes;
 - 3-letter ISO 639-2 bibliographic (B) codes;
@@ -666,13 +657,13 @@ Default value: `false` (i.e., hide abstracts)
 Show a button letting users show or hide abstracts on search results pages.
 
 Type: Boolean <br>
-Defaults value: `true` (i.e., toggle is displayed)
+Default value: `true` (i.e., the toggle is displayed)
 
 ### `results_abstracts_max_length`
 
 Truncate abstracts at the given length (in number of characters). If text is to
 be truncated in the middle of a word, the whole word is discarded instead.
-Truncated text is appended with an ellipsis sign ("...").
+Truncated text will end with an ellipsis (...).
 
 Type: Integer <br>
 Default value: `0` (i.e., abstracts get displayed in their full length, without
@@ -716,7 +707,7 @@ Default value: `true`
 A list of syndication feed formats to publish.
 
 If set to an empty array, no web feed will be provided. The only supported
-format at this time is `'atom'`.
+format at this time is `"atom"`.
 
 Type: Array of strings <br>
 Default value: `["atom"]`
@@ -727,7 +718,7 @@ List of fields to retrieve for each feed item. Values in this list are keys
 identifying fields defined in the `kerko_composer` object, and the list must
 contain all fields that are used by the `kerko.templates.atom_feed` template.
 
-One probably only needs to change the default list when overriding the template
+You usually need to change the default list only when overriding the template
 to display additional fields.
 
 Note that some fields from the default list may be required by Kerko, and
@@ -737,17 +728,16 @@ Type: Dictionary
 
 ### `max_days`
 
-The age (in number of days) of the oldest items allowed into web feeds. The date
-field of the items is used for that purpose, and when no date is available, the
-date the item was added to Zotero is used instead.
+The maximum age (in days) of items included in web feeds. Kerko uses each item's
+date field for this purpose; if no date is available, it uses the date the item
+was added to Zotero.
 
 Unless your goal is to promote recent literature only, you should probably keep
 the default value.
 
-Items with missing dates will be considered as very recent, to prevent them from
-being excluded from feeds. For the same reason, items whose date lack the month
-and/or the day will be considered as from the 12th month of the year and/or the
-last day of the month.
+Items without dates are treated as very recent so they are not excluded from
+feeds. For the same reason, dates without a month or day are treated as if they
+were in December or on the last day of the month, respectively.
 
 Type: Integer <br>
 Default value: `0` (i.e., no age limit)
@@ -789,9 +779,9 @@ Type: String
 
 ### `endpoint`
 
-Name of the endpoint within the application to use as target for the link. Use
-this for internal links. For example, the endpoint for the Kerko search page is
-`"kerko.search"`.
+Name of the endpoint within the application to use as the target of the link.
+Use this for internal links. For example, the endpoint for the Kerko search page
+is `"kerko.search"`.
 
 This parameter is **required** if the [`type`](#type_1) parameter is set to
 `"endpoint"` and has no default value.
@@ -818,8 +808,8 @@ Default value: `false`
 
 ### `page`
 
-Key of the page to use as target for the link. That page must have been defined
-in [`kerko.pages.*`](#kerkopages).
+Key of the page to use as the target of the link. That page must be defined in
+[`kerko.pages.*`](#kerkopages).
 
 This parameter is **required** if the [`type`](#type_1) parameter is set to
 `"page"` (and cannot be used with other `type` values).
@@ -893,7 +883,7 @@ Default value: `0`
 
 ### `google_analytics_id`
 
-A Google Analytics measurement ID, e.g., `'G-??????????'`.
+A Google Analytics measurement ID, e.g., `"G-??????????"`.
 
 If the value is not empty *and* Flask is not running in debug mode, then the
 Google Analytics tag is inserted into the pages.
@@ -975,9 +965,9 @@ Maximum memory (in megabytes) the Whoosh index writer will use for the indexing
 pool. The higher the number, the faster indexing will be.
 
 The actual memory used will be higher than this value because of interpreter
-overhead (up to twice as much!). Other operations performed by Kerko at indexing
-time use memory too. Thus, although useful as a tuning parameter, this setting
-does not allow to exactly control the memory usage.
+overhead (up to twice as much). Other operations performed by Kerko during
+indexing also use memory. Although useful for tuning, this setting does not
+allow you to control memory usage precisely.
 
 Type: Integer <br>
 Default value: 128
@@ -1055,12 +1045,12 @@ Allow full-text search of PDF attachments.
 Type: Boolean <br>
 Default value: `true`
 
-!!! Tip
+!!! tip
 
     To get consistent results with full-text search, see [Ensuring full-text
     indexing of your attachments in Zotero].
 
-!!! Tip
+!!! tip
 
     When setting `kerko.search.fulltext` to `false`, it is recommended that you
     set `kerko.scopes.fulltext.enabled` and `kerko.scopes.metadata.enabled` to
@@ -1070,8 +1060,7 @@ Default value: `true`
 !!! warning "Modifies the cache and the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync --full` command.
-    See [synchronization commands] for details.
+    `kerko sync --full` command. See [synchronization commands] for details.
 
 ### `result_fields`
 
@@ -1079,8 +1068,8 @@ List of item fields to retrieve for search results (most notably used by the
 `kerko.templates.search_item` template).
 
 Values in this list are keys identifying fields defined in the
-`kerko.composer.Composer` instance. One probably only needs to change the
-default list when overriding the template to display additional fields.
+`kerko.composer.Composer` instance. You usually need to change the default list
+only when overriding the template to display additional fields.
 
 Note that some fields from the default list may be required by Kerko, and
 removing those could cause crashes.
@@ -1102,15 +1091,16 @@ Default value: `"en"`
 
 !!! warning "Modifies the search index"
 
-    Changing this parameter will require that you run the `sync index --full`
-    command. See [synchronization commands] for details.
+    Changing this parameter will require that you run the
+    `kerko sync index --full` command.
+    See [synchronization commands] for details.
 
 ---
 
 ## `kerko.search_fields.*.`
 
-Searchable fields, where `*` is a field key. The default fields fall into
-different tables:
+Searchable fields, where `*` is a field key. The default fields are grouped as
+follows:
 
 - `core.optional.*`: These fields have limited parameters. Their only allowed
   parameters are `boost`, `enabled`, and `scopes`.
@@ -1124,8 +1114,8 @@ The configuration system does not allow adding new fields.
 !!! warning "Modifies the search index schema"
 
     Changing any of the `kerko.search_fields.*` parameters will require that you
-    run the `flask kerko clean index && flask kerko sync index` command, except
-    if you are just disabling a field or changing its `scopes` parameter.
+    run the `kerko clean index && kerko sync index` command, unless you are only
+    disabling a field or changing its `scopes` parameter.
     See [synchronization commands] for details.
 
 ### `analyzer`
@@ -1185,9 +1175,9 @@ Enable the sort option.
 
 !!! tip
 
-    If the bibliography is considered finished, with no future additions to be
-    expected, it may make sense to disable the "Recently added" sort option by
-    setting the `kerko.sorts.recently_added.enabled` parameter to `false`.
+    If no further additions to the bibliography are expected, you may want to
+    disable the "Recently added" sort option by setting the
+    `kerko.sorts.recently_added.enabled` parameter to `false`.
 
 Type: Boolean
 
@@ -1208,26 +1198,33 @@ Type: Integer
 
 !!! tip
 
-    It is recommended that `kerko.sorts.score.weight` has the smallest value of
-    all your sort options. Thus, when a keyword search is performed, sorting by
-    relevance score will be the default, and when no keywords are used in the
-    search, then the sort option with the second smallest weight will be the
-    default one.
+    Assign `kerko.sorts.score.weight` the lowest value of all sort options.
+    Keyword searches will then automatically default to relevance score, while
+    searches without keywords will default to the option with the next-lowest
+    weight.
 
 ---
 
 ## `kerko.templates.`
 
+Parameters in this group allow you to override Kerko's default templates with
+your own.
+
+Paths are relative to the [`INSTANCE_PATH`](config-params.md#instance_path). If
+the template not found there, it is searched in the application's folder (where
+its main Python file is located). If not found there, the template is then
+searched in the Kerko blueprint's templates folder.
+
 ### `search`
 
-Name of the Jinja2 template to render for the search page with list of results.
+Path of the Jinja2 template to render for the search page with list of results.
 
 Type: String <br>
 Default value: `"kerko/search.html.jinja2"`
 
 ### `search_item`
 
-Name of the Jinja2 template to render for the search page with a single
+Path of the Jinja2 template to render for the search page with a single
 bibliographic record.
 
 Type: String <br>
@@ -1235,21 +1232,21 @@ Default value: `"kerko/search-item.html.jinja2"`
 
 ### `item`
 
-Name of the Jinja2 template to render for the bibliographic record view.
+Path of the Jinja2 template to render for the bibliographic record view.
 
 Type: String <br>
 Default value: `"kerko/item.html.jinja2"`
 
 ### `atom_feed`
 
-Name of the Jinja2 template used to render an Atom feed.
+Path of the Jinja2 template used to render an Atom feed.
 
 Type: String <br>
 Default value: `"kerko/atom.xml.jinja2"`
 
 ### `layout`
 
-Name of the Jinja2 template that is extended by the search, search-item, and
+Path of the Jinja2 template that is extended by the search, search-item, and
 item templates.
 
 Type: String <br>
@@ -1257,7 +1254,7 @@ Default value: `"kerko/layout.html.jinja2"`
 
 ### `base`
 
-Name of the Jinja2 template that is extended by the layout template.
+Path of the Jinja2 template that is extended by the layout template.
 
 Type: String <br>
 Default value: `"kerko/base.html.jinja2"`
@@ -1277,17 +1274,17 @@ Default value: `["application/pdf"]`
 
 !!! warning "Modifies the cache"
 
-    Changing this parameter will require that you run the
-    `flask kerko sync --full` command. See [synchronization commands] for
-    details.
+    Changing this parameter will require that you run the `kerko sync --full`
+    command. See [synchronization commands] for details.
 
 ### `csl_style`
 
-The citation style to use for formatted references.
+The citation style to use for formatting references.
 
 Allowed values are either a file name (without the `.csl` extension) found in
 the [Zotero Styles Repository] (e.g., `"apa"`) or the publicly accessible URL of
-a remote CSL file.
+a remote CSL file. Make sure to use a valid CSL style name, otherwise
+synchronization from Zotero will fail.
 
 Type: String <br>
 Default value: `"apa"`.
@@ -1295,7 +1292,7 @@ Default value: `"apa"`.
 !!! warning "Modifies the cache and the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko clean everything && flask kerko sync` command.
+    `kerko clean everything && kerko sync` command.
     See [synchronization commands] for details.
 
 ### `batch_size`
@@ -1308,7 +1305,7 @@ Default value: `50` (this is the maximum currently allowed)
 
 ### `child_include_re`
 
-[Regular expression] to use to include children (e.g. notes, attachments) based
+[Regular expression] to use to include children (e.g., notes, attachments) based
 on their tags. Any child which does not have a tag that matches this regular
 expression will be ignored. If this value is empty (which is the default), all
 children will be accepted unless `kerko.zotero.child_exclude_re` is set and
@@ -1320,17 +1317,17 @@ Default value: `""`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `child_exclude_re`
 
-[Regular expression] to use to exclude children (e.g. notes, attachments) based
-on their tags. Any child that have a tag that matches this regular expression
-will be ignored. If empty, no children will be rejected unless
-`kerko.zotero.child_include_re` is set and the tags of those children do not
-match it. By default, any child having at least one tag that begins with an
-underscore character (`_`) is rejected.
+[Regular expression] to use to exclude children (e.g., notes, attachments) based
+on their tags. Any child that has a matching tag will be ignored. If this
+parameter is empty, no children are excluded unless
+`kerko.zotero.child_include_re` is set, in which case children without matching
+tags are ignored. By default, any child with at least one tag that begins with
+an underscore character (`_`) is rejected.
 
 Type: String <br>
 Default value: `"^_"`
@@ -1338,32 +1335,30 @@ Default value: `"^_"`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `files`
 
-Enable file attachments. If set to `true`, files are downloaded from Zotero and
-saved on the server as part of the cache. Files may be made available for
-download by end users depending on other configuration parameters
-`kerko.zotero.attachments_mime_types`, `kerko.zotero.item_include_re`,
-`kerko.zotero.item_exclude_re`.
+Enable file attachments. When set to `true`, Kerko downloads files from Zotero
+and caches them locally. Whether end users can download files also depends on
+these configuration parameters: `kerko.zotero.attachment_mime_types`,
+`kerko.zotero.item_include_re`, and `kerko.zotero.item_exclude_re`.
 
 Type: Boolean <br>
 Default value: `true`
 
 !!! warning "Modifies the cache and the search index"
 
-    Changing this parameter will require that you run the
-    `flask kerko sync --full` command.
-    See [synchronization commands] for details.
+    Changing this parameter will require that you run the `kerko sync --full`
+    command. See [synchronization commands] for details.
 
 ### `item_include_re`
 
 [Regular expression] to use to include items based on their tags. Any item which
 does not have a tag that matches this regular expression will be ignored. If
-this value is empty (which is the default), all items will be accepted unless
-`kerko.zotero.item_exclude_re` is set which can cause some items to be rejected.
+this value is empty (the default), all items will be accepted unless
+`kerko.zotero.item_exclude_re` is set, in which case some items may be rejected.
 
 Type: String <br>
 Default value: `""`
@@ -1371,16 +1366,16 @@ Default value: `""`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `item_exclude_re`
 
 [Regular expression] to use to exclude items based on their tags. Any item that
-have a tag that matches this regular expression will be excluded. If empty
-(which is the default), no items will be excluded unless
-`kerko.zotero.item_include_re` is set, in which case items that do not have any
-tag that matches it will be excluded.
+has a tag matching this regular expression will be excluded. If this value is
+empty (the default), no items will be excluded unless
+`kerko.zotero.item_include_re` is set, in which case items without a tag
+matching the latter will be excluded.
 
 Type: String <br>
 Default value: `""`
@@ -1388,37 +1383,40 @@ Default value: `""`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `locale`
 
-The locale to use with Zotero API calls. This dictates the locale of Zotero item
-types, field names, creator types and citations.
-Supported locales are listed at https://api.zotero.org/schema, under "locales".
+The locale to use for Zotero API calls. This controls the language used for item
+types, field names, creator types, and citation formatting.
+
+Supported locales are listed under "locales" at https://api.zotero.org/schema.
+Use a supported locale name; synchronization from Zotero will fail otherwise.
+
+Note that some CSL styles are designed for a single language and may ignore this
+parameter.
 
 Type: String <br>
 Default value: `"en-US"`
 
 !!! warning "Modifies the cache and the search index"
 
-    Changing this parameter will require that you run the
-    `flask kerko sync --full` command.
-    See [synchronization commands] for details.
+    Changing this parameter will require that you run the `kerko sync --full`
+    command. See [synchronization commands] for details.
 
 ### `max_attempts`
 
-Maximum number of tries for a Zotero API call that returns an error or that does
-not respond.
+Maximum number of attempts for a Zotero API call that returns an error or fails
+to respond.
 
 Type: Integer <br>
 Default value: `10`
 
 ### `max_concurrent_requests`
 
-Maximum number of allowed connections to the Zotero API at any given time. When
-the limit is reached, any new request is queued and will wait until a prior
-connection finishes.
+Maximum number of concurrent connections to the Zotero API. When the limit is
+reached, new requests are queued until a connection finishes.
 
 Type: Integer <br>
 Default value: `20`
@@ -1437,7 +1435,7 @@ Default value: `""`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `tag_exclude_re`
@@ -1455,7 +1453,7 @@ Default value: `"^_"`
 !!! warning "Modifies the search index"
 
     Changing this parameter will require that you run the
-    `flask kerko sync index --full` command.
+    `kerko sync index --full` command.
     See [synchronization commands] for details.
 
 ### `wait`
@@ -1471,20 +1469,19 @@ Default value: `2`
 
 ## `kerkoapp.proxy_fix.`
 
-When an application is running behind a proxy server, WSGI may see the request
-as coming from that server rather than the real client. Proxies set various
-headers to track where the request actually came from.
+When an application is running behind a proxy server, WSGI sees the request as
+coming from that server rather than the real client. Proxies may set
+`X-Forwarded-` headers to allow the application to track where a request really
+came from. This configuration parameter tells the application how many proxies
+are in front of it, so it can determine which value to trust.
 
-In that case you must tell the application how many proxies set each header so
-it knows what values to trust. However, enable this ONLY if the application is
-actually running behind a proxy; it would be a security issue to trust values
-that came directly from the client rather than a proxy.
+Enable this parameter **only** if the application is actually running behind a
+proxy, and make sure you set the correct number of proxies.
+
+Clients can fake the headers, so trusting values coming from clients is a
+security issue.
 
 Refer to [Tell Flask it is behind a proxy][Flask proxy] for details.
-
-!!! warning
-
-    This parameter is specific to KerkoApp.
 
 ### `enabled`
 
@@ -1536,10 +1533,8 @@ Default value: `0`
 [environment variables]: config-basics.md#environment-variables
 [Ensuring full-text indexing of your attachments in Zotero]: config-guides.md#ensuring-full-text-indexing-of-your-attachments-in-zotero
 [Defining custom facets based on Zotero collections]: config-guides.md#defining-custom-facets-based-on-zotero-collections
-[Flask instance folder]: https://flask.palletsprojects.com/en/2.3.x/config/#instance-folders
 [Flask proxy]: https://flask.palletsprojects.com/en/2.3.x/deploying/proxy_fix/
 [ISO 639-3]: https://iso639-3.sil.org/code_tables/639/data/all
-[KerkoApp]: https://github.com/whiskyechobravo/kerkoapp
 [Python logging documentation]: https://docs.python.org/3/library/logging.html
 [pycountry]: https://github.com/pycountry/pycountry
 [pytz]: https://pypi.org/project/pytz/

@@ -1,11 +1,16 @@
+import os
+import sys
+from collections.abc import Callable
 from datetime import datetime
+from importlib import import_module
+from pathlib import Path
 from typing import Any
 
 import click
 import tomli_w
 import wrapt
 from flask import current_app
-from flask.cli import with_appcontext
+from flask.cli import FlaskGroup, with_appcontext
 
 from kerko.cache import delete_cache, sync_cache
 from kerko.config_helpers import is_toml_serializable
@@ -22,6 +27,45 @@ def execution_time_logger(wrapped, _instance, args, kwargs):
     return return_value
 
 
+def _set_instance_path(
+    ctx: click.Context,
+    _param: click.Parameter,
+    value: str | None,
+) -> str | None:
+    if value is not None:
+        # Save environment variable.
+        previous = os.environ.get("KERKO_INSTANCE_PATH")
+        # Supersede environment variable with CLI parameter value.
+        os.environ["KERKO_INSTANCE_PATH"] = value
+
+        def restore() -> None:
+            if previous is None:
+                os.environ.pop("KERKO_INSTANCE_PATH", None)
+            else:
+                os.environ["KERKO_INSTANCE_PATH"] = previous
+
+        # Restore environment variable once the command has completed.
+        ctx.call_on_close(restore)
+    return value
+
+
+def _instance_path_option_kwargs() -> dict[str, Any]:
+    return {
+        "metavar": "PATH",
+        "type": click.Path(exists=True, file_okay=False, resolve_path=True),
+        "expose_value": False,
+        "callback": _set_instance_path,
+        "help": (
+            "Path of the directory where Kerko may find configuration and data files. "
+            "Takes precedence over the KERKO_INSTANCE_PATH environment variable."
+        ),
+    }
+
+
+def instance_path_option(func: Callable[..., Any]) -> Callable[..., Any]:
+    return click.option("--instance-path", **_instance_path_option_kwargs())(func)
+
+
 @click.group()
 def cli() -> None:
     """Run a Kerko subcommand."""
@@ -33,6 +77,7 @@ def cli() -> None:
     default="everything",
     type=click.Choice(["cache", "index", "everything"], case_sensitive=False),
 )
+@instance_path_option
 @click.option(
     "--full/--incremental",
     default=False,
@@ -55,6 +100,7 @@ def sync(target: str, full: bool) -> None:
     "target",
     type=click.Choice(["cache", "index", "everything"], case_sensitive=False),
 )
+@instance_path_option
 @click.option(
     "--files/--no-files",
     default=False,
@@ -71,6 +117,7 @@ def clean(target: str, files: bool) -> None:
 
 
 @cli.command(context_settings={"show_default": True})
+@instance_path_option
 @except_raise(KerkoError, click.Abort)
 @with_appcontext
 def count() -> None:
@@ -88,6 +135,7 @@ def count() -> None:
 
 
 @cli.command(context_settings={"show_default": True})
+@instance_path_option
 @click.option(
     "--show-secrets/--hide-secrets",
     default=False,
@@ -137,6 +185,39 @@ def config(show_secrets: bool) -> None:
     click.echo(tomli_w.dumps(serializable_config))
 
 
+@cli.command
+@click.argument(
+    "instance_folder",
+    required=True,
+    type=click.Path(exists=False, resolve_path=True),
+)
+def startproject(instance_folder: str) -> None:
+    """Generate an initial config by answering a few prompts."""
+    try:
+        # Attempt to import optional dependencies.
+        cookiecutter = import_module("cookiecutter.main").cookiecutter
+        cookiecutter_exceptions = import_module("cookiecutter.exceptions")
+
+        # Run cookiecutter with the 'startproject' template.
+        template_path = Path(__file__).parent / "cookiecutters" / "startproject"
+        try:
+            cookiecutter(
+                str(template_path),
+                output_dir=instance_folder,
+                extra_context={"__instance_path": instance_folder},
+            )
+        except cookiecutter_exceptions.CookiecutterException as e:
+            msg = f"Could not create the instance folder.\n{e}"
+            raise click.ClickException(msg) from e
+    except ImportError as e:
+        msg = (
+            "This command requires extras that are not installed by default. "
+            "Install them with the following command:\n"
+            "    pip install kerko[wizard]"
+        )
+        raise click.ClickException(msg) from e
+
+
 def _format_elapsed_time(start_time):
     elapsed_time = int(round((datetime.now() - start_time).total_seconds()))
     elapsed_min, elapsed_sec = elapsed_time // 60, elapsed_time % 60
@@ -147,3 +228,44 @@ def _format_elapsed_time(start_time):
     else:
         s += (" {n} seconds" if elapsed_sec > 1 else " {n} second").format(n=elapsed_sec)
     return s
+
+
+class KerkoGroup(FlaskGroup):
+    """A group of commands that includes both Flask's commands and Kerko's."""
+
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__(
+            name="kerko",
+            add_default_commands=True,
+            add_version_option=False,
+            **kwargs,
+        )
+        # Append instance_path option to wrapped Flask commands.
+        for command in self.commands.values():
+            if not any(param.name == "instance_path" for param in command.params):
+                command.params.append(
+                    click.Option(
+                        ["--instance-path"],
+                        **_instance_path_option_kwargs(),
+                    )
+                )
+        # Append commands from the present module.
+        for command in cli.commands.values():
+            self.add_command(command)
+
+    def list_commands(self, ctx: click.Context) -> list[str]:
+        # List the commands without loading the Flask app, so that `kerko --help` remains usable
+        # even when the configuration is incomplete.
+        return click.Group.list_commands(self, ctx)
+
+
+def main() -> None:
+    """
+    Run the Kerko CLI.
+
+    This injects a default value for FLASK_APP to use the application provided by Kerko. Thus, the
+    'kerko' command works without the user setting a value for the FLASH_APP environment variable.
+    """
+    os.environ.setdefault("FLASK_APP", "kerko.app.wsgi:app")
+    group = KerkoGroup()
+    group.main(args=sys.argv[1:], prog_name="kerko")

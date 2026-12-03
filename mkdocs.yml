@@ -9,6 +9,7 @@ nav:
   - config-guides.md
   - troubleshooting.md
   - localization.md
+  - customizing.md
   - deploying.md
   - upgrading.md
   - changelog.md

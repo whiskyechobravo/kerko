@@ -402,7 +402,7 @@ class LinkByEndpointModel(LinkModel):
     @model_validator(mode="after")
     def validate_scheme(self):
         if self.scheme and not self.external:
-            msg = "When specifying 'scheme', 'external' must be true."
+            msg = "When specifying 'scheme', 'external' must be true"
             raise ValueError(msg)
         return self
 
@@ -613,7 +613,7 @@ def parse_config(
             config_set(config, key, parsed.model_dump())
             config[f"kerko_config.{key}"] = parsed
     except ValidationError as e:
-        msg = f"Invalid configuration. {e}"
+        msg = f"Invalid configuration.\n{e}"
         raise RuntimeError(msg) from e
 
 

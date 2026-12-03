@@ -20,7 +20,7 @@ def data_path() -> Path:
     resolved as an absolute path under the application's instance folder.
     """
     instance_path = Path(current_app.instance_path)
-    config_data_path = Path(current_app.config.get("DATA_PATH", "kerko"))
+    config_data_path = Path(current_app.config.get("DATA_PATH", "data/kerko"))
     return instance_path / config_data_path
 
 

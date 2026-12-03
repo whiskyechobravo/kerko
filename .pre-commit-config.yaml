@@ -6,6 +6,7 @@ repos:
       - id: check-added-large-files
       - id: check-ast
       - id: check-toml
+        exclude: ^.+/\{\{.?cookiecutter.__instance_path.?\}\}/.+$
       - id: check-yaml
       - id: debug-statements
       - id: detect-private-key

@@ -1,0 +1,128 @@
+# This file contains the general Kerko configuration parameters.
+
+ZOTERO_LIBRARY_ID = "{{ cookiecutter.zotero_library_id }}"
+ZOTERO_LIBRARY_TYPE = "{{ cookiecutter.zotero_library_type }}"
+
+DATA_PATH = "data/kerko"
+
+BABEL_DEFAULT_LOCALE = "{{ cookiecutter.babel_locale }}"
+BABEL_DEFAULT_TIMEZONE = "UTC"
+
+# Most parameters have a default value. Deleting such parameter from this file
+# does not disable a feature but merely reset the paramter to its default value.
+
+[kerko.meta]
+
+title = "{{ cookiecutter.project_name }}"
+google_analytics_id = ""
+
+[kerko.link_groups]
+
+    [[kerko.link_groups.navbar]]
+    text = "{{ cookiecutter.project_name }}"
+    type = "endpoint"
+    endpoint = "kerko.search"
+
+    # # This shows how to add a link to a parent organization as the first
+    # # breadcrumb item. Comment out the code and set proper values if desired.
+    # [[kerko.link_groups.breadcrumb_base]]
+    # text = "My Organization"
+    # type = "url"
+    # url = "http://example.com"
+
+    [[kerko.link_groups.breadcrumb_base]]
+    text = "{{ cookiecutter.project_name }}"
+    type = "endpoint"
+    endpoint = "kerko.search"
+
+[kerko.zotero]
+
+csl_style = "{{ cookiecutter.zotero_csl_style }}"
+locale = "{{ cookiecutter.zotero_locale }}"
+files = {{ cookiecutter.zotero_files|lower }}
+item_include_re = ''
+item_exclude_re = ''
+child_include_re = ''
+child_exclude_re = '^_'
+tag_include_re = ''
+tag_exclude_re = '^_'
+
+[kerko.search]
+
+fulltext = {{ cookiecutter.search_fulltext|lower }}
+whoosh_language = "{{ cookiecutter.search_language }}"
+
+{%- if not cookiecutter.search_fulltext %}
+
+[kerko.scopes]
+
+    [kerko.scopes.metadata]
+    enabled = false  # With fulltext disabled, this scope is redundant (same effect as kerko.scopes.all).
+
+    [kerko.scopes.fulltext]
+    enabled = false
+
+{%- endif %}
+
+[kerko.facets]
+
+    [kerko.facets.tag]
+    enabled = true
+    weight = 100
+    initial_limit = 10
+    initial_limit_leeway = 4
+    sort_by = ["label"]
+    sort_reverse = false
+    item_view = true
+
+    [kerko.facets.item_type]
+    enabled = true
+    weight = 200
+    initial_limit = 10
+    initial_limit_leeway = 4
+    sort_by = ["label"]
+    sort_reverse = false
+    item_view = false
+
+    [kerko.facets.year]
+    enabled = true
+    weight = 300
+    initial_limit = 0
+    initial_limit_leeway = 0
+    sort_by = ["label"]
+    sort_reverse = false
+    item_view = false
+
+    [kerko.facets.language]
+    enabled = true
+    weight = 320
+    initial_limit = 10
+    initial_limit_leeway = 4
+    sort_by = ["label"]
+    sort_reverse = false
+    item_view = false
+    values_separator_re = ";"
+    normalize = true
+    locale = "en"
+    allow_invalid = true
+
+    [kerko.facets.link]
+    enabled = false
+    weight = 400
+    sort_by = ["label"]
+    sort_reverse = false
+    item_view = false
+
+    # This shows how a collection-based facet might be configured.
+    [kerko.facets.my_custom_facet]
+    enabled = false  # No effect unless this is set to true.
+    type = "collection"
+    collection_key = "AAAAAAAA"
+    filter_key = "my_custom_facet"
+    title = "My custom facet"
+    weight = 50
+    initial_limit = 10
+    initial_limit_leeway = 4
+    sort_by = ["count", "label"]
+    sort_reverse = false
+    item_view = true

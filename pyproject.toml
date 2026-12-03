@@ -1,6 +1,6 @@
 [project]
 name = "Kerko"
-description = "A Flask blueprint that provides a faceted search interface for bibliographies based on Zotero."
+description = "A web application that can provide a faceted search interface for a bibliography managed with Zotero."
 authors = [
     {name = "David Lesieur", email="kerko@whiskyechobravo.com"},
 ]
@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Database :: Front-Ends",
     "Topic :: Education",
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
@@ -56,12 +57,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-tests = [
-    "coverage >= 6.1.2, < 8",
-    "elementpath >= 5, < 6",
-    "lxml >= 5.0.2, < 7",
-    "tox >= 4.24.2, < 5",
-]
 dev = [
     "mypy >= 1.16.1",
     "pip-tools >= 5.5.0",
@@ -73,12 +68,24 @@ docs = [
     "mkdocs-material >= 9.4, < 10",
     "mike >= 1.1.2, < 3",
 ]
+tests = [
+    "coverage >= 6.1.2, < 8",
+    "elementpath >= 5, < 6",
+    "lxml >= 5.0.2, < 7",
+    "tox >= 4.24.2, < 5",
+]
+wizard = [
+    "cookiecutter >= 2.7.1",
+]
 
 [project.urls]
 Documentation = "https://whiskyechobravo.github.io/kerko/"
 Code = "https://github.com/whiskyechobravo/kerko"
 Changes = "https://github.com/whiskyechobravo/kerko/blob/main/CHANGELOG.md"
 Issues = "https://github.com/whiskyechobravo/kerko/issues"
+
+[project.scripts]
+kerko = "kerko.cli:main"
 
 [project.entry-points."flask.commands"]
 kerko = "kerko.cli:cli"
@@ -190,7 +197,7 @@ known-first-party = ["kerko"]
 convention = "google"
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.15"
 files = ["src"]
 # TODO: Stricter type checking. https://mypy.readthedocs.io/en/stable/existing_code.html#introduce-stricter-options
 
@@ -206,7 +213,7 @@ ignore_missing_imports = true
 
 [tool.tox]
 requires = ["tox>=4.24.2"]
-env_list = ["3.11", "3.12", "3.13", "3.14"]
+env_list = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 skip_missing_interpreters = true
 
 [tool.tox.env_run_base]
