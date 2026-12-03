@@ -20,12 +20,17 @@ New features:
   `KERKO_INSTANCE_PATH` environment variable. The instance path is the default
   location for configuration files.
 
+Bug fixes:
+
+- Fix grammar error in 404 error page. Thanks to [Klaus Thoden](https://github.com/kthth).
+
 Other changes:
 
 - Require the `KERKO_` prefix for environment variables, instead of `KERKOAPP_`.
   The latter may still be used, but is deprecated and will not be supported by
   Kerko 2.x.
 - Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.
+- Update German (de) translation. Thanks to [Klaus Thoden](https://github.com/kthth).
 - Add support for Python 3.15.
 
 Breaking changes:
