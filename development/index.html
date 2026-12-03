@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -591,6 +591,33 @@
   
   
     <li class="md-nav__item">
+      <a href="customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="deploying/" class="md-nav__link">
         
   
@@ -847,44 +874,32 @@
 
 
 <h1 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h1>
-<p><a href="https://github.com/whiskyechobravo/kerko">Kerko</a> is a web application component that provides a user-friendly search and
-browsing interface for sharing a bibliography managed with the <a href="https://www.zotero.org/">Zotero</a>
+<p><a href="https://github.com/whiskyechobravo/kerko">Kerko</a> is a web application that can provide a user-friendly search and
+browsing interface for a bibliography that is managed with the <a href="https://www.zotero.org/">Zotero</a>
 reference manager.</p>
 <p>The combination of Kerko and Zotero gives you the best of both worlds: a rich
-but easy to use web interface for end-users of the bibliography, and a
-well-established and powerful bibliographic reference management tool for
-individuals or teams working on the bibliography's content.</p>
+but easy-to-use web interface for end users of the bibliography, and a
+well-established and powerful reference management tool for individuals or teams
+working on the bibliography's content.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p>A Kerko-powered bibliography is managed using Zotero, and stored in the cloud on
-zotero.org, while Kerko itself is incorporated into an application which is
-installed on a web server. The bibliographic references may reside in a Zotero
-group library, where multiple users may collaborate to manage the content, or in
-a Zotero private library. On the web server, Kerko maintains a search index,
-which is a copy of the Zotero library that is optimized for search. When users
-interact with the web application, Kerko gets all the required data from that
-search index, without ever contacting zotero.org. It is through a scheduled
-task, which runs at regular intervals, that Kerko automatically brings its
-search index up to date by using the <a href="https://www.zotero.org/support/dev/web_api/start">Zotero Web API</a> to
-retrieve the latest data from zotero.org.</p>
-<p>Kerko is implemented in <a href="https://www.python.org/">Python</a> using the <a href="https://pypi.org/project/Flask/">Flask</a> framework. As an application
-component, Kerko only works when incorporated into a Flask application. Such an
-application, <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>, is available for you to use, and can be deployed on a
-web server. KerkoApp can be seen as just a thin layer over Kerko. It might work
-for you if you like the default appearance, and if the provided configuration
-options are sufficient for your needs.</p>
-<p>For more advanced needs, you could consider building a custom application,
-possibly derived from KerkoApp, where additional customizations could be
-implemented in Python. In this scenario, it is not recommended that you change
-Kerko itself, but that you use Kerko's Python API to implement your
-customizations. Kerko is actually a Flask "<a href="https://flask.palletsprojects.com/en/latest/blueprints/">blueprint</a>"
-(similar to what some other systems might call a plugin or an extension), which
-allows a modular architecture where the application integrates and extends
-Kerko, and possibly other blueprints as well; the Kerko-powered bibliography
-could be just one component of a larger Flask application.</p>
+<p>A Kerko-powered bibliography is managed in Zotero, with its data stored on
+zotero.org. References can reside in a group library, where multiple users can
+collaborate, or in a personal library. Kerko is an application installed on a
+web server. It maintains a search-optimized copy of the Zotero library. When
+users interact with the web application, Kerko retrieves all required data from
+this search index, without contacting zotero.org directly. A scheduled task uses
+the <a href="https://www.zotero.org/support/dev/web_api/start">Zotero Web API</a> to retrieve the latest data from zotero.org
+and updates the search index.</p>
+<p>Kerko is implemented in <a href="https://www.python.org/">Python</a> with the <a href="https://pypi.org/project/Flask/">Flask</a> framework and offers many
+configuration options for adapting it to your project. You can customize its
+appearance with <a href="https://pypi.org/project/Jinja2/">Jinja</a> templates that partially or fully override the
+defaults. For deeper customizations, you can write plugins in Python, or build a
+custom application. Kerko is designed as a modular component for Flask, so you
+can integrate your Kerko-powered bibliography into a larger Flask application
+with little effort.</p>
 <h2 id="demo-site">Demo site<a class="headerlink" href="#demo-site" title="Permanent link">&para;</a></h2>
-<p>A <a href="https://demo.kerko.whiskyechobravo.com">demo site</a>, which is based on <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>, is available for you
-to try. You may also view the <a href="https://www.zotero.org/groups/2348869/kerko_demo/items">Zotero library</a> that contains the
-source data for the demo site.</p>
+<p>A <a href="https://demo.kerko.whiskyechobravo.com">demo site</a> is available for you to try. You may also view the
+<a href="https://www.zotero.org/groups/2348869/kerko_demo/items">Zotero library</a> that contains the source data for the demo site.</p>
 <h2 id="sites-using-kerko">Sites using Kerko<a class="headerlink" href="#sites-using-kerko" title="Permanent link">&para;</a></h2>
 <p>Here are some sites that are powered by Kerko:</p>
 <ul>
@@ -929,7 +944,7 @@ source data for the demo site.</p>
 <li>Sequence of words (with double quotes), e.g., <code>"a b c"</code>. The default
   difference between word positions is 1, meaning that an item will match if
   it contains the words next to each other, but a different maximum distance
-  may be selected (with the tilde character), e.g. <code>"web search"~2</code> allows
+  may be selected (with the tilde character), e.g., <code>"web search"~2</code> allows
   up to 1 word between <code>web</code> and <code>search</code>, meaning it could match <code>web site
   search</code> as well as <code>web search</code>.</li>
 <li>Term boosting (with the caret), e.g., <code>faceted^2 search browsing^0.5</code>
@@ -947,18 +962,17 @@ source data for the demo site.</p>
 <li>Scope of search: users may choose to search everywhere, in
   author/contributor names, in titles, in publication years, in all fields
   (i.e., in metadata and notes), or in documents (i.e., in the text content
-  of attachments). Applications may provide additional choices.</li>
+  of attachments). Plugins can provide additional choices.</li>
 </ul>
 </li>
-<li><strong>Faceted browsing</strong>: allows filtering by topic (Zotero tag), by resource type
-  (Zotero item type), by publication year, or by resource language. Moreover,
-  you may define <a href="config-guides/#defining-custom-facets-based-on-zotero-collections">additional
-  facets</a>
-  modeled on collections and subcollections; in such case, any collection can be
-  represented as a facet, and each subcollection as a value within that facet.
-  By taking advantage of Zotero's ability to assign any given item to multiple
-  collections, a faceted classification scheme can be designed, including
-  hierarchical subdivisions within facets.</li>
+<li><strong>Faceted browsing</strong>: allows filtering by topic (Zotero tag), resource type
+  (Zotero item type), publication year, or resource language. You can also
+  define additional facets <a href="config-guides/#defining-custom-facets-based-on-zotero-collections">modeled on collections and
+  subcollections</a>.
+  Any top-level collection can be selected to become a facet, and subcollections
+  become hierarchical subdivisions in that facet. Because any item in Zotero can
+  be assigned to multiple collections, you can design a <a href="https://en.wikipedia.org/wiki/Faceted_classification">faceted
+  classification</a>.</li>
 <li><strong>Relevance scoring</strong>: provided by the <a href="https://pypi.org/project/Whoosh/">Whoosh</a> library and based on the
   <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25F</a> algorithm, which determines how important a term is to a document in
   the context of the whole collection of documents, while taking into account
@@ -970,36 +984,37 @@ source data for the demo site.</p>
   other hand, has no effect on the score because it asks "does this document
   match this query clause?", which leads to a yes or no answer.</li>
 <li><strong>Sort options</strong>: by relevance score (only applicable to keyword search), by
-  publication date, by author, by title.</li>
-<li><strong>Citation styles</strong>: any from the <a href="https://www.zotero.org/styles/">Zotero Style Repository</a>, or
-  custom stylesheet defined in the <a href="https://citationstyles.org/">Citation Style Language</a> (stylesheet
-  must be accessible by URL).</li>
+  recently added, by publication date, by author, by title. Plugins can provide
+  additional choices.</li>
+<li><strong>Citation styles</strong>: any style from the <a href="https://www.zotero.org/styles/">Zotero Style
+  Repository</a>, or a custom style defined in the <a href="https://citationstyles.org/">Citation Style
+  Language</a> and accessible by URL.</li>
 <li><strong>Language support</strong>: the default language of the user interface is English,
-  but <a href="https://github.com/whiskyechobravo/kerko/tree/main/src/kerko/translations">some translations</a> are provided. Additional
-  translations may be created using gettext-compatible tools (see <a href="localization/#translating-kerko">Translating
-  Kerko</a>). Also to consider: locales
-  supported by the <a href="https://api.zotero.org/schema">Zotero Data Schema</a> (which provides the names
-  of fields, item types and author types displayed by Kerko); languages
-  supported by Whoosh (which provides the search capabilities), i.e., ar, da,
-  nl, en, fi, fr, de, hu, it, no, pt, ro, ru, es, sv, tr.</li>
+  but <a href="https://github.com/whiskyechobravo/kerko/tree/main/src/kerko/translations">some translations</a> are provided. You can create
+  additional translations using gettext-compatible tools (see <a href="localization/#translating-kerko">Translating
+  Kerko</a>). Note you should also consider the
+  locales supported by the <a href="https://api.zotero.org/schema">Zotero Data Schema</a> (it provides
+  names for the fields, item types, and creator types displayed by Kerko), and
+  language analysis supported by the underlying Whoosh search engine (ar, da,
+  nl, en, fi, fr, de, hu, it, no, pt, ro, ru, es, sv, tr).</li>
 <li><strong>Semantic markup</strong>: pages generated by Kerko embed HTML markup that can be
   detected by web crawlers (helping the indexing of your records by search
   engines) or by web browsers (allowing users of reference management tools to
-  easily import metadata in their library). Supported schemes are:<ul>
-<li><a href="https://en.wikipedia.org/wiki/COinS">OpenURL COinS</a>, in search results pages and individual
+  easily import metadata into their library). Supported schemes are:<ul>
+<li><a href="https://en.wikipedia.org/wiki/COinS">OpenURL COinS</a>, on search results pages and individual
   bibliographic record pages. COinS is recognized by <a href="https://en.wikipedia.org/wiki/COinS#Client_tools">many reference
   management tools</a>, including the <a href="https://www.zotero.org/download/connectors">Zotero
   Connector</a> browser extension.</li>
-<li>Highwire Press tags, in the individual bibliographic record pages of book,
-  conference paper, journal article, report or thesis items. These tags are
-  recommended for indexing by <a href="https://scholar.google.ca/intl/en/scholar/inclusion.html#indexing">Google Scholar</a>, and
-  are recognized by many other databases and reference management tools,
-  including the <a href="https://www.zotero.org/download/connectors">Zotero Connector</a> browser extension.</li>
+<li>Highwire Press tags on bibliographic record pages for books, conference
+  papers, journal articles, reports, and theses. These tags are recommended
+  for indexing by <a href="https://scholar.google.ca/intl/en/scholar/inclusion.html#indexing">Google Scholar</a>. Many databases and
+  reference management tools also recognize them, including the <a href="https://www.zotero.org/download/connectors">Zotero
+  Connector</a> browser extension.</li>
 </ul>
 </li>
 <li><strong>Web feeds</strong>: users of news aggregators or feed readers may get updates when
-  new bibliographic records are added. They may subscribe to the main feed, or
-  to one or more custom feeds.<ul>
+  new bibliographic records are added. They may subscribe to the main feed or to
+  one or more custom feeds.<ul>
 <li>The main feed lists the most recently added bibliographic records.</li>
 <li>Any search page has a related custom feed that lists the most recently
   added bibliographic records that match the search criteria. Thus, a user
@@ -1008,63 +1023,54 @@ source data for the demo site.</p>
 <li>Feeds are provided in the <a href="https://en.wikipedia.org/wiki/Atom_(web_standard)">Atom syndication format</a>.</li>
 <li>Basic metadata is provided directly in the feeds, using both Atom and
   unqualified <a href="https://en.wikipedia.org/wiki/Dublin_Core">Dublin Core</a> elements.</li>
-<li>An age limit may be configured to exclude older items from the feeds. This
-  may be useful to bibliographies that are frequently updated and mostly
-  meant to promote recent literature (all resources still remain visible to
-  the search interface regardless of their age).</li>
+<li>An age limit can be configured to exclude older items from feeds. This is
+  useful for bibliographies that are frequently updated and intended to
+  highlight recent literature. All resources remain visible through the
+  search interface regardless of age.</li>
 </ul>
 </li>
-<li><strong>Sitemap</strong>: an <a href="https://www.sitemaps.org/">XML Sitemap</a> is automatically generated, and you
-  may use it to help search engines discover your bibliographic records.</li>
+<li><strong>Sitemap</strong>: an <a href="https://www.sitemaps.org/">XML Sitemap</a> is generated automatically to help
+  search engines discover your bibliographic records.</li>
 <li><strong>Exporting</strong>: users may export individual records as well as complete
   bibliographies corresponding to search results. By default, download links are
-  provided for the RIS and BibTeX formats, but applications may be configured to
-  export <a href="https://www.zotero.org/support/dev/web_api/v3/basics#export_formats">any format supported by the Zotero API</a>.</li>
+  provided for the RIS and BibTeX formats, but <a href="https://www.zotero.org/support/dev/web_api/v3/basics#export_formats">any format supported by the
+  Zotero API</a> can be configured.</li>
 <li><strong>Printing</strong>: stylesheets are provided for printing individual bibliographic
   records as well as lists of search results. When printing search results, all
-  results get printed (not just the current page of results).</li>
+  results are printed (not just the current page of results).</li>
 <li><strong>Notes and attachments</strong>: notes, attached files, and attached links to URIs
   are synchronized from zotero.org and made available to users of the
   bibliography. Regular expressions may be used to include or exclude such child
   items from the bibliography, based on their tags.</li>
-<li><strong>DOI, ISBN and ISSN resolver</strong>: items that have such identifier in your
-  library can be referenced by appending their identifier to your Kerko site's
-  base URL.</li>
-<li><strong>Relations</strong>: bibliographic record pages show links to related items, if any.
-  You may define such relations using Zotero's <em>Related</em> field. Moreover, Kerko
-  adds the <em>Cites</em> and <em>Cited by</em> relation types, which can be managed in Zotero
-  through notes (see <a href="config-guides/#providing-cites-and-cited-by-relations">
-  guide</a>). Custom
-  applications can add more types of relations if desired.</li>
+<li><strong>DOI, ISBN, and ISSN resolver</strong>: items with one of these identifiers can be
+  referenced by appending the identifier to your Kerko site's base URL.</li>
+<li><strong>Relations</strong>: bibliographic record pages display links to related items, if
+  any. You can define relations using Zotero's <em>Related</em> field. Kerko also adds
+  the <em>Cites</em> and <em>Cited by</em> relation types, which you can manage in Zotero
+  through notes. See the <a href="config-guides/#providing-cites-and-cited-by-relations">configuration
+  guide</a>. Plugins can
+  add more relation types.</li>
 <li><strong>Pages</strong>: basic informational pages can be defined using content from Zotero
   standalone notes (see
   <a href="config-guides/#creating-custom-content-pages-based-on-zotero-standalone-notes">guide</a>).</li>
-<li><strong>Badges</strong>: custom applications can have icons conditionally displayed next to
-  items.</li>
+<li><strong>Badges</strong>: plugins can add icons to be conditionally displayed next to items.</li>
 <li><strong>Responsive design</strong>: the simple default implementation works on large
   monitors as well as on small screens. It is based on <a href="https://getbootstrap.com/">Bootstrap</a>.</li>
-<li><strong>Google Analytics integration</strong>: just provide a Google Analytics stream ID to
-  have Kerko automatically include the tracking code into its pages.</li>
-<li><strong>Integration</strong>: as a Flask <a href="https://flask.palletsprojects.com/en/latest/blueprints/">blueprint</a>, Kerko can be
-  integrated into any Flask application. For a standalone application, however,
-  you may simply <a href="getting-started/#getting-started-with-kerkoapp">install
-  KerkoApp</a>.</li>
-<li><strong>Customizable front-end</strong>: applications may partly or fully replace the
-  default templates, scripts and stylesheets with their own.</li>
+<li><strong>Google Analytics integration</strong>: provide a Google Analytics measurement ID
+  for Kerko to include the tracking code in its pages automatically.</li>
+<li><strong>Customizable front-end</strong>: custom templates can partially or fully override
+  the defaults, and provide custom CSS or JavaScript.</li>
 <li><strong>Plugin system</strong>: more advanced customizations can be implemented through
   plugins.</li>
+<li><strong>Integration</strong>: as a Flask <a href="https://flask.palletsprojects.com/en/latest/blueprints/">blueprint</a>, Kerko can be
+  integrated into any Flask application.</li>
 <li><strong>Command line interface (CLI)</strong>: commands for synchronizing with Zotero,
   deleting Kerko data, and reviewing configuration.</li>
-</ul>
-<p><a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a> is a standalone application built around Kerko. It inherits all of
-Kerko's features and it provides a few additions of its own:</p>
-<ul>
 <li><strong>Configuration files</strong>: allow separation of configuration from code and
   enable the <a href="https://12factor.net/config">Twelve-factor App</a> methodology. Environment
   variables and <a href="https://toml.io/">TOML</a> configuration files are supported. Secrets,
-  server-specific parameters, and general parameters can be configured in
+  host-specific parameters, and general parameters can be configured in
   separate files.</li>
-<li><strong>Error page templates</strong> for common HTTP errors.</li>
 <li><strong>Syslog logging</strong> handler (for Unix environments).</li>
 </ul>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
@@ -1079,12 +1085,12 @@ The main ones are:</p>
 <li><a href="https://pypi.org/project/Flask-Babel/">Flask-Babel</a>: integration of Flask and Babel.</li>
 <li><a href="https://pypi.org/project/Flask-WTF/">Flask-WTF</a>: integration of Flask and WTForms.</li>
 <li><a href="https://pypi.org/project/Jinja2/">Jinja2</a>: template engine.</li>
-<li><a href="https://github.com/whiskyechobravo/karboni">Karboni</a>: mirror a Zotero library into a SQL database.</li>
+<li><a href="https://github.com/whiskyechobravo/karboni">Karboni</a>: mirroring a Zotero library to a SQL database.</li>
 <li><a href="https://pypi.org/project/pluggy/">Pluggy</a>: plugin management and hook calling.</li>
 <li><a href="https://pypi.org/project/pydantic/">Pydantic</a>: configuration parsing and validation.</li>
 <li><a href="https://pypi.org/project/w3lib/">w3lib</a>: URL and HTML manipulation utilities.</li>
 <li><a href="https://pypi.org/project/Werkzeug/">Werkzeug</a>: WSGI web application library (also required by Flask).</li>
-<li><a href="https://pypi.org/project/Whoosh/">Whoosh</a>: pure Python full-text indexing and searching library.</li>
+<li><a href="https://pypi.org/project/Whoosh/">Whoosh</a>: a pure-Python library for full-text indexing and search.</li>
 <li><a href="https://pypi.org/project/WTForms/">WTForms</a>: web forms validation and rendering library.</li>
 </ul>
 <p>The following front-end resources are loaded from CDNs by Kerko's default
@@ -1100,16 +1106,15 @@ templates (but could be completely removed or replaced in custom templates):</p>
 <p>Before choosing Kerko for your project, you might want to review the following
 known limitations of Kerko:</p>
 <ul>
-<li>The system can handle relatively large bibliographies (it has been tested with
-  over 15,000 references), but the number of distinct facet values can have more
-  impact on response times than the number of records. For the best response
-  times, it is recommended to limit the number of distinct facet values under a
-  few hundreds.</li>
-<li>Kerko can only manage a single bibliography per application.</li>
-<li>Although Kerko can be integrated in a multilingual web application were the
-  visitor may select a language, Zotero does not provide a way to manage tags or
+<li>Kerko can handle relatively large bibliographies (it has been tested with over
+  15,000 references). However, response times are affected more by the number of
+  distinct facet values than by the number of records. For best performance, we
+  recommend limiting the number of distinct facet values to a few hundred.</li>
+<li>Kerko can only manage a single bibliography per instance.</li>
+<li>Although Kerko can be integrated into a multilingual web application in which
+  visitors can select a language, Zotero does not provide a way to manage tags or
   collections in multiple languages. Thus, there is no easy way for Kerko to
-  provide those names in the user's selected language.</li>
+  translate those names in multiple languages.</li>
 <li>Whoosh does not provide much out-of-the-box support for non-Western languages.
   Therefore, search might not work very well with such languages.</li>
 <li>Zotero is the sole reference management tool supported as a back-end to Kerko.</li>
@@ -1210,10 +1215,10 @@ known limitations of Kerko:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

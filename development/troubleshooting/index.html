@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -486,10 +486,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#no-such-command-kerko-error-when-running-flask" class="md-nav__link">
+  <a href="#internal-server-error-500-when-trying-to-synchronize-with-zotero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        No such command "kerko" error when running Flask
+        Internal Server Error (500) when trying to synchronize with Zotero
       
     </span>
   </a>
@@ -497,10 +497,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gateway-time-out-504-errors-when-synchronizing-with-zotero" class="md-nav__link">
+  <a href="#gateway-time-out-504-when-trying-to-synchronize-with-zotero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gateway Time-out (504) errors when synchronizing with Zotero
+        Gateway Time-out (504) when trying to synchronize with Zotero
       
     </span>
   </a>
@@ -508,21 +508,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuration-parameter-change-has-no-effect" class="md-nav__link">
+  <a href="#configuration-change-has-no-effect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuration parameter change has no effect
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#custom-application-conflicting-package-versions-with-standard-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Custom application: Conflicting package versions with standard installation
+        Configuration change has no effect
       
     </span>
   </a>
@@ -552,6 +541,33 @@
     
   
     Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
   
 
     
@@ -728,10 +744,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#no-such-command-kerko-error-when-running-flask" class="md-nav__link">
+  <a href="#internal-server-error-500-when-trying-to-synchronize-with-zotero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        No such command "kerko" error when running Flask
+        Internal Server Error (500) when trying to synchronize with Zotero
       
     </span>
   </a>
@@ -739,10 +755,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gateway-time-out-504-errors-when-synchronizing-with-zotero" class="md-nav__link">
+  <a href="#gateway-time-out-504-when-trying-to-synchronize-with-zotero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gateway Time-out (504) errors when synchronizing with Zotero
+        Gateway Time-out (504) when trying to synchronize with Zotero
       
     </span>
   </a>
@@ -750,21 +766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuration-parameter-change-has-no-effect" class="md-nav__link">
+  <a href="#configuration-change-has-no-effect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuration parameter change has no effect
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#custom-application-conflicting-package-versions-with-standard-installation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Custom application: Conflicting package versions with standard installation
+        Configuration change has no effect
       
     </span>
   </a>
@@ -805,32 +810,27 @@
 
 
 <h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
-<h2 id="no-such-command-kerko-error-when-running-flask">No such command "kerko" error when running Flask<a class="headerlink" href="#no-such-command-kerko-error-when-running-flask" title="Permanent link">&para;</a></h2>
-<p>Make sure to run the <code>flask</code> command from the application's directory (where the
-<code>wsgi.py</code> file is found).</p>
-<p>To run it from other directories, you could use the <code>--app</code> option, or to set
-the <code>FLASK_APP</code> environment variable. See <a href="https://flask.palletsprojects.com/en/2.3.x/cli/#application-discovery">application
-discovery</a>
-for details.</p>
-<p>For example:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--app<span class="o">=</span>/path/to/kerkoapp/wsgi:app<span class="w"> </span>kerko<span class="w"> </span>sync
-</code></pre></div>
-<h2 id="gateway-time-out-504-errors-when-synchronizing-with-zotero">Gateway Time-out (504) errors when synchronizing with Zotero<a class="headerlink" href="#gateway-time-out-504-errors-when-synchronizing-with-zotero" title="Permanent link">&para;</a></h2>
-<p>This error sometimes happen when Zotero's servers are busier than usual. Kerko
-handles this by waiting a little bit, and then retrying the request that has
-failed. Thus, although you may see Gateway Time-out error messages during
-synchronization, you may usually ignore them.</p>
-<p>However, if you are finding that Kerko doesn't finish synchronization because
-too many requests fail, we recommend that you put the following setting in your
-configuration file:</p>
+<h2 id="internal-server-error-500-when-trying-to-synchronize-with-zotero">Internal Server Error (500) when trying to synchronize with Zotero<a class="headerlink" href="#internal-server-error-500-when-trying-to-synchronize-with-zotero" title="Permanent link">&para;</a></h2>
+<p>This error can occur for various reasons, but it often results from using an
+invalid CSL style or an unsupported Zotero locale. Verify the <a href="../config-params/#kerkozotero">Zotero
+parameters</a> in your configuration.</p>
+<h2 id="gateway-time-out-504-when-trying-to-synchronize-with-zotero">Gateway Time-out (504) when trying to synchronize with Zotero<a class="headerlink" href="#gateway-time-out-504-when-trying-to-synchronize-with-zotero" title="Permanent link">&para;</a></h2>
+<p>This error sometimes occurs when Zotero's servers are busier than usual. Kerko
+handles this by waiting briefly and then retrying failed requests, so you can
+usually ignore timeout-related messages.</p>
+<p>However, if timeouts prevent Kerko from completing synchronization, we recommend
+adding the following settings to your configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="n">kerko</span><span class="p">.</span><span class="n">zotero</span><span class="p">.</span><span class="n">batch_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="n">kerko</span><span class="p">.</span><span class="n">zotero</span><span class="p">.</span><span class="n">max_attempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span>
+<span class="n">kerko</span><span class="p">.</span><span class="n">zotero</span><span class="p">.</span><span class="n">max_concurrent_requests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="n">kerko</span><span class="p">.</span><span class="n">zotero</span><span class="p">.</span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
 </code></pre></div>
-<h2 id="configuration-parameter-change-has-no-effect">Configuration parameter change has no effect<a class="headerlink" href="#configuration-parameter-change-has-no-effect" title="Permanent link">&para;</a></h2>
+<h2 id="configuration-change-has-no-effect">Configuration change has no effect<a class="headerlink" href="#configuration-change-has-no-effect" title="Permanent link">&para;</a></h2>
 <p>Restart the application. This is required for any configuration change to take
 effect.</p>
 <p>If the change still appears to have no effect after a restart, use the following
 command to verify that the desired parameter value is actually being used:</p>
-<div class="highlight"><pre><span></span><code>flask --debug kerko config
+<div class="highlight"><pre><span></span><code>kerko --debug config
 </code></pre></div>
 <p>If the parameter's value is not the expected one, check your configuration
 files. If you are uncertain about which configuration files are being loaded by
@@ -845,19 +845,6 @@ the <a href="../config-params/">documentation</a> for that parameter. Make sure 
 understand the effect of the parameter value, and check for any notes or
 warnings. Some parameters require a rebuild of the cache or the search index to
 become effective.</p>
-<h2 id="custom-application-conflicting-package-versions-with-standard-installation">Custom application: Conflicting package versions with standard installation<a class="headerlink" href="#custom-application-conflicting-package-versions-with-standard-installation" title="Permanent link">&para;</a></h2>
-<p>The <code>requirements/run.txt</code> file specifies a precise version for each required
-package, ensuring consistent results with the last environment KerkoApp was
-tested with. If some of these packages are already present in your Python
-environment, their versions are likely to be different and some Python code
-outside KerkoApp might require those versions. In that case, try replacing
-<code>run.txt</code> with <code>run.in</code> in the install command:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements/run.in
-</code></pre></div>
-<p>Requirements in <code>run.in</code> are more flexible regarding the versions. If you still
-have version conflicts with those requirements, you'll have to find out which
-version to use, checking that it is compatible with both KerkoApp and your other
-Python code.</p>
 
 
 
@@ -970,10 +957,10 @@ Python code.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

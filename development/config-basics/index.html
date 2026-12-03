@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -455,17 +455,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuration-in-custom-applications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration in custom applications
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#viewing-the-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -580,6 +569,33 @@
     
   
     Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
   
 
     
@@ -806,17 +822,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configuration-in-custom-applications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration in custom applications
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#viewing-the-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -861,23 +866,19 @@
 
 
 <h1 id="configuration-basics">Configuration basics<a class="headerlink" href="#configuration-basics" title="Permanent link">&para;</a></h1>
-<p>In this section, we will assume that you are using Kerko through <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>.
-Some elements may not apply if you have integrated Kerko into your own custom
-Flask application (see <a href="#configuration-in-custom-applications">Configuration in custom
-applications</a>).</p>
 <h2 id="parameter-styles">Parameter styles<a class="headerlink" href="#parameter-styles" title="Permanent link">&para;</a></h2>
-<p>When looking at Kerko configuration options, you will quickly notice two styles
-of parameter names, uppercase names and lowercase names.</p>
+<p>When looking at Kerko's configuration options, you will quickly notice two
+styles of parameter names: uppercase and lowercase.</p>
 <p>Uppercase names, such as <code>SECRET_KEY</code>, <code>ZOTERO_LIBRARY_ID</code>, <code>DATA_PATH</code>,
 <code>BABEL_DEFAULT_LOCALE</code>, follow the usual convention for environment variables.
-Most Flask and Flask extensions parameter names follow this convention. Some
-Kerko parameters have uppercase names too, but only those parameters that may
-usefully be set as environment variables. Internally, those parameters are
-stored into a flat Python dictionary.</p>
-<p>Most of Kerko parameters use lowercase names. They are also organized into a
-hierarchy, and are usually referenced using dot-separated paths. Examples are:
+Most parameters from Flask or Flask extensions follow this convention. Kerko
+uses uppercase names only for parameters that may be useful to set as
+environment variables. Internally, these parameters are stored in a flat Python
+dictionary.</p>
+<p>Most of Kerko's parameters use lowercase names. They are also organized into a
+hierarchy and are usually referenced using dot-separated paths. Examples include:
 <code>kerko.features.results_abstracts</code>, <code>kerko.meta.title</code>,
-<code>kerko.facets.item_type.enabled</code>. Internally, those parameters are stored into
+<code>kerko.facets.item_type.enabled</code>. Internally, these parameters are stored in
 nested Python dictionaries.</p>
 <div class="admonition note">
 <p class="admonition-title">Documentation convention</p>
@@ -886,129 +887,105 @@ its full dot-separated path, for example <code>kerko.meta.title</code>, except w
 context makes repeating the full path redundant.</p>
 </div>
 <h2 id="configuration-methods">Configuration methods<a class="headerlink" href="#configuration-methods" title="Permanent link">&para;</a></h2>
-<p>KerkoApp provides two ways to set configuration parameters:</p>
+<p>Kerko provides two ways to set configuration parameters:</p>
 <ol>
 <li>As parameters in one or more TOML files.</li>
 <li>As environment variables.</li>
 </ol>
-<p>The above list is in ascending order of precedence. This means that a given
-parameter set in a TOML file can be overridden by an environment variable.</p>
+<p>The above list is in ascending order of precedence. This means that a parameter
+configured in a TOML file can be overridden by an environment variable.</p>
 <p>We do not recommend configuring the same parameter in multiple places, as that
-might confuse systems administrators, but a layered approach is useful in
-implementing the <a href="https://12factor.net/config">Twelve-factor App</a> methodology.</p>
-<p>TOML files are the preferred and most convenient way of configuring KerkoApp.
-Environment variables, however, are still supported, as some parameters cannot
-be set in TOML files, such as <code>FLASK_APP</code> and <code>KERKOAPP_CONFIG_FILES</code>.</p>
+might quickly become confusing. However, a layered approach is useful to
+implement the <a href="https://12factor.net/config">Twelve-factor App</a> methodology.</p>
+<p>TOML files are the preferred and most convenient way of configuring Kerko.
+However, parameters like <code>KERKO_INSTANCE_PATH</code> (mandatory) and
+<code>KERKO_CONFIG_FILES</code> (optional) can only be set through environment variables
+because Kerko needs them in order to know, respectively, where the TOML files
+are located, and which ones to load.</p>
 <h3 id="toml-files">TOML files<a class="headerlink" href="#toml-files" title="Permanent link">&para;</a></h3>
 <p>The <a href="https://toml.io/">TOML syntax</a> allows organizing parameters under headers to avoid
-repetition and to make the file more readable. Therefore, two following two
-examples are equivalent ways of setting the <code>kerko.meta.title</code> parameter:</p>
-<div class="highlight"><span class="filename">TOML example 1</span><pre><span></span><code><span class="n">kerko</span><span class="p">.</span><span class="n">meta</span><span class="p">.</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Awesome Bibliography&quot;</span>
+repetition and make the configuration more readable. The following two examples
+are equivalent ways of setting the <code>kerko.meta.title</code> parameter:</p>
+<div class="highlight"><span class="filename">TOML example 1</span><pre><span></span><code><span class="n">kerko</span><span class="p">.</span><span class="n">meta</span><span class="p">.</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My Awesome Bibliography"</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">TOML example 2</span><pre><span></span><code><span class="k">[kerko.meta]</span>
-<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Awesome Bibliography&quot;</span>
+<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My Awesome Bibliography"</span>
 </code></pre></div>
-<p>Note that if headers are used in a TOML file, any top-level parameter must be
-set above the first header:</p>
-<div class="highlight"><span class="filename">Correct TOML example</span><pre><span></span><code><span class="n">ZOTERO_LIBRARY_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;123456&quot;</span>
+<p>If headers are used in a TOML file, any top-level parameter must be set above
+the first header:</p>
+<div class="highlight"><span class="filename">Correct TOML example</span><pre><span></span><code><span class="n">ZOTERO_LIBRARY_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"123456"</span>
 
 <span class="k">[kerko.meta]</span>
-<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Awesome Bibliography&quot;</span>
+<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My Awesome Bibliography"</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Incorrect TOML example</span><pre><span></span><code><span class="k">[kerko.meta]</span>
-<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Awesome Bibliography&quot;</span>
+<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My Awesome Bibliography"</span>
 
-<span class="n">ZOTERO_LIBRARY_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;123456&quot;</span>
+<span class="n">ZOTERO_LIBRARY_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"123456"</span>
 </code></pre></div>
-<p>By default, KerkoApp will look for a series of TOML files:</p>
+<p>By default, Kerko will look for a series of TOML files:</p>
 <ol>
 <li><code>config.toml</code></li>
 <li><code>instance.toml</code></li>
 <li><code>.secrets.toml</code></li>
 </ol>
-<p>For each of those, KerkoApp first looks for the file into the current working
-directory. If it does not find it there, it searches by traversing directories
-upwards until it finds the file or reaches the root directory. At this point, if
-the file is still not found, the same scanning process is reapplied, but this
-time starting from the <a href="../config-params/#instance_path">instance path</a>. After
-that, whether the file was found or not, KerkoApp continues with the next
-filename in the list.</p>
-<p>The files are loaded in the specified order. The parameters from each file get
-merged into the previously known configuration. If a given parameter was already
-set, its value is overwritten by the one from the later file.</p>
-<p>This approach allows a layered configuration where:</p>
+<p>Kerko processes the list in order, skipping files that do not exist. It merges
+each file's parameters into the configuration loaded so far, and values in later
+files override those set earlier.</p>
+<p>This allows a layered configuration strategy where:</p>
 <ul>
-<li><code>config.toml</code> contains general (public) parameters. It is safe (and wise) to
-  manage this file in a code repository.</li>
-<li><code>instance.toml</code> contains server-specific parameters such as those that might
-  refer to paths or systems that only exist on the server. This file is usually
-  not put into a code repository.</li>
+<li><code>config.toml</code> contains general parameters that may be safely shared without
+  compromising the security of the host system. It can be wise to manage this
+  file in a code repository.</li>
+<li><code>instance.toml</code> contains host-specific parameters that might refer to paths or
+  systems that only exist on the host. This file is usually not put into a code
+  repository. In a development environment, this file might be used to enable
+  extra debugging and logging features. In a production environment, it might
+  configure specific paths or proxy settings.</li>
 <li><code>.secrets.toml</code> contains secrets (private parameters) that ought to be known
-  only to the server, such as API keys. This file should never be added to a
-  code repository.</li>
+  only to the host, such as API keys. This file should never be distributed or
+  added to a code repository.</li>
 </ul>
 <p>You do not have to use all three files. One might, for example, use just
 <code>config.toml</code> and <code>.secrets.toml</code>, and not create <code>instance.toml</code>.</p>
-<p>You may replace the default list of TOML file paths by setting the
-<a href="../config-params/#config_files"><code>KERKOAPP_CONFIG_FILES</code></a> environment variable.</p>
-<p>In the example below, the default list of TOML files is replaced by a list of
-two file paths, one relative and the other absolute:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">POSIX</label><label for="__tabbed_1_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nv">KERKOAPP_CONFIG_FILES</span><span class="o">=</span><span class="s2">&quot;first_config.toml;/absolute/path/to/second_config.toml&quot;</span>
+<p>You may replace the default list by setting the
+<a href="../config-params/#config_files"><code>KERKO_CONFIG_FILES</code></a> environment variable.
+Paths may be absolute or relative. Relative paths are resolved from the
+<a href="../config-params/#instance_path"><code>INSTANCE_PATH</code></a>.</p>
+<p>In the example below, the default list is replaced with two file paths, one
+relative and the other absolute:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">KERKO_CONFIG_FILES</span><span class="o">=</span><span class="s2">"first_config.toml;/absolute/path/to/second_config.toml"</span>
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>KERKOAPP_CONFIG_FILES=&quot;first_config.toml;C:\absolute\path\to\second_config.toml&quot;
-</code></pre></div>
-</div>
-</div>
-</div>
 <h3 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h3>
-<p>KerkoApp requires environment variable names to be prefixed with <code>KERKOAPP_</code>.
-The <code>SECRET_KEY</code> parameter, for example, becomes <code>KERKOAPP_SECRET_KEY</code> when
-specified as an environment variable.</p>
+<p>Environment variable names must be prefixed with <code>KERKO_</code>. For example, the
+parameter <code>SECRET_KEY</code> can be set in a TOML file, but must be referred to as
+<code>KERKO_SECRET_KEY</code> when configured as an environment variable.</p>
 <p>For hierarchical parameters, each dot separator (<code>.</code>) must be replaced by two
 underscore characters (<code>__</code>). The <code>kerko.meta.title</code> parameter, for example,
-becomes <code>KERKOAPP_kerko__meta__title</code> when specified as an environment variable.
-Such conversion is not necessary in TOML files.</p>
+becomes environment variable <code>KERKO_kerko__meta__title</code>. TOML files avoid such
+conversions.</p>
 <p>Note that Windows does not allow lowercase environment variable names.
 Consequently, Windows users have no choice but to set lowercase parameters in
 TOML files.</p>
-<p>Environment variables may be set from various locations, in the following order
-(refer to the <a href="https://flask.palletsprojects.com/en/2.3.x/cli/#environment-variables-from-dotenv">Flask documentation</a> for more details):</p>
+<p>Environment variables may be set from various locations, in the following order:</p>
 <ol>
-<li>As entries in a <code>.flaskenv</code> file.</li>
-<li>As entries in a <code>.env</code> file.</li>
-<li>As entries in a file specified by the <code>--env-file</code> command line option.</li>
-<li>As environment variables.</li>
+<li>In a <code>.flaskenv</code> file.</li>
+<li>In a <code>.env</code> file.</li>
+<li>In a file specified by the <code>--env-file</code> command line option.</li>
+<li>As shell environment variables.</li>
 </ol>
-<p>The above list is in ascending order of precedence. This means that a given
-parameter set earlier can be overridden later as values get loaded. Files are
-located by scanning directories upwards from the directory you call flask from.</p>
-<h2 id="configuration-in-custom-applications">Configuration in custom applications<a class="headerlink" href="#configuration-in-custom-applications" title="Permanent link">&para;</a></h2>
-<p>If you are using a custom Flask application instead of KerkoApp, some of the
-present documentation may not fully apply to you. For example:</p>
-<ul>
-<li>TOML files might not be supported at all.</li>
-<li>Environment variables might require a prefix other than <code>KERKOAPP_</code>, or no
-  prefix at all.</li>
-</ul>
-<p>In a custom application, hierarchical parameters may be set in Python using the
-API provided by Kerko, as in the following example:</p>
-<div class="highlight"><span class="filename">Setting a configuration parameter in Python</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kerko.config_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">config_set</span>
-<span class="n">config_set</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;kerko.meta.title&quot;</span><span class="p">,</span> <span class="s2">&quot;My Awesome Bibliography&quot;</span><span class="p">)</span>
-</code></pre></div>
-<p>Such assignments must be done during the initialization process. The application
-cannot change a setting while responding to a request.</p>
+<p>The above list is in ascending order of precedence: values from later sources
+override values from earlier ones. Flask locates <code>.flaskenv</code> and <code>.env</code> files by
+scanning directories upward from the current working directory. Refer to the
+<a href="https://flask.palletsprojects.com/en/2.3.x/cli/#environment-variables-from-dotenv">Flask documentation</a> for more details.</p>
 <h2 id="viewing-the-configuration">Viewing the configuration<a class="headerlink" href="#viewing-the-configuration" title="Permanent link">&para;</a></h2>
 <p>With configuration parameters potentially taking values from different sources
 (default values, configuration files, environment variables), you may sometimes
 want to verify the actual values taken by each parameter.</p>
-<p>The following command will show the configuration parameters of the application
-and their values:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>kerko<span class="w"> </span>config
+<p>The command below shows a consolidated view of all active configuration
+parameters, based on the configuration files that can be found, including the
+defaults provided by Kerko that you might not have configured explicitly.</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>config
 </code></pre></div>
 
 
@@ -1122,10 +1099,10 @@ and their values:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

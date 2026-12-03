@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -351,18 +351,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#getting-started-with-kerkoapp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Getting started with KerkoApp
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Getting started with KerkoApp">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#standard-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -372,28 +360,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#docker-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docker installation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-a-custom-application" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating a custom application
       
     </span>
   </a>
@@ -577,6 +549,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../deploying/" class="md-nav__link">
         
   
@@ -734,18 +733,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#getting-started-with-kerkoapp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Getting started with KerkoApp
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Getting started with KerkoApp">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#standard-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -755,28 +742,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#docker-installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         Docker installation
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-a-custom-application" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating a custom application
       
     </span>
   </a>
@@ -817,410 +788,101 @@
 
 
 <h1 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h1>
-<p>For getting started with Kerko, we recommend that you use <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>. However,
-if KerkoApp is not suited to your use case, we also have instructions for
-<a href="#creating-a-custom-application">creating a custom application</a>.</p>
-<h2 id="getting-started-with-kerkoapp">Getting started with KerkoApp<a class="headerlink" href="#getting-started-with-kerkoapp" title="Permanent link">&para;</a></h2>
-<p>To install KerkoApp, you may choose between a "standard" installation and a
-Docker installation. Just go with the option you feel most comfortable with. If
-you don't know Docker, you should be fine with the standard installation. But if
-you prefer to keep your distance from Python-related stuff, perhaps the Docker
-installation will suit you best.</p>
-<h3 id="standard-installation">Standard installation<a class="headerlink" href="#standard-installation" title="Permanent link">&para;</a></h3>
-<p>This procedure requires that you have <a href="https://www.python.org/">Python</a>, <a href="https://pip.pypa.io/">pip</a>, and <a href="https://git-scm.com/">Git</a> installed on
-your computer.</p>
+<p>To install <a href="https://github.com/whiskyechobravo/kerko">Kerko</a>, choose either a standard or a Docker installation. Just go
+with the option you feel most comfortable with.</p>
+<p>Before proceeding, make sure you know:</p>
+<ul>
+<li>Which Zotero library you want Kerko to connect to.</li>
+<li>Whether that is a personal library or a group library.</li>
+<li>The identifier of that library. <a href="../config-params/#zotero_library_id">How to find
+  it</a>.</li>
+<li>The API key that Kerko should use to connect to zotero.org. <a href="../config-params/#zotero_api_key">How to create
+  one</a>.</li>
+<li>The CSL style that Kerko should use for formatting references. <a href="../config-params/#csl_style">How to
+  identify one</a>.</li>
+</ul>
+<h2 id="standard-installation">Standard installation<a class="headerlink" href="#standard-installation" title="Permanent link">&para;</a></h2>
+<p>This procedure requires that you have <a href="https://www.python.org/">Python</a> and <a href="https://pip.pypa.io/">pip</a> on your computer.</p>
 <ol>
 <li>
-<p>The first step is to install the desired version of KerkoApp. You may check
-   the list of <a href="https://github.com/whiskyechobravo/kerkoapp/tags">available versions</a>, but make sure to choose
-   one that matches the documentation version you are currently reading! For
-   version 1.0.0, for example, replace <code>VERSION</code> with <code>1.0.0</code> in the commands
-   below:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">POSIX</label><label for="__tabbed_1_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>VERSION<span class="w"> </span>https://github.com/whiskyechobravo/kerkoapp.git
-<span class="nb">cd</span><span class="w"> </span>kerkoapp
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements/run.txt
+<p>Create a Python <a href="https://docs.python.org/3.15/tutorial/venv.html">virtual environment</a> for holding Kerko and other
+   required Python packages. The following command will create a folder called
+   <code>venv</code> in your current working directory.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>git clone --branch VERSION https://github.com/whiskyechobravo/kerkoapp.git
-cd kerkoapp
-python -m venv venv
-venv\Scripts\activate.bat
-pip install -r requirements\run.txt
-</code></pre></div>
-</div>
-</div>
-</div>
-<p>This will install all packages required by Kerko and KerkoApp within a
-<a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a>.</p>
 </li>
 <li>
-<p>Copy the <code>sample.secrets.toml</code> file to <code>.secrets.toml</code> in the same directory.
-   Open <code>.secrets.toml</code> in a text editor to assign proper values to the
-   parameters outlined below:</p>
-<ul>
-<li><code>SECRET_KEY</code>: This parameter is required for generating secure tokens in
-  web forms. It should have a hard to guess value, and should really remain
-  secret. For this reason, never add your <code>.secrets.toml</code> file to a code
-  repository.</li>
-<li><code>ZOTERO_API_KEY</code>: Your Zotero API key. <a href="../config-params/#zotero_api_key">See API key creation
-  instructions</a>.</li>
-</ul>
-</li>
-<li>
-<p>Copy the <code>sample.config.toml</code> file to <code>config.toml</code> in the same directory.
-   Open <code>config.toml</code> in a text editor to assign proper values to the parameters
-   outlined below:</p>
-<ul>
-<li><code>ZOTERO_LIBRARY_ID</code>: The identifier of the Zotero library to get
-  data from. For a personal library the value is your <em>userID</em>, as found on
-  https://www.zotero.org/settings/keys (you must be logged-in). For a group
-  library this value is the <em>groupID</em> of the library, as found in the URL of
-  the library (e.g., the <em>groupID</em> of the library at
-  https://www.zotero.org/groups/2348869/kerko_demo is <code>"2348869"</code>).</li>
-<li><code>ZOTERO_LIBRARY_TYPE</code>: The type of library to get data from,
-  either <code>"user"</code> for a personal library, or <code>"group"</code> for a group library.</li>
-</ul>
-<p>You do not need to edit other parameters at this point, but later on
-<code>config.toml</code> is where your configuration changes will take place.</p>
-</li>
-<li>
-<p>Have KerkoApp synchronize your data from zotero.org:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--debug<span class="w"> </span>kerko<span class="w"> </span>sync
+<p>Activate your new virtual environment.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>venv/bin/activate
 </code></pre></div>
-<p>If you have a large Zotero library and/or large file attachments, that
-command may take a while to complete. Wait until the command finishes. In
-production use, this command is usually added to the crontab file for regular
+</li>
+<li>
+<p>Install Kerko.</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>kerko<span class="o">[</span>wizard<span class="o">]</span>
+</code></pre></div>
+<p>This will install the latest version of Kerko. To install version <code>x.y.z</code>
+instead of the latest, use:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>kerko<span class="o">[</span>wizard<span class="o">]==</span>x.y.z
+</code></pre></div>
+<p>The <code>[wizard]</code> part tells <code>pip</code> to also install extras that provide the
+command you will use next.</p>
+</li>
+<li>
+<p>Generate an initial configuration for Kerko. The following command will ask
+   you a few questions and then create a folder named <code>my_bibliography</code> in your
+   current working directory.</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>startproject<span class="w"> </span>my_bibliography
+</code></pre></div>
+<p>This new folder is your <strong>instance folder</strong>. By default, that is where Kerko
+will locate configuration and data files.</p>
+</li>
+<li>
+<p>Go to your instance folder and ask Kerko to synchronize your data from
+   zotero.org:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>my_bibliography
+kerko<span class="w"> </span>sync
+</code></pre></div>
+<p>The first synchronization may take less than a minute for a small library or
+an hour or more for a large one. Because Zotero throttles API requests to
+prevent its servers from being overloaded, the process may sometimes appear
+to stall, but be patient and Kerko should eventually finish synchronization.</p>
+<p>Subsequent synchronizations are usually much faster because Kerko processes
+only items that are new, modified, or deleted.</p>
+<p>In production, this command is usually added to the crontab file for regular
 execution.</p>
-<p>The <code>--debug</code> switch is optional and causes additional messages to be
-displayed during the process. In general this option can be omitted, but it
-can be useful if you wish to get a better idea of what's happening.</p>
-<p>To list all commands provided by Kerko:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>kerko<span class="w"> </span>--help
-</code></pre></div>
 </li>
 <li>
-<p>Run KerkoApp:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--debug<span class="w"> </span>run
+<p>Run the Kerko web application:</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>run
 </code></pre></div>
 </li>
 <li>
 <p>Open <a href="http://localhost:5000/">http://localhost:5000/</a> in your browser and explore the bibliography!</p>
+<p>Press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> in the terminal to stop the application.</p>
+<p>The configuration generated with <code>startproject</code> is minimal. Check the
+documentation, especially the sections on synchronization and configuration,
+to learn how to make the most of Zotero and Kerko. Don't miss the guide on
+using Zotero collections to drive a powerful faceted search interface!</p>
 </li>
 </ol>
 <div class="admonition info">
-<p class="admonition-title">Running your installed application</p>
-<p>To launch the application again in a future session, make sure to reactivate the
-virtual environment first. The command sequence should look like:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">POSIX</label><label for="__tabbed_2_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>kerkoapp
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-flask<span class="w"> </span>--debug<span class="w"> </span>run
+<p class="admonition-title">Running Kerko</p>
+<p>To launch Kerko again in a future session, you will have to go to your Kerko
+instance folder and reactivate the virtual environment. The command sequence
+should look like:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>my_bibliography
+<span class="nb">source</span><span class="w"> </span>../venv/bin/activate
+kerko<span class="w"> </span>run
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cd kerkoapp
-venv\Scripts\activate.bat
-flask --debug run
-</code></pre></div>
-</div>
-</div>
-</div>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Not suitable for production</p>
-<p>The above procedure relies on Flask's built-in server, which is not
-suitable for production. For production use, you should consider better
-options such as the <a href="https://flask.palletsprojects.com/en/latest/deploying/">WSGI servers suggested in the Flask
-documentation</a>.</p>
+<p>The <code>kerko run</code> command relies on Flask's built-in web server, which is not
+suitable for production. In production, run Kerko with a robust WSGI server,
+such as those recommended in the <a href="https://flask.palletsprojects.com/en/stable/deploying/">Flask documentation</a>.</p>
 </div>
-<h3 id="docker-installation">Docker installation<a class="headerlink" href="#docker-installation" title="Permanent link">&para;</a></h3>
-<p>This procedure requires that <a href="https://docs.docker.com/engine/">Docker Engine</a> is installed on your computer.</p>
-<ol>
-<li>
-<p>Copy the <code>Makefile</code>, <code>sample.secrets.toml</code>, and <code>sample.config.toml</code> files
-   from the last released version of <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a> to an empty directory on your
-   computer. For example, if the latest release of KerkoApp is 1.3.0, you may
-   take the files from <a href="https://github.com/whiskyechobravo/kerkoapp/tree/1.3.0">https://github.com/whiskyechobravo/kerkoapp/tree/1.3.0</a>.</p>
-</li>
-<li>
-<p>Under that directory, create a subdirectory named <code>instance</code>. This is where
-   you will put your configuration files, and where Kerko will save its data.</p>
-</li>
-<li>
-<p>Copy <code>sample.secrets.toml</code> as <code>.secrets.toml</code> into the <code>instance</code>
-   subdirectory. Open <code>instance/.secrets.toml</code> in a text editor to assign proper
-   values to the configuration parameters outlined below:</p>
-<ul>
-<li><code>SECRET_KEY</code>: This parameter is required for generating secure tokens in
-  web forms. It should have a hard to guess value, and should really remain
-  secret. For this reason, never add your <code>.secrets.toml</code> file to a code
-  repository.</li>
-<li><code>ZOTERO_API_KEY</code>: Your Zotero API key. <a href="../config-params/#zotero_api_key">See API key creation
-  instructions</a>.</li>
-</ul>
-</li>
-<li>
-<p>Copy <code>sample.config.toml</code> as <code>config.toml</code> into the <code>instance</code> subdirectory.
-   Open <code>instance/config.toml</code> in a text editor to assign proper values to the
-   configuration parameters outlined below:</p>
-<ul>
-<li><code>ZOTERO_LIBRARY_ID</code>: The identifier of the Zotero library to get
-  data from. For a personal library the value is your <em>userID</em>, as found on
-  https://www.zotero.org/settings/keys (you must be logged-in). For a group
-  library this value is the <em>groupID</em> of the library, as found in the URL of
-  the library (e.g., the <em>groupID</em> of the library at
-  https://www.zotero.org/groups/2348869/kerko_demo is <code>"2348869"</code>).</li>
-<li><code>ZOTERO_LIBRARY_TYPE</code>: The type of library to get data from,
-  either <code>"user"</code> for a personal library, or <code>"group"</code> for a group library.</li>
-</ul>
-<p>It should not be necessary to change other settings at this point. You can
-always come back later to this file in order to configure KerkoApp to your
-liking. For now, we suggest that you proceed to the next step and get it
-running.</p>
-</li>
-<li>
-<p>From the directory that contains the <code>Makefile</code> created at step 1, run
-   KerkoApp:</p>
-<div class="highlight"><pre><span></span><code>make<span class="w"> </span>docker-kerko-run
-</code></pre></div>
-<p>This command will do many things:</p>
-<ul>
-<li>Download and install the latest KerkoApp Docker image from DockerHub.</li>
-<li>Run the Docker container to have KerkoApp synchronize your data from
-  zotero.org.</li>
-<li>Run the Docker container to launch the KerkoApp server.</li>
-</ul>
-<p>If this process fails, check the error messages, correct your
-<code>.secrets.toml</code> and <code>config.toml</code> files, and then retry the <code>make
-docker-kerko-run</code> command. If all goes well, you will only have to wait a
-bit until the data synchronization process finishes. This can take a long
-time if you have a large Zotero library.</p>
-<p>After synchronization completes, KerkoApp will launch and wait for HTTP
-requests. When you see the following message in the terminal, proceed to the
-next step:</p>
-<div class="highlight"><pre><span></span><code>[INFO] Listening at: http://0.0.0.0:80
-</code></pre></div>
-</li>
-<li>
-<p>Open <a href="http://localhost:8080/">http://localhost:8080/</a> in your browser and explore your bibliography!</p>
-</li>
-</ol>
-<p>To stop the KerkoApp server, press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> in the terminal where the
-container is running.</p>
-<p>The next time you execute <code>make docker-kerko-run</code>, Docker will find that the
-image has been already been downloaded and the data synchronized, and thus it
-will just launch the server.</p>
-<div class="admonition tip">
-<p class="admonition-title">Using the Kerko command line interface (CLI) with Docker</p>
-<p>To use Kerko's command line interface, enter this command from the
-directory that contains the <code>Makefile</code>:</p>
-<div class="highlight"><pre><span></span><code>make<span class="w"> </span>docker-shell
-</code></pre></div>
-<p>This will start an interactive shell within the Docker container. From
-there, you may run Kerko commands to clean Kerko's data, to synchronize
-from zotero.org, or to check Kerko's configuration. The command below lists
-all the commands provided by Kerko:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>kerko<span class="w"> </span>--help
-</code></pre></div>
-<p>To exit the interactive shell, enter <code>exit</code> or press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span> at the
-command prompt.</p>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Customizing the Docker image</p>
-<p>The <code>Makefile</code> shows a way of building and interacting with a dockerized
-KerkoApp. However, there is no single way to setting up Docker containers.</p>
-<p>For full documentation on how to run Docker containers, including port
-mapping and volume binding, see the <a href="https://docs.docker.com/">Docker documentation</a>.</p>
-</div>
-<h2 id="creating-a-custom-application">Creating a custom application<a class="headerlink" href="#creating-a-custom-application" title="Permanent link">&para;</a></h2>
-<p>This section should help you understand the minimal steps required for setting
-up Kerko within a custom Flask application.</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>For a ready-to-use standalone application, you will be better off using
-<a href="#getting-started-with-kerkoapp">KerkoApp</a> instead.</p>
-</div>
-<p>Some familiarity with <a href="https://pypi.org/project/Flask/">Flask</a> should help you make more sense of the
-instructions, but should not be absolutely necessary for getting them to work.
-Let's now build a minimal app:</p>
-<ol>
-<li>
-<p>Create an empty directory <code>myapp</code> where your application reside.</p>
-</li>
-<li>
-<p>Install Kerko in a new <a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">POSIX</label><label for="__tabbed_3_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>myapp
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-pip<span class="w"> </span>install<span class="w"> </span>kerko
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cd myapp
-python -m venv venv
-venv\Scripts\activate.bat
-pip install kerko
-</code></pre></div>
-</div>
-</div>
-</div>
-</li>
-<li>
-<p>In the <code>myapp</code> directory, create a file named <code>.env</code>, where parameters
-   required by Kerko will be configured, with content such as the example below:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">MYAPP_SECRET_KEY</span><span class="o">=</span><span class="s2">&quot;your-random-secret-key&quot;</span>
-<span class="nv">MYAPP_ZOTERO_API_KEY</span><span class="o">=</span><span class="s2">&quot;xxxxxxxxxxxxxxxxxxxxxxxx&quot;</span>
-<span class="nv">MYAPP_ZOTERO_LIBRARY_ID</span><span class="o">=</span><span class="s2">&quot;9999999&quot;</span>
-<span class="nv">MYAPP_ZOTERO_LIBRARY_TYPE</span><span class="o">=</span><span class="s2">&quot;group&quot;</span>
-</code></pre></div>
-<p>Replace each value with a proper one. The meaning of each parameter is
-outlined below:</p>
-<ul>
-<li><code>MYAPP_SECRET_KEY</code>: This parameter is required for generating secure
-  tokens in web forms. It should have a hard to guess value, and should
-  really remain secret. For this reason, never add your <code>.env</code> file to a
-  code repository.</li>
-<li><code>MYAPP_ZOTERO_API_KEY</code>: Your Zotero API key. <a href="../config-params/#zotero_api_key">See API key creation
-  instructions</a>.</li>
-<li><code>MYAPP_ZOTERO_LIBRARY_ID</code>: The identifier of the Zotero library to get
-  data from. For a personal library the value is your <em>userID</em>, as found on
-  https://www.zotero.org/settings/keys (you must be logged-in). For a group
-  library this value is the <em>groupID</em> of the library, as found in the URL of
-  the library (e.g., the <em>groupID</em> of the library at
-  https://www.zotero.org/groups/2348869/kerko_demo is <code>"2348869"</code>).</li>
-<li><code>MYAPP_ZOTERO_LIBRARY_TYPE</code>: The type of library to get data from,
-  either <code>"user"</code> for a personal library, or <code>"group"</code> for a group library.</li>
-</ul>
-<p>A <code>.env</code> file is a good place to store an application's secrets. It is good
-practice to keep this file only on the machine where the application is
-hosted, and to never push it to a code repository.</p>
-</li>
-<li>
-<p>Create a file named <code>wsgi.py</code> with the following content:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">wsgi.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">kerko</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">flask_babel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Babel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">flask_bootstrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bootstrap4</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kerko.composer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Composer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kerko.config_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">config_set</span><span class="p">,</span> <span class="n">config_update</span><span class="p">,</span> <span class="n">parse_config</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kerko.hooks</span><span class="w"> </span><span class="kn">import</span> <span class="n">PluginManager</span>
-
-<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>The above imports required modules and creates the Flask application object
-(<code>app</code>). Then, load the default Kerko configuration, and update it from
-values set in <code>.env</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">wsgi.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Initialize app configuration with Kerko&#39;s defaults.</span>
-<span class="n">config_update</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">kerko</span><span class="o">.</span><span class="n">DEFAULTS</span><span class="p">)</span>
-
-<span class="c1"># Update app configuration from environment variables.</span>
-<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">from_prefixed_env</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;MYAPP&quot;</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Next, adjust general application parameters to your liking. For example, we
-can use the <code>config_set</code> function to set the main title of the web
-application to <code>"My App"</code>. This function can be called each time you wish to
-set a <a href="../config-basics/">configuration option</a>.</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">wsgi.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Make changes to the Kerko configuration here, if desired.</span>
-<span class="n">config_set</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;kerko.meta.title&quot;</span><span class="p">,</span> <span class="s2">&quot;My App&quot;</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Next, have Kerko parse and validate the configuration. Then create the
-<code>kerko_composer</code> object, which provides key elements needed by Kerko such as
-the fields to display and search, and the facets made available for
-filtering:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">wsgi.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Validate configuration and save its parsed version.</span>
-<span class="n">parse_config</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
-
-<span class="c1"># Initialize the Composer object.</span>
-<span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;kerko_composer&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Composer</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
-
-<span class="c1"># Make changes to the Kerko composer object here, if desired.</span>
-</code></pre></div></td></tr></table></div>
-<p>Using methods of the <code>Composer</code> class, your application could alter the
-<code>kerko_composer</code> object if needed, to add, remove or alter fields, facets,
-sort options, search scopes, record download formats, or badges.</p>
-<p>Finally, initialize extensions required by Kerko (see the respective
-documentations of <a href="https://python-babel.github.io/flask-babel/">Flask-Babel</a> and
-<a href="https://bootstrap-flask.readthedocs.io/en/latest/basic.html">Bootstrap-Flask</a> for more details).
-Adding the <code>PluginManager</code> is actually optional, but allows plugins to
-extend Kerko. Then register the Kerko blueprint with the application object:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">wsgi.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">babel</span> <span class="o">=</span> <span class="n">Babel</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
-<span class="n">bootstrap</span> <span class="o">=</span> <span class="n">Bootstrap4</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
-<span class="n">plugin_manager</span> <span class="o">=</span> <span class="n">PluginManager</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
-
-<span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">kerko</span><span class="o">.</span><span class="n">make_blueprint</span><span class="p">(),</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s2">&quot;/bibliography&quot;</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>The <code>url_prefix</code> argument given above defines the base path for every URL
-provided by Kerko.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The full code example is available <a href="https://github.com/whiskyechobravo/kerkostart">on GitHub</a>.</p>
-</div>
-</li>
-<li>
-<p>In the same directory as <code>wsgi.py</code> with your virtual environment active, run
-   the following shell commands:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--debug<span class="w"> </span>kerko<span class="w"> </span>sync
-</code></pre></div>
-<p>If you have a large Zotero library and/or large file attachments, that
-command may take a while to complete. Wait until the command finishes. In
-production use, this command is usually added to the crontab file for regular
-execution.</p>
-<p>The <code>--debug</code> switch is optional. If you use it, some messages will give you
-an idea of the sync process' progress. If you omit it, the command will run
-silently unless there are warnings or errors.</p>
-<p>To list all commands provided by Kerko:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>kerko<span class="w"> </span>--help
-</code></pre></div>
-</li>
-<li>
-<p>Run your application:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--debug<span class="w"> </span>run
-</code></pre></div>
-</li>
-<li>
-<p>Open <a href="http://127.0.0.1:5000/bibliography/">http://127.0.0.1:5000/bibliography/</a> in your browser and explore the
-   bibliography!</p>
-</li>
-</ol>
-<p>You have just built a really minimal application for Kerko. However, if you are
-looking at developing a custom Kerko application, we recommend that you still
-look at <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a> for a more advanced starting point. While still small,
-KerkoApp adds some structure as well as features such as TOML configuration
-files, translations loading, a syslog logging handler, and error pages.</p>
+<h2 id="docker-installation">Docker installation<a class="headerlink" href="#docker-installation" title="Permanent link">&para;</a></h2>
+<p><strong>The Docker installation procedure has not been updated for this version.</strong></p>
 
 
 
@@ -1333,10 +995,10 @@ files, translations loading, a syslog logging handler, and error pages.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

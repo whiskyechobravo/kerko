@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -459,6 +459,33 @@
     
   
     Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
   
 
     
@@ -1160,9 +1187,50 @@
 <p>Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
-<p>Changes:</p>
+<p>New features:</p>
 <ul>
+<li>Provide a built-in application. A separate installation of "KerkoApp" or
+  similar application is no longer required. This simplifies setup, maintenance,
+  as well as the process of releasing new Kerko versions. KerkoApp is
+  deprecated, no longer documented, and will not be updated for Kerko 2.x.</li>
+<li>Add a <code>kerko</code> command as shortcut for <code>flask kerko</code>. The new command
+  integrates Flask subcommands. For example, <code>kerko run</code> can be used instead of
+  <code>flask run</code>.</li>
+<li>Add a <code>kerko startproject</code> command for a guided, step-by-step initial setup.</li>
+<li>Add an <code>--instance-path</code> command line option as a alternative to the
+  <code>KERKO_INSTANCE_PATH</code> environment variable. The instance path is the default
+  location for configuration files.</li>
+</ul>
+<p>Other changes:</p>
+<ul>
+<li>Require the <code>KERKO_</code> prefix for environment variables, instead of <code>KERKOAPP_</code>.
+  The latter may still be used, but is deprecated and will not be supported by
+  Kerko 2.x.</li>
 <li>Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.</li>
+<li>Add support for Python 3.15.</li>
+</ul>
+<p>Breaking changes:</p>
+<ul>
+<li>Configuring the instance path is now required, using either the
+  <code>KERKO_INSTANCE_PATH</code> environment variable or the <code>--instance-path</code> command
+  line option. This change is necessary because the built-in application is
+  located in the Python environment, and having an instance folder relative to
+  that location (which is Flask's default) does not make sense.</li>
+<li>The default TOML configuration files are now strictly loaded from the instance
+  path. The built-in application no longer traverses the parent directories of
+  the current working directory or the instance folder to look for those.
+  However, the <code>KERKO_CONFIG_FILES</code> parameter still allows you to specify
+  configuration files using absolute paths or paths relative to the instance
+  path.</li>
+<li>The default value for <code>DATA_PATH</code> is now <code>data/kerko</code> (instead of <code>kerko</code>).
+  Previously, the default instance and data paths caused data files to be stored
+  under <code>instance/kerko</code>, relative to the application's path.</li>
+<li>The <code>flask</code> command cannot find the built-in application in the current
+  working directory. Consequently, <code>flask kerko</code> commands generally requires
+  either the <code>FLASK_APP</code> environment variable or the <code>--app</code> command line option
+  to pass value <code>kerko.app.wsgi</code>. The new <code>kerko</code> shortcut command is free from
+  this issue, but you might have to update your shell scripts and cron tasks.</li>
+<li>Docker-related goodies have not yet been ported from KerkoApp.</li>
 </ul>
 <h2 id="140alpha0-2026-02-27">1.4.0alpha0 (2026-02-27)<a class="headerlink" href="#140alpha0-2026-02-27" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
@@ -1238,7 +1306,7 @@ documentation.</p>
 </ul>
 </li>
 </ul>
-<p>Backwards incompatible changes:</p>
+<p>Breaking changes:</p>
 <ul>
 <li>Drop support for Python 3.9 (EOL) and 3.10 (not supported by Karboni).</li>
 <li>Rename the following classes and attributes:<ul>
@@ -1247,7 +1315,7 @@ documentation.</p>
 </ul>
 </li>
 </ul>
-<p>Possibly backwards incompatible changes (more or less internal API changes):</p>
+<p>Possibly breaking changes (more or less internal API changes):</p>
 <ul>
 <li><code>kerko.shortcuts.data_path()</code> now returns a <code>pathlib.Path</code> instead of a <code>str</code>.</li>
 <li>New modules <code>cache</code> and <code>index</code> replace the <code>storage</code> and <code>sync.*</code> modules.</li>
@@ -2236,10 +2304,10 @@ flask<span class="w"> </span>kerko<span class="w"> </span>sync
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
