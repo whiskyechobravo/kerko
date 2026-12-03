@@ -949,7 +949,7 @@ msgid "Page not found"
 msgstr "Page introuvable"
 
 #: src/kerko/templates/kerko/app/404.html.jinja2:5
-msgid "The required page does not exists or has moved."
+msgid "The required page does not exist or has moved."
 msgstr "La page demandée n’existe pas ou a changé d’adresse."
 
 #: src/kerko/templates/kerko/app/404.html.jinja2:6
