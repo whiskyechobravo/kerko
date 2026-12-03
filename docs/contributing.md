@@ -3,15 +3,40 @@
 This section provides guidance on how to contribute to the Kerko project.
 
 
+## AI-assisted contributions
+
+Kerko is designed and maintained by humans. Every contribution is read and
+reviewed by humans. People dedicate time and energy to advance the project. It
+is rude and disrespectful to shove low-effort, careless work, because it puts
+the burden of validation on the maintainers.
+
+We ask you to:
+
+- Write in your own words. We value hearing from you directly. If you are not
+  fluent in English, you may use a conventional translation tool, but you do not
+  need AI to "improve" your ideas. Perfection is not required; we are people
+  working together, with all our ingenuity and quirks.
+- Disclose your use of AI. State the tool you used and the extent that your
+  contribution was AI-assisted.
+- Understand what you submit. You should be able to explain what it does and how
+  it works. If you cannot explain it, then share thoughtful, precise reports,
+  descriptions or questions instead of AI-generated material you do not
+  understand.
+- Consider the social and environmental impacts of AI tools before using them.
+  Fundamentally, Kerko is about advancing human knowledge, helping humans grow,
+  and making the world a better place, in however small way we can. Ask yourself
+  if your choice contributes to that.
+
+This guidance applies to all types of contributions, including issues, pull
+requests, tests, documentation, translations, reviews, and comments.
+
+
 ## Reporting issues
 
 Before reporting an issue, please consider the following guidelines:
 
-- Try to identify whether the issue belongs to [Kerko] or to [KerkoApp]. Then
-  submit the issue to the proper issue tracker, either [Kerko's][Kerko_issues],
-  or [KerkoApp's][KerkoApp_issues].
-- Search existing issues, in case the same issue has already been reported or
-  even fixed in the repository.
+- Search existing [issues][issues] to see whether the same issue has already
+  been reported or fixed.
 - Describe what happened when you experienced the issue. Include the full
   traceback if an exception was raised.
 - Describe what you expected to happen.
@@ -21,16 +46,28 @@ Before reporting an issue, please consider the following guidelines:
 
 ## Making code changes
 
-Clone the [Kerko repository][Kerko] into a local directory. Set up a [virtual
+Clone the [Kerko repository][repo] into a local directory. Set up a [virtual
 environment][venv], then install that local version of Kerko in the virtual
 environment, including development and testing dependencies by running the
 following commands from Kerko's root directory, i.e., where `pyproject.toml`
 resides:
 
 ```bash
-pip install -e .[dev,docs,tests]
+pip install -e .[dev,docs,tests,wizard]
 pre-commit install
 ```
+
+
+## Using the `flask` command
+
+For debugging, it may sometimes be useful to run the `flask run` command instead
+of `kerko run`. In that case, use the `--app` option:
+
+```bash
+flask --app kerko.app.wsgi --debug run
+```
+
+Refer to Flask's [debugging documentation][Flask_debugging] for more details.
 
 
 ## Running the tests
@@ -57,8 +94,7 @@ tox
 
 !!! note
 
-    Test coverage is still low at the moment. You are welcome to contribute
-    new tests!
+    Test coverage is still low. You are welcome to contribute new tests!
 
 
 ## Updating the test fixtures
@@ -83,19 +119,18 @@ libraries:
 make help
 ```
 
-If you need to write new tests and need to add items to a source library, you
-could:
+If you need to add items to a source library for new tests, you can:
 
 1. Clone the source Zotero library;
 2. Add your new item(s);
-3. Temporarily set the clone's id for the fixture in the `Makefile`;
+3. Temporarily set the fixture's library ID in the `Makefile` to the clone's ID;
 4. Rebuild the fixture with `make`.
 
-Any new test item must have a line in the form of `KerkoTestID: MY-UNIQUE-ID` in
-its `Extra` field, where `MY-UNIQUE-ID` is a unique key for this item. Any test
-must use this key wherever a Zotero item ID would normally be used. This way,
-the test will still pass even if the item is copied into a different library and
-has gotten a different item ID.
+Each new test item must include a line in the form `KerkoTestID: MY-UNIQUE-ID`
+in its `Extra` field, where `MY-UNIQUE-ID` is a unique key for that item. Tests
+must use this key wherever they would normally use a Zotero item ID. This way,
+tests will still pass if an item is copied to a different library and assigned a
+different item ID.
 
 For examples of such tests, look for test cases that inherit
 `SyncIndexTestCase`.
@@ -130,8 +165,8 @@ Then view the documentation in your browser at <http://localhost:8000/>.
 When building the distribution package, a version number is dynamically
 extracted from the Git repository. For an official release, the Git head
 revision must be tagged prior to building the distribution package. When the
-revision is not tagged, a dev version number gets derived from the branch's most
-recent tag, with a suffix appended.
+revision is not tagged, a development version number is derived from the
+branch's most recent tag, with a suffix appended.
 
 To check the version number that will be generated:
 
@@ -148,11 +183,11 @@ hatch build
 
 ## Submitting code changes
 
-Pull requests may be submitted against [Kerko's repository][Kerko]. Please
+Pull requests may be submitted against [Kerko's repository][repo]. Please
 consider the following guidelines:
 
 - Before submitting, run the tests and make sure they pass. Add tests relevant
-  to your change (those should fail if ran without your patch).
+  to your change (those should fail if run without your patch).
 - Use [Ruff](https://docs.astral.sh/ruff) to format Python code.
 - If a Jinja2 template represents a page fragment or a collection of macros,
   prefix its file name with the underscore character.
@@ -168,31 +203,30 @@ Some guidelines:
 
 - The PO file encoding must be UTF-8.
 - The header of the PO file must be filled out appropriately.
-- All messages of the PO file must be translated.
+- Every message in the PO file must be translated (not left blank), even when
+  the translation is identical to the source text.
 
-Please submit your translation as a pull request against the proper repository,
-either [Kerko's][Kerko], or [KerkoApp's][KerkoApp], or by [e-mail][Kerko_email],
-with the PO file included as an attachment (**do not** copy the PO file's
-content into an e-mail's body, since that could introduce formatting or encoding
-issues).
+Please submit your translation as a pull request against [Kerko's
+repository][repo], or by [e-mail][email] with the PO file attached (**do not**
+paste its contents into the body of an e-mail, as this can introduce formatting
+or encoding issues).
 
 
 ## Supporting the project
 
-Nurturing an open source project, following up on issues and helping others in
-working with the system is a lot of work. Hiring the original developers of
-Kerko can help make the project sustainable. It is the best way to ensure
-continued support and development of the project.
+Maintaining an open source project, following up on issues, and helping others
+use the system all require significant work. Hiring Kerko's original developers
+can help make the project sustainable and ensure its continued support and
+development.
 
-If you need professional support related to Kerko, have requirements not
-currently implemented in Kerko, want to make sure that some Kerko issue
-important to you gets resolved, or if you just like our work and would like to
-hire us for an unrelated project, please [e-mail us][Kerko_email].
+Please [e-mail us][email] if you need professional support for Kerko, have a
+feature request, want to prioritize an issue that matters to you, or if you like
+our work and would like to hire us for an unrelated project.
 
 
-[Kerko]: https://github.com/whiskyechobravo/kerko
-[Kerko_email]: mailto:kerko@whiskyechobravo.com
-[Kerko_issues]: https://github.com/whiskyechobravo/kerko/issues
-[KerkoApp]: https://github.com/whiskyechobravo/kerkoapp
-[KerkoApp_issues]: https://github.com/whiskyechobravo/kerkoapp/issues
+[email]: mailto:kerko@whiskyechobravo.com
+[Flask_CLI]: https://flask.palletsprojects.com/en/latest/cli/
+[Flask_debugging]: https://flask.palletsprojects.com/en/stable/debugging/
+[issues]: https://github.com/whiskyechobravo/kerko/issues
+[repo]: https://github.com/whiskyechobravo/kerko
 [venv]: https://docs.python.org/3.11/tutorial/venv.html

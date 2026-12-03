@@ -1,13 +1,8 @@
-# Byte-compiled / optimized / caches.
+# Caches.
 .*cache/
 __pycache__/
-*.py[cod]
 
-# C extensions.
-*.so
-
-# Distribution / packaging.
-.Python
+# Builds.
 env/
 venv/
 .venv/
@@ -18,9 +13,10 @@ eggs/
 *.egg
 *.egg-info/
 pip-wheel-metadata/
+.Python
 .tool-versions
 
-# Unit test / coverage reports.
+# Tests.
 htmlcov/
 .tox/
 .coverage
@@ -36,10 +32,10 @@ coverage.xml
 # Logs.
 *.log
 
-# Documentation build.
+# Documentation builds.
 /site/
 
-# Development tools / IDEs.
+# Development tools.
 .idea
 .vscode/
 *.code-workspace
@@ -55,7 +51,7 @@ coverage.xml
 *.bak
 *.old
 
-# Configuration files.
+# Secrets and host-specific files.
 .env
 .flaskenv
 .secrets.toml

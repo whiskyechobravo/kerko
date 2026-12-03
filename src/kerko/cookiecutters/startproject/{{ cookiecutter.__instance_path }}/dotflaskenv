@@ -1,0 +1,4 @@
+# This file contains Flask-specific environment variables.
+
+# Having FLASK_APP helps when invoking kerko as a flask subcommand.
+FLASK_APP=kerko.app.wsgi:app

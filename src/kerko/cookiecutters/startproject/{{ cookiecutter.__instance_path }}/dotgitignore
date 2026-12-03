@@ -1,0 +1,58 @@
+# Caches.
+.*cache/
+__pycache__/
+
+# Builds.
+env/
+venv/
+.venv/
+build/
+dist/
+eggs/
+.eggs/
+*.egg
+*.egg-info/
+pip-wheel-metadata/
+.Python
+.tool-versions
+
+# Tests.
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+nosetests.xml
+coverage.xml
+*.cover
+
+# Translations.
+*.mo
+*.pot
+
+# Logs.
+*.log
+
+# Development tools.
+.idea
+.vscode/
+*.code-workspace
+.spyproject/
+*.swo
+*.swp
+
+# OS-specific files.
+.DS_Store
+
+# Backup files.
+*~
+*.bak
+*.old
+
+# Secrets and host-specific files.
+.env
+.flaskenv
+.secrets.toml
+instance.toml
+
+# Data.
+/data/

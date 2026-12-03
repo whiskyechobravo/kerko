@@ -4,20 +4,19 @@
 
 # Kerko
 
-[Kerko] is a web application component that provides a user-friendly search and
-browsing interface for sharing a bibliography managed with the [Zotero]
+[Kerko] is a web application that can provide a user-friendly search and
+browsing interface for a bibliography that is managed with the [Zotero]
 reference manager.
 
 The combination of Kerko and Zotero gives you the best of both worlds: a rich
-but easy to use web interface for end-users of the bibliography, and a
-well-established and powerful bibliographic reference management tool for
-individuals or teams working on the bibliography's content.
+but easy-to-use web interface for end users of the bibliography, and a
+well-established and powerful reference management tool for individuals or teams
+working on the bibliography's content.
 
 ## Demo site
 
-A [KerkoApp]-based [demo site][KerkoApp_demo] is available for you to try. You
-may also view the [Zotero library][Zotero_demo] that contains the source data
-for the demo site.
+A [demo site][Kerko_demo] is available for you to try. You may also view the
+[Zotero library][Zotero_demo] that contains the source data for the demo site.
 
 ## Powered by Kerko
 
@@ -58,7 +57,7 @@ The main features provided by Kerko are:
     - Sequence of words (with double quotes), e.g., `"a b c"`. The default
       difference between word positions is 1, meaning that an item will match if
       it contains the words next to each other, but a different maximum distance
-      may be selected (with the tilde character), e.g. `"web search"~2` allows
+      may be selected (with the tilde character), e.g., `"web search"~2` allows
       up to 1 word between `web` and `search`, meaning it could match `web site
       search` as well as `web search`.
     - Term boosting (with the caret), e.g., `faceted^2 search browsing^0.5`
@@ -76,15 +75,14 @@ The main features provided by Kerko are:
     - Scope of search: users may choose to search everywhere, in
       author/contributor names, in titles, in publication years, in all fields
       (i.e., in metadata and notes), or in documents (i.e., in the text content
-      of attachments). Applications may provide additional choices.
-- **Faceted browsing**: allows filtering by topic (Zotero tag), by resource type
-  (Zotero item type), by publication year, or by resource language. Moreover,
-  you may define additional facets modeled on collections and subcollections; in
-  such case, any collection can be represented as a facet, and each
-  subcollection as a value within that facet. By taking advantage of Zotero's
-  ability to assign any given item to multiple collections, a faceted
-  classification scheme can be designed, including hierarchical subdivisions
-  within facets.
+      of attachments). Plugins can provide additional choices.
+- **Faceted browsing**: allows filtering by topic (Zotero tag), resource type
+  (Zotero item type), publication year, or resource language. You can also
+  define additional facets modeled on collections and subcollections. Any
+  top-level collection can be selected to become a facet, and subcollections
+  become hierarchical subdivisions in that facet. Because any item in Zotero can
+  be assigned to multiple collections, you can design a [faceted
+  classification].
 - **Relevance scoring**: provided by the [Whoosh] library and based on the
   [BM25F] algorithm, which determines how important a term is to a document in
   the context of the whole collection of documents, while taking into account
@@ -96,33 +94,34 @@ The main features provided by Kerko are:
   other hand, has no effect on the score because it asks "does this document
   match this query clause?", which leads to a yes or no answer.
 - **Sort options**: by relevance score (only applicable to keyword search), by
-  publication date, by author, by title.
-- **Citation styles**: any from the [Zotero Style Repository][Zotero_styles], or
-  custom stylesheet defined in the [Citation Style Language][CSL] (stylesheet
-  must be accessible by URL).
+  recently added, by publication date, by author, by title. Plugins can provide
+  additional choices.
+- **Citation styles**: any style from the [Zotero Style
+  Repository][Zotero_styles], or a custom style defined in the [Citation Style
+  Language][CSL] and accessible by URL.
 - **Language support**: the default language of the user interface is English,
-  but [some translations][Kerko_translations] are provided. Additional
-  translations may be created using gettext-compatible tools. Also to consider:
-  locales supported by the [Zotero Data Schema][Zotero_schema] (which provides
-  the names of fields, item types and author types displayed by Kerko);
-  languages supported by Whoosh (which provides the search capabilities), i.e.,
-  ar, da, nl, en, fi, fr, de, hu, it, no, pt, ro, ru, es, sv, tr.
+  but [some translations][Kerko_translations] are provided. You can create
+  additional translations using gettext-compatible tools. Note you should also
+  consider the locales supported by the [Zotero Data Schema][Zotero_schema] (it
+  provides names for the fields, item types, and creator types displayed by
+  Kerko), and language analysis supported by the underlying Whoosh search engine
+  (ar, da, nl, en, fi, fr, de, hu, it, no, pt, ro, ru, es, sv, tr).
 - **Semantic markup**: pages generated by Kerko embed HTML markup that can be
   detected by web crawlers (helping the indexing of your records by search
   engines) or by web browsers (allowing users of reference management tools to
-  easily import metadata in their library). Supported schemes are:
-    - [OpenURL COinS][COinS], in search results pages and individual
+  easily import metadata into their library). Supported schemes are:
+    - [OpenURL COinS][COinS], on search results pages and individual
       bibliographic record pages. COinS is recognized by [many reference
       management tools][COinS_clients], including the [Zotero
       Connector][Zotero_Connector] browser extension.
-    - Highwire Press tags, in the individual bibliographic record pages of book,
-      conference paper, journal article, report or thesis items. These tags are
-      recommended for indexing by [Google Scholar][HighwirePress_Google], and
-      are recognized by many other databases and reference management tools,
-      including the [Zotero Connector][Zotero_Connector] browser extension.
+    - Highwire Press tags on bibliographic record pages for books, conference
+      papers, journal articles, reports, and theses. These tags are recommended
+      for indexing by [Google Scholar][HighwirePress_Google]. Many databases and
+      reference management tools also recognize them, including the [Zotero
+      Connector][Zotero_Connector] browser extension.
 - **Web feeds**: users of news aggregators or feed readers may get updates when
-  new bibliographic records are added. They may subscribe to the main feed, or
-  to one or more custom feeds.
+  new bibliographic records are added. They may subscribe to the main feed or to
+  one or more custom feeds.
     - The main feed lists the most recently added bibliographic records.
     - Any search page has a related custom feed that lists the most recently
       added bibliographic records that match the search criteria. Thus, a user
@@ -131,57 +130,49 @@ The main features provided by Kerko are:
     - Feeds are provided in the [Atom syndication format][Atom].
     - Basic metadata is provided directly in the feeds, using both Atom and
       unqualified [Dublin Core][Dublin_Core] elements.
-    - An age limit may be configured to exclude older items from the feeds. This
-      may be useful to bibliographies that are frequently updated and mostly
-      meant to promote recent literature (all resources still remain visible to
-      the search interface regardless of their age).
-- **Sitemap**: an [XML Sitemap][XML_Sitemap] is automatically generated, and you
-  may use it to help search engines discover your bibliographic records.
+    - An age limit can be configured to exclude older items from feeds. This is
+      useful for bibliographies that are frequently updated and intended to
+      highlight recent literature. All resources remain visible through the
+      search interface regardless of age.
+- **Sitemap**: an [XML Sitemap][XML_Sitemap] is generated automatically to help
+  search engines discover your bibliographic records.
 - **Exporting**: users may export individual records as well as complete
   bibliographies corresponding to search results. By default, download links are
-  provided for the RIS and BibTeX formats, but applications may be configured to
-  export [any format supported by the Zotero API][Zotero_export].
+  provided for the RIS and BibTeX formats, but [any format supported by the
+  Zotero API][Zotero_export] can be configured.
 - **Printing**: stylesheets are provided for printing individual bibliographic
   records as well as lists of search results. When printing search results, all
-  results get printed (not just the current page of results).
+  results are printed (not just the current page of results).
 - **Notes and attachments**: notes, attached files, and attached links to URIs
   are synchronized from zotero.org and made available to users of the
   bibliography. Regular expressions may be used to include or exclude such child
   items from the bibliography, based on their tags.
-- **DOI, ISBN and ISSN resolver**: items that have such identifier in your
-  library can be referenced by appending their identifier to your Kerko site's
-  base URL.
-- **Relations**: bibliographic record pages show links to related items, if any.
-  You may define such relations using Zotero's _Related_ field. Moreover, Kerko
-  adds the _Cites_ and _Cited by_ relation types, which can be managed in Zotero
-  through notes. Custom applications can add more types of relations if desired.
+- **DOI, ISBN, and ISSN resolver**: items with one of these identifiers can be
+  referenced by appending the identifier to your Kerko site's base URL.
+- **Relations**: bibliographic record pages display links to related items, if
+  any. You can define relations using Zotero's _Related_ field. Kerko also adds
+  the _Cites_ and _Cited by_ relation types, which you can manage in Zotero
+  through notes. Plugins can add more relation types.
 - **Pages**: basic informational pages can be defined using content from Zotero
   standalone notes.
-- **Badges**: custom applications can have icons conditionally displayed next to
-  items.
+- **Badges**: plugins can add icons to be conditionally displayed next to items.
 - **Responsive design**: the simple default implementation works on large
   monitors as well as on small screens. It is based on [Bootstrap].
-- **Google Analytics integration**: just provide a Google Analytics stream ID to
-  have Kerko automatically include the tracking code into its pages.
-- **Integration**: as a Flask [blueprint][Flask_blueprint], Kerko can be
-  integrated into any Flask application. For a standalone application, however,
-  you may simply install [KerkoApp].
-- **Customizable front-end**: applications may partly or fully replace the
-  default templates, scripts and stylesheets with their own.
+- **Google Analytics integration**: provide a Google Analytics measurement ID
+  for Kerko to include the tracking code in its pages automatically.
+- **Customizable front-end**: custom templates can partially or fully override
+  the defaults, and provide custom CSS or JavaScript.
 - **Plugin system**: more advanced customizations can be implemented through
   plugins.
+- **Integration**: as a Flask [blueprint][Flask_blueprint], Kerko can be
+  integrated into any Flask application.
 - **Command line interface (CLI)**: commands for synchronizing with Zotero,
   deleting Kerko data, and reviewing configuration.
-
-[KerkoApp] is a standalone application built around Kerko. It inherits all of
-Kerko's features and it provides a few additions of its own:
-
 - **Configuration files**: allow separation of configuration from code and
   enable the [Twelve-factor App][Twelve-factor_App] methodology. Environment
   variables and [TOML] configuration files are supported. Secrets,
-  server-specific parameters, and general parameters can be configured in
+  host-specific parameters, and general parameters can be configured in
   separate files.
-- **Error page templates** for common HTTP errors.
 - **Syslog logging** handler (for Unix environments).
 
 ## Learn more
@@ -195,15 +186,15 @@ Please refer to the [documentation][Kerko_documentation] for more details.
 [COinS]: https://en.wikipedia.org/wiki/COinS
 [COinS_clients]: https://en.wikipedia.org/wiki/COinS#Client_tools
 [Dublin_Core]: https://en.wikipedia.org/wiki/Dublin_Core
+[Faceted classification]: https://en.wikipedia.org/wiki/Faceted_classification
 [Flask]: https://pypi.org/project/Flask/
 [Flask_blueprint]: https://flask.palletsprojects.com/en/latest/blueprints/
 [Kerko]: https://github.com/whiskyechobravo/kerko
 [Kerko_actions]: https://github.com/whiskyechobravo/kerko/actions
+[Kerko_demo]: https://demo.kerko.whiskyechobravo.com
 [Kerko_documentation]: https://whiskyechobravo.github.io/kerko/
 [Kerko_pypi]: https://pypi.org/project/Kerko/
 [Kerko_translations]: https://github.com/whiskyechobravo/kerko/tree/main/src/kerko/translations
-[KerkoApp]: https://github.com/whiskyechobravo/kerkoapp
-[KerkoApp_demo]: https://demo.kerko.whiskyechobravo.com
 [Snowball]: https://snowballstem.org/
 [TOML]: https://toml.io/
 [Twelve-factor_App]: https://12factor.net/config

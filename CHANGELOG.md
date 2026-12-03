@@ -6,9 +6,50 @@ documentation.
 
 ## Unreleased
 
-Changes:
+New features:
 
+- Provide a built-in application. A separate installation of "KerkoApp" or
+  similar application is no longer required. This simplifies setup, maintenance,
+  as well as the process of releasing new Kerko versions. KerkoApp is
+  deprecated, no longer documented, and will not be updated for Kerko 2.x.
+- Add a `kerko` command as shortcut for `flask kerko`. The new command
+  integrates Flask subcommands. For example, `kerko run` can be used instead of
+  `flask run`.
+- Add a `kerko startproject` command for a guided, step-by-step initial setup.
+- Add an `--instance-path` command line option as a alternative to the
+  `KERKO_INSTANCE_PATH` environment variable. The instance path is the default
+  location for configuration files.
+
+Other changes:
+
+- Require the `KERKO_` prefix for environment variables, instead of `KERKOAPP_`.
+  The latter may still be used, but is deprecated and will not be supported by
+  Kerko 2.x.
 - Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.
+- Add support for Python 3.15.
+
+Breaking changes:
+
+- Configuring the instance path is now required, using either the
+  `KERKO_INSTANCE_PATH` environment variable or the `--instance-path` command
+  line option. This change is necessary because the built-in application is
+  located in the Python environment, and having an instance folder relative to
+  that location (which is Flask's default) does not make sense.
+- The default TOML configuration files are now strictly loaded from the instance
+  path. The built-in application no longer traverses the parent directories of
+  the current working directory or the instance folder to look for those.
+  However, the `KERKO_CONFIG_FILES` parameter still allows you to specify
+  configuration files using absolute paths or paths relative to the instance
+  path.
+- The default value for `DATA_PATH` is now `data/kerko` (instead of `kerko`).
+  Previously, the default instance and data paths caused data files to be stored
+  under `instance/kerko`, relative to the application's path.
+- The `flask` command cannot find the built-in application in the current
+  working directory. Consequently, `flask kerko` commands generally requires
+  either the `FLASK_APP` environment variable or the `--app` command line option
+  to pass value `kerko.app.wsgi`. The new `kerko` shortcut command is free from
+  this issue, but you might have to update your shell scripts and cron tasks.
+- Docker-related goodies have not yet been ported from KerkoApp.
 
 
 ## 1.4.0alpha0 (2026-02-27)
@@ -80,14 +121,14 @@ Removed features:
     - `zotero-item-type-fields`
     - `zotero-top-level-collections`
 
-Backwards incompatible changes:
+Breaking changes:
 
 - Drop support for Python 3.9 (EOL) and 3.10 (not supported by Karboni).
 - Rename the following classes and attributes:
     - `BibFormatSpec` → `ExportFormatSpec`
     - `Composer.bib_formats` → `Composer.export_formats`
 
-Possibly backwards incompatible changes (more or less internal API changes):
+Possibly breaking changes (more or less internal API changes):
 
 - `kerko.shortcuts.data_path()` now returns a `pathlib.Path` instead of a `str`.
 - New modules `cache` and `index` replace the `storage` and `sync.*` modules.

@@ -204,7 +204,7 @@ msgstr "NICHT"
 msgid "Remove the '{}' search term"
 msgstr "Entfernen Sie diesen Suchbegriff '{}'"
 
-#: kerko/templates/kerko/_breadbox.html.jinja2:28
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:28
 msgid "None of your search criteria could be recognized."
 msgstr "Keiner Ihrer Suchbegriffe konnte erkannt werden."
 
@@ -249,32 +249,32 @@ msgstr "Unterfilter ausklappen"
 msgid "Collapse subfilters"
 msgstr "Unterfilter einklappen"
 
-#: kerko/templates/kerko/_pager.html.jinja2:5
+#: src/kerko/templates/kerko/_pager.html.jinja2:5
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:13
+#: src/kerko/templates/kerko/_pager.html.jinja2:13
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 #, python-format
 msgid "Page %(page_num)s"
 msgstr "Seite %(page_num)s"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 msgid "Current page"
 msgstr "Aktuelle Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:20
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
 msgid "Last page"
 msgstr "Letzte Seite"
 
-#: kerko/templates/kerko/_pager.html.jinja2:46
+#: src/kerko/templates/kerko/_pager.html.jinja2:46
 msgid "Search results pagination"
 msgstr "Paginierung der Suchergebnisse"
 
-#: kerko/templates/kerko/_pager.html.jinja2:89
+#: src/kerko/templates/kerko/_pager.html.jinja2:89
 #, python-format
 msgid "Page %(current)s of %(total)s"
 msgstr "Seite %(current)s von %(total)s"
@@ -407,7 +407,7 @@ msgstr ""
 "Sie können die Suche entweder aus dem Abschnitt <strong>{}</strong> oder "
 "<strong>{}</strong> beginnen."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:19
+#: src/kerko/templates/kerko/_search-help.html.jinja2:19
 msgid ""
 "This section shows your current search criteria and allows you to submit "
 "keywords to search in the bibliography."
@@ -416,7 +416,7 @@ msgstr ""
 "Ihnen die Eingabe von Suchbegriffen für die Suche in der "
 "Literaturdatenbank."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:21
+#: src/kerko/templates/kerko/_search-help.html.jinja2:21
 msgid ""
 "Each new submission adds the entered keywords to the list of search "
 "criteria."
@@ -432,7 +432,7 @@ msgstr ""
 " Suche hinzuzufügen, verwenden Sie die Schaltfläche <strong>{}</strong> "
 "und geben Sie dann Ihre neuen Suchbegriffe ein."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:23
+#: src/kerko/templates/kerko/_search-help.html.jinja2:23
 msgid ""
 "To replace an already submitted keyword, first remove it by unchecking "
 "its checkbox, then submit a new keyword."
@@ -441,7 +441,8 @@ msgstr ""
 "zunächst, indem Sie auf das entsprechende Ankreuzfeld klicken, und geben "
 "Sie dann einen neuen Suchbegriff ein."
 
-#: kerko/templates/kerko/_search-help.html.jinja2:25
+#: src/kerko/templates/kerko/_search-help.html.jinja2:25
+#, fuzzy
 msgid ""
 "You may control the extent of your search by selecting where to search. "
 "The options are:"
@@ -449,7 +450,7 @@ msgstr ""
 "Sie können die Suche eingrenzen, indem Sie auswählen, welche Felder "
 "durchsucht werden sollen, zum Beispiel:"
 
-#: kerko/templates/kerko/_search-help.html.jinja2:29
+#: src/kerko/templates/kerko/_search-help.html.jinja2:29
 msgid ": "
 msgstr ": "
 
@@ -755,11 +756,11 @@ msgstr "Auf {} anzeigen"
 msgid "Sort by {sort_option}"
 msgstr "Sortieren nach {sort_option}"
 
-#: kerko/templates/kerko/_sorter.html.jinja2:5
+#: src/kerko/templates/kerko/_sorter.html.jinja2:5
 msgid "Current sort"
 msgstr "Aktuelle Sortierung"
 
-#: kerko/templates/kerko/_sorter.html.jinja2:10
+#: src/kerko/templates/kerko/_sorter.html.jinja2:10
 msgid "Sort by..."
 msgstr "Sortieren nach …"
 
