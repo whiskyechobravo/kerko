@@ -159,7 +159,9 @@
                     {%- elif f.field == 'DOI' %}
                         {{- field(f.localized, item.data[f.field]|escape|kerko_urlize_doi(target='_blank', rel="noopener noreferrer")) }}
                     {%- elif f.field == 'extra' %}
-                        {{- field(f.localized, item.data[f.field]|kerko_richtext_escape|urlize(target='_blank', rel="noopener noreferrer")|kerko_parse_and_urlize_doi(target='_blank', rel="noopener noreferrer"), value_class='pre-line') }}
+                        {%- if config.kerko.features.extra %}
+                            {{- field(f.localized, item.data[f.field]|kerko_richtext_escape|urlize(target='_blank', rel="noopener noreferrer")|kerko_parse_and_urlize_doi(target='_blank', rel="noopener noreferrer"), value_class='pre-line') }}
+                        {%- endif %}
                     {%- else %}
                         {{- field(f.localized, item.data[f.field]|kerko_richtext_escape|urlize(target='_blank', rel="noopener noreferrer"), value_class='pre-line' if f.field == 'abstractNote') }}
                     {%- endif %}

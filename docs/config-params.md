@@ -576,6 +576,20 @@ pages.
 Type: Integer <br>
 Default value: `0` (i.e., no limit)
 
+### `extra`
+
+Show the content of the Extra field on item pages.
+
+Depending on the export format, the content of the Extra field can appear in
+downloaded records regardless of this parameter.
+
+The content of the Extra field is always searchable, unless you set
+`kerko.search_fields.zotero.extra.enabled` to `false` (see
+[`kerko.search_fields.*`](#kerkosearch_fields)).
+
+Type: Boolean <br>
+Default value: `true`
+
 ### `open_in_zotero_app`
 
 On item pages, show a button for opening the corresponding item in the Zotero

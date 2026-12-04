@@ -17,6 +17,7 @@ download_attachment_new_window = false
 download_item = true
 download_results = true
 download_results_max_count = 0
+extra = true
 open_in_zotero_app = false
 open_in_zotero_web = false
 print_item = false

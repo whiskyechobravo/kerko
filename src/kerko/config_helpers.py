@@ -66,6 +66,7 @@ class FeaturesModel(BaseModel):
     download_item: bool
     download_results: bool
     download_results_max_count: NonNegativeInt
+    extra: bool
     open_in_zotero_app: bool
     open_in_zotero_web: bool
     print_item: bool

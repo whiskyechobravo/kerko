@@ -19,6 +19,8 @@ New features:
 - Add an `--instance-path` command line option as a alternative to the
   `KERKO_INSTANCE_PATH` environment variable. The instance path is the default
   location for configuration files.
+- Add a `kerko.features.extra` configuration parameter for showing or hiding the
+  Extra field on item pages.
 
 Bug fixes:
 
