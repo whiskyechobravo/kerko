@@ -32,6 +32,7 @@ Other changes:
 - Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.
 - Update German (de) translation. Thanks to [Klaus Thoden](https://github.com/kthth).
 - Add support for Python 3.15.
+- Add explicit SQLAlchemy dependency. Fixes [#40](https://github.com/whiskyechobravo/kerko/issues/40).
 
 Breaking changes:
 
