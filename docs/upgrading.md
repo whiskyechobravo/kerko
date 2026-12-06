@@ -27,7 +27,7 @@ Steps for replacing KerkoApp with the new built-in application:
    `kerkoapp/templates/kerko/search.html.jinja2` would be copied to
    `instance/templates/kerko/search.html.jinja2`.
 6. If you have custom static assets (CSS, JavaScript, images, or fonts), copy
-   them to locations served by your HTTP server.
+   them to `instance/static`.
 7. Move your existing Python [virtual environment][venv] out of the way, create
    a fresh one with the same name, activate it, and install Kerko. Replace
    `1.4.x` with the desired version:

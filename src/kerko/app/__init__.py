@@ -5,12 +5,14 @@ This application may be used as-is, or serve as a starting template for a custom
 """
 
 import os
+import re
 from pathlib import Path
 
 from flask import Flask, render_template
 from flask_babel import get_locale
 from jinja2 import BaseLoader, FileSystemLoader
 from werkzeug.utils import cached_property
+from whitenoise import WhiteNoise
 
 import kerko
 from kerko.config_helpers import config_update, parse_config
@@ -85,11 +87,25 @@ def create_app() -> Flask:
     # Initialize the Composer object.
     app.config["kerko_composer"] = kerko.composer.Composer(app.config)
 
+    register_middleware(app)
     register_extensions(app)
     register_blueprints(app)
     register_errorhandlers(app)
 
     return app
+
+
+def register_middleware(app: Flask) -> None:
+    # Setup WhiteNoise for serving static files.
+    app.wsgi_app = WhiteNoise(
+        app.wsgi_app,
+        root=Path(app.instance_path) / "static",  # TODO: STATIC_PATH config param? (R8541)
+        prefix="static",
+        # Mark as immutable any file whose name contains a hash.
+        immutable_file_test=lambda _, url: re.match(r"^.+\.[0-9a-f]{8}\.[a-z]+$", url),
+        # Check file system on each request when in debug mode.
+        autorefresh=app.config.get("DEBUG", False),
+    )
 
 
 def register_extensions(app: Flask) -> None:

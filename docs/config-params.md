@@ -1224,10 +1224,10 @@ Type: Integer
 Parameters in this group allow you to override Kerko's default templates with
 your own.
 
-Paths are relative to the [`INSTANCE_PATH`](config-params.md#instance_path). If
-the template not found there, it is searched in the application's folder (where
-its main Python file is located). If not found there, the template is then
-searched in the Kerko blueprint's templates folder.
+Templates are searched in a `templates` directory under the
+[`INSTANCE_PATH`](config-params.md#instance_path). If a template is not found
+there, it is searched in the application's templates folder. If not found there,
+it is then searched in the Kerko blueprint's templates folder.
 
 ### `search`
 

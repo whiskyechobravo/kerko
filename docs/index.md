@@ -219,6 +219,7 @@ The main ones are:
 - [Pydantic]: configuration parsing and validation.
 - [w3lib]: URL and HTML manipulation utilities.
 - [Werkzeug]: WSGI web application library (also required by Flask).
+- [WhiteNoise]: static file serving.
 - [Whoosh]: a pure-Python library for full-text indexing and search.
 - [WTForms]: web forms validation and rendering library.
 
@@ -282,6 +283,7 @@ known limitations of Kerko:
 [Twelve-factor_App]: https://12factor.net/config
 [w3lib]: https://pypi.org/project/w3lib/
 [Werkzeug]: https://pypi.org/project/Werkzeug/
+[WhiteNoise]: https://pypi.org/project/whitenoise/
 [Whoosh]: https://pypi.org/project/Whoosh/
 [WTForms]: https://pypi.org/project/WTForms/
 [XML_Sitemap]: https://www.sitemaps.org/

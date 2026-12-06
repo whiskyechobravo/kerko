@@ -31,6 +31,10 @@ Other changes:
 - Require the `KERKO_` prefix for environment variables, instead of `KERKOAPP_`.
   The latter may still be used, but is deprecated and will not be supported by
   Kerko 2.x.
+- The default value for `DATA_PATH` is now `data/kerko` (instead of `kerko`).
+  Previously, the default instance and data paths caused data files to be stored
+  under `instance/kerko`, relative to the application's path.
+- Use WhiteNoise for serving static files (built-in application feature).
 - Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.
 - Update German (de) translation. Thanks to [Klaus Thoden](https://github.com/kthth).
 - Add support for Python 3.15.
@@ -49,14 +53,12 @@ Breaking changes:
   However, the `KERKO_CONFIG_FILES` parameter still allows you to specify
   configuration files using absolute paths or paths relative to the instance
   path.
-- The default value for `DATA_PATH` is now `data/kerko` (instead of `kerko`).
-  Previously, the default instance and data paths caused data files to be stored
-  under `instance/kerko`, relative to the application's path.
-- The `flask` command cannot find the built-in application in the current
-  working directory. Consequently, `flask kerko` commands generally requires
-  either the `FLASK_APP` environment variable or the `--app` command line option
-  to pass value `kerko.app.wsgi`. The new `kerko` shortcut command is free from
-  this issue, but you might have to update your shell scripts and cron tasks.
+- Unless you are running Kerko from the built-in application's directory as your
+  working directory, the `flask` command will fail, unable to automatically find
+  the application. Use the new `kerko` command instead, or specify to the `flask`
+  command that `kerko.app.wsgi` is the application, using either the `FLASK_APP`
+  environment variable or the `--app` command line option. Update your shell
+  scripts and cron tasks.
 - Docker-related goodies have not yet been ported from KerkoApp.
 
 

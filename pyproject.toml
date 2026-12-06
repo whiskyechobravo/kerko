@@ -52,6 +52,7 @@ dependencies = [
     "tomli-w >= 1.0.0",
     "w3lib >= 1.22.0",
     "Werkzeug >= 2.0.1",
+    "whitenoise >= 6.12, < 7",
     "Whoosh >= 2.7.4",
     "wrapt >= 1.10.0",
     "WTForms >= 3.0.0",
