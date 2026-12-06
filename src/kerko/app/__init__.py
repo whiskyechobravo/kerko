@@ -55,7 +55,13 @@ def create_app() -> Flask:
         )
         raise RuntimeError(msg)
     try:
-        app = KerkoApp(__name__, instance_path=instance_path, instance_relative_config=True)
+        app = KerkoApp(
+            __name__,
+            instance_path=instance_path,
+            instance_relative_config=True,
+            static_url_path="/static",
+            static_folder=Path(instance_path) / "static",  # TODO: STATIC_PATH config param? (R8541)
+        )
     except ValueError as e:
         msg = f"Unable to initialize the application.\n{e}"
         raise RuntimeError(msg) from e
@@ -99,8 +105,6 @@ def register_middleware(app: Flask) -> None:
     # Setup WhiteNoise for serving static files.
     app.wsgi_app = WhiteNoise(
         app.wsgi_app,
-        root=Path(app.instance_path) / "static",  # TODO: STATIC_PATH config param? (R8541)
-        prefix="static",
         # Mark as immutable any file whose name contains a hash.
         immutable_file_test=lambda _, url: re.match(r"^.+\.[0-9a-f]{8}\.[a-z]+$", url),
         # Check file system on each request when in debug mode.
