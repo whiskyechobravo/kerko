@@ -4861,10 +4861,10 @@ weight.</p>
 <h2 id="kerkotemplates"><code>kerko.templates.</code><a class="headerlink" href="#kerkotemplates" title="Permanent link">&para;</a></h2>
 <p>Parameters in this group allow you to override Kerko's default templates with
 your own.</p>
-<p>Paths are relative to the <a href="./#instance_path"><code>INSTANCE_PATH</code></a>. If
-the template not found there, it is searched in the application's folder (where
-its main Python file is located). If not found there, the template is then
-searched in the Kerko blueprint's templates folder.</p>
+<p>Templates are searched in a <code>templates</code> directory under the
+<a href="./#instance_path"><code>INSTANCE_PATH</code></a>. If a template is not found
+there, it is searched in the application's templates folder. If not found there,
+it is then searched in the Kerko blueprint's templates folder.</p>
 <h3 id="search"><code>search</code><a class="headerlink" href="#search" title="Permanent link">&para;</a></h3>
 <p>Path of the Jinja2 template to render for the search page with list of results.</p>
 <p>Type: String <br>

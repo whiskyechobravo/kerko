@@ -1212,6 +1212,10 @@ documentation.</p>
 <li>Require the <code>KERKO_</code> prefix for environment variables, instead of <code>KERKOAPP_</code>.
   The latter may still be used, but is deprecated and will not be supported by
   Kerko 2.x.</li>
+<li>The default value for <code>DATA_PATH</code> is now <code>data/kerko</code> (instead of <code>kerko</code>).
+  Previously, the default instance and data paths caused data files to be stored
+  under <code>instance/kerko</code>, relative to the application's path.</li>
+<li>Use WhiteNoise for serving static files (built-in application feature).</li>
 <li>Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.</li>
 <li>Update German (de) translation. Thanks to <a href="https://github.com/kthth">Klaus Thoden</a>.</li>
 <li>Add support for Python 3.15.</li>
@@ -1230,14 +1234,12 @@ documentation.</p>
   However, the <code>KERKO_CONFIG_FILES</code> parameter still allows you to specify
   configuration files using absolute paths or paths relative to the instance
   path.</li>
-<li>The default value for <code>DATA_PATH</code> is now <code>data/kerko</code> (instead of <code>kerko</code>).
-  Previously, the default instance and data paths caused data files to be stored
-  under <code>instance/kerko</code>, relative to the application's path.</li>
-<li>The <code>flask</code> command cannot find the built-in application in the current
-  working directory. Consequently, <code>flask kerko</code> commands generally requires
-  either the <code>FLASK_APP</code> environment variable or the <code>--app</code> command line option
-  to pass value <code>kerko.app.wsgi</code>. The new <code>kerko</code> shortcut command is free from
-  this issue, but you might have to update your shell scripts and cron tasks.</li>
+<li>Unless you are running Kerko from the built-in application's directory as your
+  working directory, the <code>flask</code> command will fail, unable to automatically find
+  the application. Use the new <code>kerko</code> command instead, or specify to the <code>flask</code>
+  command that <code>kerko.app.wsgi</code> is the application, using either the <code>FLASK_APP</code>
+  environment variable or the <code>--app</code> command line option. Update your shell
+  scripts and cron tasks.</li>
 <li>Docker-related goodies have not yet been ported from KerkoApp.</li>
 </ul>
 <h2 id="140alpha0-2026-02-27">1.4.0alpha0 (2026-02-27)<a class="headerlink" href="#140alpha0-2026-02-27" title="Permanent link">&para;</a></h2>
