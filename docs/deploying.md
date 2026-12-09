@@ -167,7 +167,7 @@ server and [nginx] as an HTTP server and reverse proxy.
     After=network.target
 
     [Service]
-    WorkingDirectory=/home/kerko/instance
+    EnvironmentFile=/home/kerko/instance/.env
     ExecStart=/home/kerko/venv/bin/gunicorn kerko.app.wsgi:app --name kerko --user kerko --group www-data --workers 4 --log-level warning --error-logfile - --access-logfile - --bind unix:/run/kerko.sock
     ExecReload=/bin/kill -s HUP $MAINPID
     ExecStop=/bin/kill -s TERM $MAINPID
