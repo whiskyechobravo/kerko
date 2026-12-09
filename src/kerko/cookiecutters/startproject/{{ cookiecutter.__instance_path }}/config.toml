@@ -3,8 +3,6 @@
 ZOTERO_LIBRARY_ID = "{{ cookiecutter.zotero_library_id }}"
 ZOTERO_LIBRARY_TYPE = "{{ cookiecutter.zotero_library_type }}"
 
-DATA_PATH = "data/kerko"
-
 BABEL_DEFAULT_LOCALE = "{{ cookiecutter.babel_locale }}"
 BABEL_DEFAULT_TIMEZONE = "UTC"
 
