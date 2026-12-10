@@ -41,6 +41,7 @@ Other changes:
 - Update German (de) translation. Thanks to [Klaus Thoden](https://github.com/kthth).
 - Add support for Python 3.15.
 - Add explicit SQLAlchemy dependency. Fixes [#40](https://github.com/whiskyechobravo/kerko/issues/40).
+- Move Babel configuration from `babel.cfg` to `pyproject.toml`.
 
 Breaking changes:
 

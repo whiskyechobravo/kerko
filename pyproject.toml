@@ -33,7 +33,7 @@ classifiers = [
 dynamic = ["version"]
 requires-python = ">= 3.11"
 dependencies = [
-    "Babel >= 2.14.0",
+    "Babel >= 2.17.0",
     "Bootstrap-Flask >= 2.0.1",
     "click >= 8.0.1",
     "dpath >= 2.1.0",
@@ -94,9 +94,9 @@ kerko = "kerko.cli:cli"
 
 [build-system]
 requires = [
-    "hatchling>=1.26.1",
+    "hatchling >= 1.26.1",
     "hatch-vcs",
-    "Babel >= 2.14.0",
+    "Babel >= 2.17.0",
 ]
 build-backend = "hatchling.build"
 
@@ -115,6 +115,39 @@ dependencies = [
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.babel]
+    [tool.babel.extract_messages]
+    input_paths = ["src/kerko"]
+    output_file = "src/kerko/translations/kerko.pot"
+    mapping_file = "pyproject.toml"
+    project = "Kerko"
+    msgid-bugs-address = "https://github.com/whiskyechobravo/kerko/issues"
+    copyright_holder = "Kerko Contributors"
+
+    [tool.babel.init_catalog]
+    input_file = "src/kerko/translations/kerko.pot"
+    output_dir = "src/kerko/translations"
+    domain = "kerko"
+
+    [tool.babel.update_catalog]
+    input_file = "src/kerko/translations/kerko.pot"
+    output_dir = "src/kerko/translations"
+    domain = "kerko"
+
+    [tool.babel.compile_catalog]
+    directory = "src/kerko/translations"
+    domain = "kerko"
+    statistics = true
+
+    [[tool.babel.mappings]]
+    method = "python"
+    pattern = "**.py"
+
+    [[tool.babel.mappings]]
+    method = "jinja2"
+    pattern = "**/templates/**.jinja2"
+    extensions = "jinja2.ext.do, jinja2.ext.i18n"
 
 [tool.coverage.run]
 branch = true

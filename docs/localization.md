@@ -21,37 +21,42 @@ purpose, the main issues to consider are:
 
 ## Translating Kerko
 
-Kerko translations are managed with [Babel].
+Kerko translations are managed with [Babel] and use [gettext] message catalogs.
 
-The following commands should be executed from the root Kerko directory (the one
-that contains `babel.cfg`), and the [virtual environment][venv] must have been
+The following commands should be executed from the root Kerko directory (where
+`pyproject.toml` is located), and the [virtual environment][venv] must have been
 activated beforehand.
 
-Create or update the PO template (POT) file. Replace `CURRENT_VERSION` with the
-current Kerko version:
+Create or update the PO template (POT) file. Replace `VERSION` with the current
+Kerko version:
 
 ```bash
-pybabel extract -F babel.cfg -o src/kerko/translations/kerko.pot --project=Kerko --version=CURRENT_VERSION --copyright-holder="Kerko Contributors" src/kerko
+pybabel extract --version=VERSION
 ```
 
-Create a new PO file (for a new locale) based on the POT file. Replace
-`YOUR_LOCALE` with the appropriate language code, e.g., `de`, `es`, `fr`:
+Create a new PO file (for a new locale) based on the POT file. Replace `LOCALE`
+with the appropriate locale code, e.g., `de`, `es`, `fr`, `pt_BR`:
 
 ```bash
-pybabel init -l YOUR_LOCALE -D kerko -i src/kerko/translations/kerko.pot -d src/kerko/translations
+pybabel init -l LOCALE
 ```
 
 Update an existing PO file based on the POT file:
 
 ```bash
-pybabel update -l YOUR_LOCALE -D kerko -i src/kerko/translations/kerko.pot -d src/kerko/translations
+pybabel update -l LOCALE
 ```
 
-Compile MO files:
+Compile a PO file into a MO file:
 
 ```bash
-pybabel compile -l YOUR_LOCALE -D kerko -d src/kerko/translations --statistics
+pybabel compile -l LOCALE
 ```
+
+!!! tip "Use a gettext catalog editor"
+
+    Once you have the PO file, the easiest way to edit translations is to use a
+    *gettext catalog editor*.
 
 !!! tip "Contributing your translation"
 
@@ -61,4 +66,5 @@ pybabel compile -l YOUR_LOCALE -D kerko -d src/kerko/translations --statistics
 
 
 [Babel]: http://babel.pocoo.org
+[gettext]: https://en.wikipedia.org/wiki/Gettext
 [venv]: https://docs.python.org/3.11/tutorial/venv.html
