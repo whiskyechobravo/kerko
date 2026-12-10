@@ -15,7 +15,7 @@ from werkzeug.utils import cached_property
 from whitenoise import WhiteNoise
 
 import kerko
-from kerko.config_helpers import config_update, parse_config
+from kerko.config_helpers import config_get, config_update, parse_config
 
 from . import logging
 from .config_helpers import KerkoAppModel, load_config_files
@@ -134,7 +134,10 @@ def register_extensions(app: Flask) -> None:
 def register_blueprints(app: Flask) -> None:
     # Setting `url_prefix` is required to distinguish the blueprint's static
     # folder route URL from the app's.
-    app.register_blueprint(kerko.make_blueprint(), url_prefix="/bibliography")
+    app.register_blueprint(
+        kerko.make_blueprint(),
+        url_prefix=config_get(app.config, "kerko.meta.url_path_prefix"),
+    )
 
 
 def register_errorhandlers(app: Flask) -> None:

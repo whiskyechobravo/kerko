@@ -21,6 +21,8 @@ New features:
   location for configuration files.
 - Add a `kerko.features.extra` configuration parameter for showing or hiding the
   Extra field on item pages.
+- Add a `kerko.meta.url_path_prefix` configuration parameter for changing the
+  path prefix of URLs provided by Kerko.
 
 Bug fixes:
 

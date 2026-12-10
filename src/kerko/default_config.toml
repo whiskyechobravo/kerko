@@ -44,6 +44,7 @@ reject_any = {}
 [kerko.meta]
 
 title = "Kerko"
+url_path_prefix = "/bibliography"
 highwirepress_tags = true
 google_analytics_id = ""
 

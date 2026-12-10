@@ -922,6 +922,14 @@ The title to display in web pages.
 
 Type: String
 
+### `url_path_prefix`
+
+The prefix prepended to all the URL paths provided by Kerko. Must start with a
+slash (`/`) character.
+
+Type: String <br>
+Default value: `/bibliography`.
+
 ---
 
 ## `kerko.pages.*.`

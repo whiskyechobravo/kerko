@@ -101,6 +101,7 @@ class MetaModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     title: str
+    url_path_prefix: URLPathStr
     highwirepress_tags: bool
     google_analytics_id: str
 
