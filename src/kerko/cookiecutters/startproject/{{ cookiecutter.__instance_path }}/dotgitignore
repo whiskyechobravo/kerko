@@ -50,6 +50,7 @@ coverage.xml
 
 # Secrets and host-specific files.
 .env
+.envrc
 .flaskenv
 .secrets.toml
 instance.toml
