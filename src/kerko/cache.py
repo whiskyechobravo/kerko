@@ -1,6 +1,6 @@
 """Synchronize the Zotero library into a local cache."""
 
-import datetime
+import datetime as dt
 from pathlib import Path
 
 import karboni
@@ -91,10 +91,10 @@ class CacheStatus:
         self.since_version = result.since_version
         self.to_version = result.to_version
         self.ended_on = result.ended_on.replace(
-            tzinfo=datetime.UTC  # Fix for db engines that ignore timezones.
+            tzinfo=dt.UTC  # Fix for db engines that ignore timezones.
         )
 
-    def is_fresh(self, version: int | None, timestamp: datetime.datetime | None) -> bool:
+    def is_fresh(self, version: int | None, timestamp: dt.datetime | None) -> bool:
         """Return True if cache has had a full sync since the given version and timestamp."""
         if version is None or timestamp is None:
             return True

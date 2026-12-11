@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import math
 import time
 from collections import deque
@@ -86,8 +86,8 @@ def atom_feed():
 
         if config("kerko.feeds.max_days"):
             if "filter_date" in composer().fields:
-                today = datetime.datetime.today()
-                start = datetime.datetime(today.year, today.month, today.day) - datetime.timedelta(
+                today = dt.datetime.today()
+                start = dt.datetime(today.year, today.month, today.day) - dt.timedelta(
                     config("kerko.feeds.max_days")
                 )
                 current_app.logger.debug(
@@ -124,10 +124,10 @@ def atom_feed():
 
     last_sync = load_object("cache_timestamp")
     if last_sync:
-        assert isinstance(last_sync, datetime.datetime)
+        assert isinstance(last_sync, dt.datetime)
         context["last_sync"] = last_sync.isoformat()
     else:
-        context["last_sync"] = datetime.datetime.now(datetime.UTC).isoformat()
+        context["last_sync"] = dt.datetime.now(dt.UTC).isoformat()
 
     if criteria.is_searching():
         context["feed_title"] = gettext("Custom feed")
@@ -488,11 +488,9 @@ def sitemap(page_num):
 def last_updated_on():
     last_sync = load_object("cache_timestamp")
     if last_sync:
-        assert isinstance(last_sync, datetime.datetime)
+        assert isinstance(last_sync, dt.datetime)
         return {
             "when": last_sync.isoformat(),
-            "hours_ago": round(
-                (datetime.datetime.now(datetime.UTC) - last_sync).total_seconds() / 3600, 3
-            ),
+            "hours_ago": round((dt.datetime.now(dt.UTC) - last_sync).total_seconds() / 3600, 3),
         }
     return {}

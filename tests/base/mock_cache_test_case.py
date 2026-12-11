@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 
 from karboni.database import schema as cache
 from sqlalchemy import create_engine
@@ -162,7 +162,7 @@ class MockCacheTestCase(AppTestCase):
             "charset": "",
             "filename": "file.pdf",
             "md5": "",
-            "mtime": datetime.datetime(2008, 12, 3, 12, 00, 00, tzinfo=datetime.UTC),
+            "mtime": dt.datetime(2008, 12, 3, 12, 00, 00, tzinfo=dt.UTC),
             "download_status": "unknown",
         }
         defaults.update(overrides)
@@ -1143,8 +1143,8 @@ class MockCacheTestCase(AppTestCase):
             "library_prefix": library_prefix,
             "since_version": 0,
             "to_version": 0,
-            "started_on": datetime.datetime(2025, 12, 31, 14, 14, 14, tzinfo=datetime.UTC),
-            "ended_on": datetime.datetime(2025, 12, 31, 15, 15, 15, tzinfo=datetime.UTC),
+            "started_on": dt.datetime(2025, 12, 31, 14, 14, 14, tzinfo=dt.UTC),
+            "ended_on": dt.datetime(2025, 12, 31, 15, 15, 15, tzinfo=dt.UTC),
             "data_options": {},
             "process_options": {},
             "updated_item_count": 1,
@@ -1154,8 +1154,8 @@ class MockCacheTestCase(AppTestCase):
             "deleted_item_count": 0,
             "deleted_collection_count": 0,
             "deleted_search_count": 0,
-            "files_started_on": datetime.datetime(2025, 12, 31, 16, 16, 16, tzinfo=datetime.UTC),
-            "files_ended_on": datetime.datetime(2025, 12, 31, 17, 17, 17, tzinfo=datetime.UTC),
+            "files_started_on": dt.datetime(2025, 12, 31, 16, 16, 16, tzinfo=dt.UTC),
+            "files_ended_on": dt.datetime(2025, 12, 31, 17, 17, 17, tzinfo=dt.UTC),
             "updated_file_count": 0,
             "deleted_file_count": 0,
             "karboni_version": "0.0",

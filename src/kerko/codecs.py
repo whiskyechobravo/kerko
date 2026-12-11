@@ -5,7 +5,7 @@ Encoding refers to preparing a value for use in the search index, and decoding
 to extracting a value and label for use in the search interface.
 """
 
-import datetime
+import datetime as dt
 import json
 from abc import ABC, abstractmethod
 
@@ -205,8 +205,8 @@ class YearTreeFacetCodec(BaseFacetCodec):
             # Decade.
             start = path[1]
             end = int(path[1]) + 9
-        if end >= datetime.datetime.now().year:
-            end = datetime.datetime.now().year
+        if end >= dt.datetime.now().year:
+            end = dt.datetime.now().year
             if start == end:
                 return encoded_value, _("In {}").format(end)
         return encoded_value, _("Between {} and {}").format(start, end)
