@@ -621,10 +621,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#140alpha1-2026-12-11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        1.4.0alpha1 (2026-12-11)
       
     </span>
   </a>
@@ -931,10 +931,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#140alpha1-2026-12-11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        1.4.0alpha1 (2026-12-11)
       
     </span>
   </a>
@@ -1186,7 +1186,7 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.</p>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="140alpha1-2026-12-11">1.4.0alpha1 (2026-12-11)<a class="headerlink" href="#140alpha1-2026-12-11" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
 <ul>
 <li>Provide a built-in application. A separate installation of "KerkoApp" or
@@ -1207,7 +1207,24 @@ documentation.</p>
 </ul>
 <p>Bug fixes:</p>
 <ul>
-<li>Fix grammar error in 404 error page. Thanks to <a href="https://github.com/kthth">Klaus Thoden</a>.</li>
+<li>Fix grammar error in 404 error page. Thanks to <a href="https://github.com/kthth">Klaus
+  Thoden</a>.</li>
+<li>Fix incorrect year facet label when range is single year. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix args not reset between searches on a shared <code>Searcher</code> instance. Derived
+  from <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix Highwire Press tags with en-dash page range. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Escape link URLs on item pages. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix potential cache engine creation errors masked during index sync. Derived
+  from <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix test fixtures generation errors.</li>
 </ul>
 <p>Other changes:</p>
 <ul>
@@ -1223,6 +1240,7 @@ documentation.</p>
 <li>Add support for Python 3.15.</li>
 <li>Add explicit SQLAlchemy dependency. Fixes <a href="https://github.com/whiskyechobravo/kerko/issues/40">#40</a>.</li>
 <li>Move Babel configuration from <code>babel.cfg</code> to <code>pyproject.toml</code>.</li>
+<li>Fix minor lint issues.</li>
 </ul>
 <p>Breaking changes:</p>
 <ul>
