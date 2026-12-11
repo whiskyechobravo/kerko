@@ -1084,7 +1084,7 @@ documented.</p>
 <li>
 <p>Move your existing Python <a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a> out of the way, create
    a fresh one with the same name, activate it, and install Kerko. Replace
-   <code>1.4.x</code> with the desired version:</p>
+   <code>1.4.x</code> with an actual version number:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">kerko</span><span class="o">==</span><span class="m">1</span>.4.x
 </code></pre></div>
 </li>
@@ -1211,9 +1211,9 @@ flask kerko sync index
   <code>kerko.make_blueprint()</code>. Any previous uses of the global <code>kerko.blueprint</code>
   object must be replaced, as Kerko no longer provides it. If registration was
   your application's only use of that object, the change could look like:</p>
-<div class="highlight"><span class="filename">Before</span><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">kerko</span><span class="o">.</span><span class="n">blueprint</span><span class="p">,</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s1">'/bibliography'</span><span class="p">)</span>
+<div class="highlight"><span class="filename">Before</span><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">kerko</span><span class="o">.</span><span class="n">blueprint</span><span class="p">,</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s2">"/bibliography"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">After</span><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">kerko</span><span class="o">.</span><span class="n">make_blueprint</span><span class="p">(),</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s1">'/bibliography'</span><span class="p">)</span>
+<div class="highlight"><span class="filename">After</span><pre><span></span><code><span class="n">app</span><span class="o">.</span><span class="n">register_blueprint</span><span class="p">(</span><span class="n">kerko</span><span class="o">.</span><span class="n">make_blueprint</span><span class="p">(),</span> <span class="n">url_prefix</span><span class="o">=</span><span class="s2">"/bibliography"</span><span class="p">)</span>
 </code></pre></div>
 <p>... where <code>app</code> is the <code>Flask</code> object.</p>
 </li>

@@ -1244,6 +1244,18 @@ documentation.</p>
   environment variable or the <code>--app</code> command line option. Update your shell
   scripts and cron tasks.</li>
 <li>Docker-related goodies have not yet been ported from KerkoApp.</li>
+<li>API: The following methods now require keyword arguments (making them
+  consistent with similar ones, such as <code>kerko.specs.FacetSpec.__init__()</code>):<ul>
+<li><code>kerko.specs.BadgeSpec.__init__()</code></li>
+<li><code>kerko.specs.BaseFieldSpec.__init__()</code></li>
+<li><code>kerko.specs.ExportFormatSpec.__init__()</code></li>
+<li><code>kerko.specs.LinkGroupSpec.__init__()</code></li>
+<li><code>kerko.specs.PageSpec.__init__()</code></li>
+<li><code>kerko.specs.ScopeSpec.__init__()</code></li>
+<li><code>kerko.specs.SortSpec.__init__()</code></li>
+</ul>
+</li>
+<li>Development: Replace pre-commit with prek.</li>
 </ul>
 <h2 id="140alpha0-2026-02-27">1.4.0alpha0 (2026-02-27)<a class="headerlink" href="#140alpha0-2026-02-27" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
