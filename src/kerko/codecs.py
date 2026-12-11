@@ -199,11 +199,11 @@ class YearTreeFacetCodec(BaseFacetCodec):
 
         if len(path) == 1:
             # Century.
-            start = path[0]
+            start = int(path[0])
             end = int(path[0]) + 99
         else:  # len(path) == 2:
             # Decade.
-            start = path[1]
+            start = int(path[1])
             end = int(path[1]) + 9
         if end >= dt.datetime.now().year:
             end = dt.datetime.now().year
