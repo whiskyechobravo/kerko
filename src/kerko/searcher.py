@@ -86,6 +86,7 @@ class Searcher:
         :param bool faceting: Whether to compute groupings along with the search
             results.
         """
+        self.search_args = {}  # Start with clean args in case searcher is being reused.
         self._prepare_keywords(keywords)
         self._prepare_filters(filters, require_all, require_any, require_date_ranges, reject_any)
         self._prepare_sorting(sort_spec)
