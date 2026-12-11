@@ -4,7 +4,7 @@ Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.
 
 
-## Unreleased
+## 1.4.0alpha2 (2026-12-12)
 
 Bug fixes:
 
