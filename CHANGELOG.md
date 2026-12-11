@@ -4,7 +4,7 @@ Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.
 
 
-## Unreleased
+## 1.4.0alpha1 (2026-12-11)
 
 New features:
 
@@ -26,7 +26,24 @@ New features:
 
 Bug fixes:
 
-- Fix grammar error in 404 error page. Thanks to [Klaus Thoden](https://github.com/kthth).
+- Fix grammar error in 404 error page. Thanks to [Klaus
+  Thoden](https://github.com/kthth).
+- Fix incorrect year facet label when range is single year. Derived from
+  [#39](https://github.com/whiskyechobravo/kerko/pull/39) by [Jason
+  Griffey](https://github.com/griffey).
+- Fix args not reset between searches on a shared `Searcher` instance. Derived
+  from [#39](https://github.com/whiskyechobravo/kerko/pull/39) by [Jason
+  Griffey](https://github.com/griffey).
+- Fix Highwire Press tags with en-dash page range. Derived from
+  [#39](https://github.com/whiskyechobravo/kerko/pull/39) by [Jason
+  Griffey](https://github.com/griffey).
+- Escape link URLs on item pages. Derived from
+  [#39](https://github.com/whiskyechobravo/kerko/pull/39) by [Jason
+  Griffey](https://github.com/griffey).
+- Fix potential cache engine creation errors masked during index sync. Derived
+  from [#39](https://github.com/whiskyechobravo/kerko/pull/39) by [Jason
+  Griffey](https://github.com/griffey).
+- Fix test fixtures generation errors.
 
 Other changes:
 
@@ -42,6 +59,7 @@ Other changes:
 - Add support for Python 3.15.
 - Add explicit SQLAlchemy dependency. Fixes [#40](https://github.com/whiskyechobravo/kerko/issues/40).
 - Move Babel configuration from `babel.cfg` to `pyproject.toml`.
+- Fix minor lint issues.
 
 Breaking changes:
 

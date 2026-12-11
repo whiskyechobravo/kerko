@@ -109,7 +109,7 @@ exclude = [
 
 [tool.hatch.build.hooks.custom]
 dependencies = [
-    "Babel >= 2.14.0",
+    "Babel >= 2.17.0",
 ]
 
 [tool.hatch.version]
