@@ -14,6 +14,11 @@ Other changes:
 
 - Exclude irrelevant files from hatch builds.
 
+Breaking changes:
+
+- To reduce the maintenance workload, the project no longer provides an official
+  Docker image.
+
 
 ## 1.4.0alpha1 (2026-12-11)
 
@@ -92,7 +97,7 @@ Breaking changes:
   command that `kerko.app.wsgi` is the application, using either the `FLASK_APP`
   environment variable or the `--app` command line option. Update your shell
   scripts and cron tasks.
-- Docker-related goodies have not yet been ported from KerkoApp.
+- Docker-related goodies have not been ported from KerkoApp.
 - API: The following methods now require keyword arguments (making them
   consistent with similar ones, such as `kerko.specs.FacetSpec.__init__()`):
     - `kerko.specs.BadgeSpec.__init__()`

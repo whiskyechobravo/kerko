@@ -60,6 +60,13 @@ Steps for replacing KerkoApp with the new built-in application:
     working directory, or use the `--instance-path` argument.
 13. Start the new application.
 
+!!! warning "Dropped official Docker image"
+
+    To reduce the maintenance workload, the project no longer provides an
+    official Docker image. Kerko will still work well with Docker, but we have
+    not developed an upgrade procedure specifically for the former official
+    KerkoApp Docker image.
+
 
 ## From 1.2.x to 1.3.x
 

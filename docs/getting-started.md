@@ -1,8 +1,5 @@
 # Getting started
 
-To install [Kerko], choose either a standard or a Docker installation. Just go
-with the option you feel most comfortable with.
-
 Before proceeding, make sure you know:
 
 - Which Zotero library you want Kerko to connect to.
@@ -113,15 +110,7 @@ This procedure requires that you have [Python] and [pip] on your computer.
     such as those recommended in the [Flask documentation][Flask production].
 
 
-## Docker installation
-
-**The Docker installation procedure has not been updated for this version.**
-
-
-[Docker documentation]: https://docs.docker.com/
-[Docker Engine]: https://docs.docker.com/engine/
 [Flask production]: https://flask.palletsprojects.com/en/stable/deploying/
-[Kerko]: https://github.com/whiskyechobravo/kerko
 [pip]: https://pip.pypa.io/
 [Python]: https://www.python.org/
 [venv]: https://docs.python.org/3.15/tutorial/venv.html
