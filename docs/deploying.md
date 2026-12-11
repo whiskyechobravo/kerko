@@ -287,7 +287,7 @@ configure nginx to use it; configuring HTTPS is beyond the scope of this guide.
     In the above procedure, you have installed Kerko with `pip install kerko==x.y.z`.
     While this will install the specified version of Kerko, it will also install
     the *latest* version of all of Kerko's dependencies. These versions may be
-    newer than those you tested before deployment, which could introduce
+    newer than those you tested before deployment and could introduce
     unexpected changes.
 
     Making reproducible builds is beyond the scope of this guide, but you can
