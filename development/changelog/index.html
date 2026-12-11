@@ -1213,6 +1213,10 @@ documentation.</p>
 <ul>
 <li>Fix "missing value" filters not working (regression from 1.4.0alpha0).</li>
 </ul>
+<p>Other changes:</p>
+<ul>
+<li>Exclude irrelevant files from hatch builds.</li>
+</ul>
 <h2 id="140alpha1-2026-12-11">1.4.0alpha1 (2026-12-11)<a class="headerlink" href="#140alpha1-2026-12-11" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
 <ul>
@@ -1268,6 +1272,7 @@ documentation.</p>
 <li>Add explicit SQLAlchemy dependency. Fixes <a href="https://github.com/whiskyechobravo/kerko/issues/40">#40</a>.</li>
 <li>Move Babel configuration from <code>babel.cfg</code> to <code>pyproject.toml</code>.</li>
 <li>Fix minor lint issues.</li>
+<li>Replace pre-commit with prek.</li>
 </ul>
 <p>Breaking changes:</p>
 <ul>
@@ -1300,7 +1305,6 @@ documentation.</p>
 <li><code>kerko.specs.SortSpec.__init__()</code></li>
 </ul>
 </li>
-<li>Development: Replace pre-commit with prek.</li>
 </ul>
 <h2 id="140alpha0-2026-02-27">1.4.0alpha0 (2026-02-27)<a class="headerlink" href="#140alpha0-2026-02-27" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
