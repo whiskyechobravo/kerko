@@ -158,11 +158,11 @@ If you have a custom application, the following changes will need to be applied:
   your application's only use of that object, the change could look like:
 
     ```python title="Before"
-    app.register_blueprint(kerko.blueprint, url_prefix='/bibliography')
+    app.register_blueprint(kerko.blueprint, url_prefix="/bibliography")
     ```
 
     ```python title="After"
-    app.register_blueprint(kerko.make_blueprint(), url_prefix='/bibliography')
+    app.register_blueprint(kerko.make_blueprint(), url_prefix="/bibliography")
     ```
 
     ... where `app` is the `Flask` object.
