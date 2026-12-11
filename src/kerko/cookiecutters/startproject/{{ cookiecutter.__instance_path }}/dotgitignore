@@ -34,6 +34,7 @@ coverage.xml
 
 # Development tools.
 .idea
+.kilo
 .vscode/
 *.code-workspace
 .spyproject/
