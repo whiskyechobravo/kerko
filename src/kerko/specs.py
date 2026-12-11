@@ -22,7 +22,7 @@ class ScopeSpec:
     This is a configuration element, with no effect on the search index schema.
     """
 
-    def __init__(self, key, selector_label, breadbox_label, weight=0, help_text=""):
+    def __init__(self, *, key, selector_label, breadbox_label, weight=0, help_text=""):
         self.key = key
         self.selector_label = selector_label
         self.breadbox_label = breadbox_label
@@ -64,6 +64,7 @@ class ScopeSpec:
 class BaseFieldSpec(ABC):
     def __init__(
         self,
+        *,
         key,
         field_type,
         extractor: "extractors.Extractor",
@@ -535,6 +536,7 @@ class SortSpec:
 
     def __init__(
         self,
+        *,
         key,
         label,
         fields,
@@ -598,6 +600,7 @@ class ExportFormatSpec:
 
     def __init__(
         self,
+        *,
         key,
         field,
         label,
@@ -724,6 +727,7 @@ class BadgeSpec:
 
     def __init__(
         self,
+        *,
         key,
         field,
         activator,
@@ -780,7 +784,7 @@ class PageSpec:
     Specifies a page whose content is to be extracted from a Zotero note.
     """
 
-    def __init__(self, path: str, item_id: str, title: str):
+    def __init__(self, *, path: str, item_id: str, title: str):
         self.path = path
         self.item_id = item_id
         self.title = title
@@ -857,7 +861,7 @@ class PageLinkSpec(LinkSpec):
 
 
 class LinkGroupSpec:
-    def __init__(self, key: str, links: list[LinkSpec] | None = None):
+    def __init__(self, *, key: str, links: list[LinkSpec] | None = None):
         self.key = key
         self.links = links or []
 

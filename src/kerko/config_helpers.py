@@ -461,7 +461,7 @@ class LinkGroupsModel(RootModel):
 
     def to_spec(self) -> dict[str, LinkGroupSpec]:
         return {
-            key: LinkGroupSpec(key, [link_model.to_spec() for link_model in links])
+            key: LinkGroupSpec(key=key, links=[link_model.to_spec() for link_model in links])
             for key, links in self.root.items()
         }
 
