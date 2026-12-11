@@ -63,8 +63,8 @@ Breaking changes:
   environment variable or the `--app` command line option. Update your shell
   scripts and cron tasks.
 - Docker-related goodies have not yet been ported from KerkoApp.
-- API: The following methods now require keyword arguments (making them consistent
-  with similar ones, such as `kerko.specs.FacetSpec.__init__()`):
+- API: The following methods now require keyword arguments (making them
+  consistent with similar ones, such as `kerko.specs.FacetSpec.__init__()`):
     - `kerko.specs.BadgeSpec.__init__()`
     - `kerko.specs.BaseFieldSpec.__init__()`
     - `kerko.specs.ExportFormatSpec.__init__()`
@@ -72,6 +72,7 @@ Breaking changes:
     - `kerko.specs.PageSpec.__init__()`
     - `kerko.specs.ScopeSpec.__init__()`
     - `kerko.specs.SortSpec.__init__()`
+- Development: Replace pre-commit with prek.
 
 
 ## 1.4.0alpha0 (2026-02-27)

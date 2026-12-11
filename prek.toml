@@ -1,0 +1,34 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+exclude = '^(mkdocs.yml)|(.+\.sql)$'
+
+[[repos]]
+repo = "https://github.com/pre-commit/pre-commit-hooks"
+rev = "v5.0.0"
+hooks = [
+  { id = "check-added-large-files" },
+  { id = "check-ast" },
+  { id = "check-toml", exclude = '^.+/\{\{.?cookiecutter.__instance_path.?\}\}/.+$' },
+  { id = "check-yaml" },
+  { id = "debug-statements" },
+  { id = "detect-private-key" },
+  { id = "end-of-file-fixer" },
+  { id = "trailing-whitespace" }
+]
+
+[[repos]]
+repo = "https://github.com/pre-commit/mirrors-mypy"
+rev = "v1.16.1"
+hooks = [
+  { id = "mypy" }
+]
+
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "v0.16.8"
+hooks = [
+  { id = "ruff-check", types_or = ["python", "pyproject"] },
+  { id = "ruff-format" }
+]

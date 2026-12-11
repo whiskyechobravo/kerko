@@ -54,7 +54,7 @@ resides:
 
 ```bash
 pip install -e .[dev,docs,tests,wizard]
-pre-commit install
+prek install
 ```
 
 
@@ -145,7 +145,7 @@ Pre-commit checks should be performed automatically whenever you perform a `git
 commit`. If you wish to run the checks manually, use this command:
 
 ```bash
-pre-commit run --all-files
+prek -a
 ```
 
 
