@@ -30,7 +30,7 @@ Steps for replacing KerkoApp with the new built-in application:
    them to `instance/static`.
 7. Move your existing Python [virtual environment][venv] out of the way, create
    a fresh one with the same name, activate it, and install Kerko. Replace
-   `1.4.x` with the desired version:
+   `1.4.x` with an actual version number:
 
     ```bash
     pip install kerko==1.4.x
