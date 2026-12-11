@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -478,6 +478,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../deploying/" class="md-nav__link">
         
   
@@ -621,6 +648,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#ai-assisted-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-assisted contributions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reporting-issues" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -636,6 +674,17 @@
     <span class="md-ellipsis">
       
         Making code changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-flask-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the flask command
       
     </span>
   </a>
@@ -794,6 +843,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#ai-assisted-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-assisted contributions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reporting-issues" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -809,6 +869,17 @@
     <span class="md-ellipsis">
       
         Making code changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-flask-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the flask command
       
     </span>
   </a>
@@ -938,14 +1009,35 @@
 
 <h1 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h1>
 <p>This section provides guidance on how to contribute to the Kerko project.</p>
+<h2 id="ai-assisted-contributions">AI-assisted contributions<a class="headerlink" href="#ai-assisted-contributions" title="Permanent link">&para;</a></h2>
+<p>Kerko is designed and maintained by humans. Every contribution is read and
+reviewed by humans. People dedicate time and energy to advance the project. It
+is rude and disrespectful to shove low-effort, careless work, because it puts
+the burden of validation on the maintainers.</p>
+<p>We ask you to:</p>
+<ul>
+<li>Write in your own words. We value hearing from you directly. If you are not
+  fluent in English, you may use a conventional translation tool, but you do not
+  need AI to "improve" your ideas. Perfection is not required; we are people
+  working together, with all our ingenuity and quirks.</li>
+<li>Disclose your use of AI. State the tool you used and the extent that your
+  contribution was AI-assisted.</li>
+<li>Understand what you submit. You should be able to explain what it does and how
+  it works. If you cannot explain it, then share thoughtful, precise reports,
+  descriptions or questions instead of AI-generated material you do not
+  understand.</li>
+<li>Consider the social and environmental impacts of AI tools before using them.
+  Fundamentally, Kerko is about advancing human knowledge, helping humans grow,
+  and making the world a better place, in however small way we can. Ask yourself
+  if your choice contributes to that.</li>
+</ul>
+<p>This guidance applies to all types of contributions, including issues, pull
+requests, tests, documentation, translations, reviews, and comments.</p>
 <h2 id="reporting-issues">Reporting issues<a class="headerlink" href="#reporting-issues" title="Permanent link">&para;</a></h2>
 <p>Before reporting an issue, please consider the following guidelines:</p>
 <ul>
-<li>Try to identify whether the issue belongs to <a href="https://github.com/whiskyechobravo/kerko">Kerko</a> or to <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>. Then
-  submit the issue to the proper issue tracker, either <a href="https://github.com/whiskyechobravo/kerko/issues">Kerko's</a>,
-  or <a href="https://github.com/whiskyechobravo/kerkoapp/issues">KerkoApp's</a>.</li>
-<li>Search existing issues, in case the same issue has already been reported or
-  even fixed in the repository.</li>
+<li>Search existing <a href="https://github.com/whiskyechobravo/kerko/issues">issues</a> to see whether the same issue has already
+  been reported or fixed.</li>
 <li>Describe what happened when you experienced the issue. Include the full
   traceback if an exception was raised.</li>
 <li>Describe what you expected to happen.</li>
@@ -958,9 +1050,15 @@ environment</a>, then install that local version of Kerko in the virtual
 environment, including development and testing dependencies by running the
 following commands from Kerko's root directory, i.e., where <code>pyproject.toml</code>
 resides:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,docs,tests<span class="o">]</span>
-pre-commit<span class="w"> </span>install
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,docs,tests,wizard<span class="o">]</span>
+prek<span class="w"> </span>install
 </code></pre></div>
+<h2 id="using-the-flask-command">Using the <code>flask</code> command<a class="headerlink" href="#using-the-flask-command" title="Permanent link">&para;</a></h2>
+<p>For debugging, it may sometimes be useful to run the <code>flask run</code> command instead
+of <code>kerko run</code>. In that case, use the <code>--app</code> option:</p>
+<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--app<span class="w"> </span>kerko.app.wsgi<span class="w"> </span>--debug<span class="w"> </span>run
+</code></pre></div>
+<p>Refer to Flask's <a href="https://flask.palletsprojects.com/en/stable/debugging/">debugging documentation</a> for more details.</p>
 <h2 id="running-the-tests">Running the tests<a class="headerlink" href="#running-the-tests" title="Permanent link">&para;</a></h2>
 <p>To run the test suite:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>unittest
@@ -975,8 +1073,7 @@ Python interpreters available on your machine):</p>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Test coverage is still low at the moment. You are welcome to contribute
-new tests!</p>
+<p>Test coverage is still low. You are welcome to contribute new tests!</p>
 </div>
 <h2 id="updating-the-test-fixtures">Updating the test fixtures<a class="headerlink" href="#updating-the-test-fixtures" title="Permanent link">&para;</a></h2>
 <p>Some tests rely on fixtures that were generated from actual Zotero libraries.
@@ -992,19 +1089,18 @@ make<span class="w"> </span>fixtures
 libraries:</p>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span><span class="nb">help</span>
 </code></pre></div>
-<p>If you need to write new tests and need to add items to a source library, you
-could:</p>
+<p>If you need to add items to a source library for new tests, you can:</p>
 <ol>
 <li>Clone the source Zotero library;</li>
 <li>Add your new item(s);</li>
-<li>Temporarily set the clone's id for the fixture in the <code>Makefile</code>;</li>
+<li>Temporarily set the fixture's library ID in the <code>Makefile</code> to the clone's ID;</li>
 <li>Rebuild the fixture with <code>make</code>.</li>
 </ol>
-<p>Any new test item must have a line in the form of <code>KerkoTestID: MY-UNIQUE-ID</code> in
-its <code>Extra</code> field, where <code>MY-UNIQUE-ID</code> is a unique key for this item. Any test
-must use this key wherever a Zotero item ID would normally be used. This way,
-the test will still pass even if the item is copied into a different library and
-has gotten a different item ID.</p>
+<p>Each new test item must include a line in the form <code>KerkoTestID: MY-UNIQUE-ID</code>
+in its <code>Extra</code> field, where <code>MY-UNIQUE-ID</code> is a unique key for that item. Tests
+must use this key wherever they would normally use a Zotero item ID. This way,
+tests will still pass if an item is copied to a different library and assigned a
+different item ID.</p>
 <p>For examples of such tests, look for test cases that inherit
 <code>SyncIndexTestCase</code>.</p>
 <p>Once your tests are implemented, we will be able to copy your new item(s) into
@@ -1012,7 +1108,7 @@ the original fixture library, update the fixtures, and the tests will pass.</p>
 <h2 id="running-the-pre-commit-hooks">Running the pre-commit hooks<a class="headerlink" href="#running-the-pre-commit-hooks" title="Permanent link">&para;</a></h2>
 <p>Pre-commit checks should be performed automatically whenever you perform a <code>git
 commit</code>. If you wish to run the checks manually, use this command:</p>
-<div class="highlight"><pre><span></span><code>pre-commit<span class="w"> </span>run<span class="w"> </span>--all-files
+<div class="highlight"><pre><span></span><code>prek<span class="w"> </span>-a
 </code></pre></div>
 <h2 id="working-on-the-documentation">Working on the documentation<a class="headerlink" href="#working-on-the-documentation" title="Permanent link">&para;</a></h2>
 <p>To start a local live-reloading documentation server:</p>
@@ -1023,8 +1119,8 @@ commit</code>. If you wish to run the checks manually, use this command:</p>
 <p>When building the distribution package, a version number is dynamically
 extracted from the Git repository. For an official release, the Git head
 revision must be tagged prior to building the distribution package. When the
-revision is not tagged, a dev version number gets derived from the branch's most
-recent tag, with a suffix appended.</p>
+revision is not tagged, a development version number is derived from the
+branch's most recent tag, with a suffix appended.</p>
 <p>To check the version number that will be generated:</p>
 <div class="highlight"><pre><span></span><code>hatch<span class="w"> </span>version
 </code></pre></div>
@@ -1036,7 +1132,7 @@ recent tag, with a suffix appended.</p>
 consider the following guidelines:</p>
 <ul>
 <li>Before submitting, run the tests and make sure they pass. Add tests relevant
-  to your change (those should fail if ran without your patch).</li>
+  to your change (those should fail if run without your patch).</li>
 <li>Use <a href="https://docs.astral.sh/ruff">Ruff</a> to format Python code.</li>
 <li>If a Jinja2 template represents a page fragment or a collection of macros,
   prefix its file name with the underscore character.</li>
@@ -1050,22 +1146,21 @@ consider the following guidelines:</p>
 <ul>
 <li>The PO file encoding must be UTF-8.</li>
 <li>The header of the PO file must be filled out appropriately.</li>
-<li>All messages of the PO file must be translated.</li>
+<li>Every message in the PO file must be translated (not left blank), even when
+  the translation is identical to the source text.</li>
 </ul>
-<p>Please submit your translation as a pull request against the proper repository,
-either <a href="https://github.com/whiskyechobravo/kerko">Kerko's</a>, or <a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp's</a>, or by <a href="mailto:kerko@whiskyechobravo.com">e-mail</a>,
-with the PO file included as an attachment (<strong>do not</strong> copy the PO file's
-content into an e-mail's body, since that could introduce formatting or encoding
-issues).</p>
+<p>Please submit your translation as a pull request against <a href="https://github.com/whiskyechobravo/kerko">Kerko's
+repository</a>, or by <a href="mailto:kerko@whiskyechobravo.com">e-mail</a> with the PO file attached (<strong>do not</strong>
+paste its contents into the body of an e-mail, as this can introduce formatting
+or encoding issues).</p>
 <h2 id="supporting-the-project">Supporting the project<a class="headerlink" href="#supporting-the-project" title="Permanent link">&para;</a></h2>
-<p>Nurturing an open source project, following up on issues and helping others in
-working with the system is a lot of work. Hiring the original developers of
-Kerko can help make the project sustainable. It is the best way to ensure
-continued support and development of the project.</p>
-<p>If you need professional support related to Kerko, have requirements not
-currently implemented in Kerko, want to make sure that some Kerko issue
-important to you gets resolved, or if you just like our work and would like to
-hire us for an unrelated project, please <a href="mailto:kerko@whiskyechobravo.com">e-mail us</a>.</p>
+<p>Maintaining an open source project, following up on issues, and helping others
+use the system all require significant work. Hiring Kerko's original developers
+can help make the project sustainable and ensure its continued support and
+development.</p>
+<p>Please <a href="mailto:kerko@whiskyechobravo.com">e-mail us</a> if you need professional support for Kerko, have a
+feature request, want to prioritize an issue that matters to you, or if you like
+our work and would like to hire us for an unrelated project.</p>
 
 
 
@@ -1178,10 +1273,10 @@ hire us for an unrelated project, please <a href="mailto:kerko@whiskyechobravo.c
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

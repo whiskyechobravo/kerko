@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -478,6 +478,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../deploying/" class="md-nav__link">
         
   
@@ -592,6 +619,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#140alpha1-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0alpha1 (2026-12-11)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#140alpha0-2026-02-27" class="md-nav__link">
@@ -893,6 +931,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#140alpha1-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.0alpha1 (2026-12-11)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#140alpha0-2026-02-27" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1137,6 +1186,95 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.</p>
+<h2 id="140alpha1-2026-12-11">1.4.0alpha1 (2026-12-11)<a class="headerlink" href="#140alpha1-2026-12-11" title="Permanent link">&para;</a></h2>
+<p>New features:</p>
+<ul>
+<li>Provide a built-in application. A separate installation of "KerkoApp" or
+  similar application is no longer required. This simplifies setup, maintenance,
+  as well as the process of releasing new Kerko versions. KerkoApp is
+  deprecated, no longer documented, and will not be updated for Kerko 2.x.</li>
+<li>Add a <code>kerko</code> command as shortcut for <code>flask kerko</code>. The new command
+  integrates Flask subcommands. For example, <code>kerko run</code> can be used instead of
+  <code>flask run</code>.</li>
+<li>Add a <code>kerko startproject</code> command for a guided, step-by-step initial setup.</li>
+<li>Add an <code>--instance-path</code> command line option as a alternative to the
+  <code>KERKO_INSTANCE_PATH</code> environment variable. The instance path is the default
+  location for configuration files.</li>
+<li>Add a <code>kerko.features.extra</code> configuration parameter for showing or hiding the
+  Extra field on item pages.</li>
+<li>Add a <code>kerko.meta.url_path_prefix</code> configuration parameter for changing the
+  path prefix of URLs provided by Kerko.</li>
+</ul>
+<p>Bug fixes:</p>
+<ul>
+<li>Fix grammar error in 404 error page. Thanks to <a href="https://github.com/kthth">Klaus
+  Thoden</a>.</li>
+<li>Fix incorrect year facet label when range is single year. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix args not reset between searches on a shared <code>Searcher</code> instance. Derived
+  from <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix Highwire Press tags with en-dash page range. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Escape link URLs on item pages. Derived from
+  <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix potential cache engine creation errors masked during index sync. Derived
+  from <a href="https://github.com/whiskyechobravo/kerko/pull/39">#39</a> by <a href="https://github.com/griffey">Jason
+  Griffey</a>.</li>
+<li>Fix test fixtures generation errors.</li>
+</ul>
+<p>Other changes:</p>
+<ul>
+<li>Require the <code>KERKO_</code> prefix for environment variables, instead of <code>KERKOAPP_</code>.
+  The latter may still be used, but is deprecated and will not be supported by
+  Kerko 2.x.</li>
+<li>The default value for <code>DATA_PATH</code> is now <code>data/kerko</code> (instead of <code>kerko</code>).
+  Previously, the default instance and data paths caused data files to be stored
+  under <code>instance/kerko</code>, relative to the application's path.</li>
+<li>Use WhiteNoise for serving static files (built-in application feature).</li>
+<li>Add Galician (gl) translation. Thanks to Gonçalo Cordeiro.</li>
+<li>Update German (de) translation. Thanks to <a href="https://github.com/kthth">Klaus Thoden</a>.</li>
+<li>Add support for Python 3.15.</li>
+<li>Add explicit SQLAlchemy dependency. Fixes <a href="https://github.com/whiskyechobravo/kerko/issues/40">#40</a>.</li>
+<li>Move Babel configuration from <code>babel.cfg</code> to <code>pyproject.toml</code>.</li>
+<li>Fix minor lint issues.</li>
+</ul>
+<p>Breaking changes:</p>
+<ul>
+<li>Configuring the instance path is now required, using either the
+  <code>KERKO_INSTANCE_PATH</code> environment variable or the <code>--instance-path</code> command
+  line option. This change is necessary because the built-in application is
+  located in the Python environment, and having an instance folder relative to
+  that location (which is Flask's default) does not make sense.</li>
+<li>The default TOML configuration files are now strictly loaded from the instance
+  path. The built-in application no longer traverses the parent directories of
+  the current working directory or the instance folder to look for those.
+  However, the <code>KERKO_CONFIG_FILES</code> parameter still allows you to specify
+  configuration files using absolute paths or paths relative to the instance
+  path.</li>
+<li>Unless you are running Kerko from the built-in application's directory as your
+  working directory, the <code>flask</code> command will fail, unable to automatically find
+  the application. Use the new <code>kerko</code> command instead, or specify to the <code>flask</code>
+  command that <code>kerko.app.wsgi</code> is the application, using either the <code>FLASK_APP</code>
+  environment variable or the <code>--app</code> command line option. Update your shell
+  scripts and cron tasks.</li>
+<li>Docker-related goodies have not yet been ported from KerkoApp.</li>
+<li>API: The following methods now require keyword arguments (making them
+  consistent with similar ones, such as <code>kerko.specs.FacetSpec.__init__()</code>):<ul>
+<li><code>kerko.specs.BadgeSpec.__init__()</code></li>
+<li><code>kerko.specs.BaseFieldSpec.__init__()</code></li>
+<li><code>kerko.specs.ExportFormatSpec.__init__()</code></li>
+<li><code>kerko.specs.LinkGroupSpec.__init__()</code></li>
+<li><code>kerko.specs.PageSpec.__init__()</code></li>
+<li><code>kerko.specs.ScopeSpec.__init__()</code></li>
+<li><code>kerko.specs.SortSpec.__init__()</code></li>
+</ul>
+</li>
+<li>Development: Replace pre-commit with prek.</li>
+</ul>
 <h2 id="140alpha0-2026-02-27">1.4.0alpha0 (2026-02-27)<a class="headerlink" href="#140alpha0-2026-02-27" title="Permanent link">&para;</a></h2>
 <p>New features:</p>
 <ul>
@@ -1211,7 +1349,7 @@ documentation.</p>
 </ul>
 </li>
 </ul>
-<p>Backwards incompatible changes:</p>
+<p>Breaking changes:</p>
 <ul>
 <li>Drop support for Python 3.9 (EOL) and 3.10 (not supported by Karboni).</li>
 <li>Rename the following classes and attributes:<ul>
@@ -1220,7 +1358,7 @@ documentation.</p>
 </ul>
 </li>
 </ul>
-<p>Possibly backwards incompatible changes (more or less internal API changes):</p>
+<p>Possibly breaking changes (more or less internal API changes):</p>
 <ul>
 <li><code>kerko.shortcuts.data_path()</code> now returns a <code>pathlib.Path</code> instead of a <code>str</code>.</li>
 <li>New modules <code>cache</code> and <code>index</code> replace the <code>storage</code> and <code>sync.*</code> modules.</li>
@@ -2209,10 +2347,10 @@ flask<span class="w"> </span>kerko<span class="w"> </span>sync
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

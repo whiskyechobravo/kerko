@@ -12,14 +12,14 @@
         <link rel="prev" href="../troubleshooting/">
       
       
-        <link rel="next" href="../deploying/">
+        <link rel="next" href="../customizing/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -523,21 +523,37 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#translating-kerkoapp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translating KerkoApp
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -716,17 +732,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#translating-kerkoapp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Translating KerkoApp
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -764,66 +769,51 @@
 <p>This section is about adapting Kerko for specific regions or languages. For this
 purpose, the main issues to consider are:</p>
 <ul>
-<li>The language of the user interface. Kerko defaults to English but translations
-  for languages are available. To configure a language other than English, see
+<li>The language of the user interface. Kerko defaults to English, but
+  translations are available for other languages. To configure a language other
+  than English, see
   <a href="../config-params/#babel_default_locale"><code>BABEL_DEFAULT_LOCALE</code></a>. If no
-  translation is available for the desired language, or if the existing
-  translation needs to be updated, see <a href="#translating-kerko">Translating Kerko</a>
-  and <a href="#translating-kerkoapp">Translating KerkoApp</a> below.</li>
+  translation is currently available for the desired language, or if the
+  existing translation needs to be updated, see <a href="#translating-kerko">Translating
+  Kerko</a> below.</li>
 <li>The timezone to apply when displaying times. To configure the timezone, see
   <a href="../config-params/#babel_default_timezone"><code>BABEL_DEFAULT_TIMEZONE</code></a>.</li>
-<li>The language and locale used by Zotero, which determines the display names of
-  fields, item types, and author types, and can impact citation formatting as
-  well. To configure this, see <a href="../config-params/#locale"><code>kerko.zotero.locale</code></a>.</li>
+<li>The locale used by Zotero, which determines the display names of fields, item
+  types, and creator types, and can also affect citation formatting. To
+  configure it, see <a href="../config-params/#locale"><code>kerko.zotero.locale</code></a>.</li>
 <li>The language analysis applied by the Whoosh search engine. To configure this,
   see <a href="../config-params/#whoosh_language"><code>kerko.search.whoosh_language</code></a>.</li>
 </ul>
 <h2 id="translating-kerko">Translating Kerko<a class="headerlink" href="#translating-kerko" title="Permanent link">&para;</a></h2>
-<p>Kerko translations are managed with <a href="http://babel.pocoo.org">Babel</a>.</p>
-<p>The following commands should be executed from the root Kerko directory (the one
-that contains <code>babel.cfg</code>), and the <a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a> must have been
+<p>Kerko translations are managed with <a href="http://babel.pocoo.org">Babel</a> and use <a href="https://en.wikipedia.org/wiki/Gettext">gettext</a> message catalogs.</p>
+<p>The following commands should be executed from the root Kerko directory (where
+<code>pyproject.toml</code> is located), and the <a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a> must have been
 activated beforehand.</p>
-<p>Create or update the PO template (POT) file. Replace <code>CURRENT_VERSION</code> with the
-current Kerko version:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>extract<span class="w"> </span>-F<span class="w"> </span>babel.cfg<span class="w"> </span>-o<span class="w"> </span>src/kerko/translations/kerko.pot<span class="w"> </span>--project<span class="o">=</span>Kerko<span class="w"> </span>--version<span class="o">=</span>CURRENT_VERSION<span class="w"> </span>--copyright-holder<span class="o">=</span><span class="s2">&quot;Kerko Contributors&quot;</span><span class="w"> </span>src/kerko
+<p>Create or update the PO template (POT) file. Replace <code>VERSION</code> with the current
+Kerko version:</p>
+<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>extract<span class="w"> </span>--version<span class="o">=</span>VERSION
 </code></pre></div>
-<p>Create a new PO file (for a new locale) based on the POT file. Replace
-<code>YOUR_LOCALE</code> with the appropriate language code, e.g., <code>de</code>, <code>es</code>, <code>fr</code>:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>init<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-D<span class="w"> </span>kerko<span class="w"> </span>-i<span class="w"> </span>src/kerko/translations/kerko.pot<span class="w"> </span>-d<span class="w"> </span>src/kerko/translations
+<p>Create a new PO file (for a new locale) based on the POT file. Replace <code>LOCALE</code>
+with the appropriate locale code, e.g., <code>de</code>, <code>es</code>, <code>fr</code>, <code>pt_BR</code>:</p>
+<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>init<span class="w"> </span>-l<span class="w"> </span>LOCALE
 </code></pre></div>
 <p>Update an existing PO file based on the POT file:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>update<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-D<span class="w"> </span>kerko<span class="w"> </span>-i<span class="w"> </span>src/kerko/translations/kerko.pot<span class="w"> </span>-d<span class="w"> </span>src/kerko/translations
+<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>update<span class="w"> </span>-l<span class="w"> </span>LOCALE
 </code></pre></div>
-<p>Compile MO files:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>compile<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-D<span class="w"> </span>kerko<span class="w"> </span>-d<span class="w"> </span>src/kerko/translations<span class="w"> </span>--statistics
+<p>Compile a PO file into a MO file:</p>
+<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>compile<span class="w"> </span>-l<span class="w"> </span>LOCALE
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Use a gettext catalog editor</p>
+<p>Once you have the PO file, the easiest way to edit translations is to use a
+<em>gettext catalog editor</em>.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Contributing your translation</p>
 <p>You are welcome to contribute your translation. See <a href="../contributing/#submitting-a-translation">Submitting a
 translation</a>. It is only thanks to
 user contributions that Kerko is available in multiple languages.</p>
 </div>
-<h2 id="translating-kerkoapp">Translating KerkoApp<a class="headerlink" href="#translating-kerkoapp" title="Permanent link">&para;</a></h2>
-<p>Although most user interface messages come from Kerko, KerkoApp also has
-messages of its own, and thus its own separate translation file.</p>
-<p>KerkoApp translations are managed with <a href="http://babel.pocoo.org">Babel</a>.</p>
-<p>The following commands should be executed from the root KerkoApp directory (the
-one that contains <code>babel.cfg</code>), and the <a href="https://docs.python.org/3.11/tutorial/venv.html">virtual environment</a> must have
-been activated beforehand.</p>
-<p>Create or update the PO file template (POT). Replace <code>CURRENT_VERSION</code> with your
-current KerkoApp version:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>extract<span class="w"> </span>-F<span class="w"> </span>babel.cfg<span class="w"> </span>-o<span class="w"> </span>kerkoapp/translations/messages.pot<span class="w"> </span>--project<span class="o">=</span>KerkoApp<span class="w"> </span>--version<span class="o">=</span>CURRENT_VERSION<span class="w"> </span>--copyright-holder<span class="o">=</span><span class="s2">&quot;Kerko Contributors&quot;</span><span class="w"> </span>kerkoapp
-</code></pre></div>
-<p>Create a new PO file (for a new locale) based on the POT file. Replace
-<code>YOUR_LOCALE</code> with the appropriate language code, e.g., <code>de</code>, <code>es</code>, <code>it</code>:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>init<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-i<span class="w"> </span>kerkoapp/translations/messages.pot<span class="w"> </span>-d<span class="w"> </span>kerkoapp/translations
-</code></pre></div>
-<p>Update an existing PO file based on the POT file:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>update<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-i<span class="w"> </span>kerkoapp/translations/messages.pot<span class="w"> </span>-d<span class="w"> </span>kerkoapp/translations
-</code></pre></div>
-<p>Compile MO files:</p>
-<div class="highlight"><pre><span></span><code>pybabel<span class="w"> </span>compile<span class="w"> </span>-l<span class="w"> </span>YOUR_LOCALE<span class="w"> </span>-d<span class="w"> </span>kerkoapp/translations
-</code></pre></div>
 
 
 
@@ -876,13 +866,13 @@ current KerkoApp version:</p>
         
         
           
-          <a href="../deploying/" class="md-footer__link md-footer__link--next" aria-label="Next: How to deploy">
+          <a href="../customizing/" class="md-footer__link md-footer__link--next" aria-label="Next: How to customize">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                How to deploy
+                How to customize
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -936,10 +926,10 @@ current KerkoApp version:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

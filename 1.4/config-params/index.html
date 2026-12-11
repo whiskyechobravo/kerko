@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -985,6 +985,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#extra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#open_in_zotero_app" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1359,6 +1370,17 @@
     <span class="md-ellipsis">
       
         title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url_path_prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url_path_prefix
       
     </span>
   </a>
@@ -2164,6 +2186,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../deploying/" class="md-nav__link">
         
   
@@ -2874,6 +2923,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#extra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        extra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#open_in_zotero_app" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3248,6 +3308,17 @@
     <span class="md-ellipsis">
       
         title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url_path_prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url_path_prefix
       
     </span>
   </a>
@@ -3991,8 +4062,7 @@
 
 
 <h1 id="configuration-parameters">Configuration parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h1>
-<p>This section describes most configuration parameters available to Kerko and
-<a href="https://github.com/whiskyechobravo/kerkoapp">KerkoApp</a>.</p>
+<p>This section describes most configuration parameters available in Kerko.</p>
 <p>Unless indicated otherwise, all parameters are optional and will take a default
 value if omitted from your configuration.</p>
 <div class="admonition note">
@@ -4003,26 +4073,25 @@ those, please refer to the documentation of the relevant package.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Changing the Kerko configuration can be disruptive</p>
-<p>Making any change to a Kerko configuration file requires that you at least
-restart the application afterwards for the change to become effective.</p>
+<p>Any change to a Kerko configuration file requires restarting the application
+before the change takes effect.</p>
 <p>Moreover, some parameters have an effect on the structure of the cache or
 the search index that Kerko depends on. Changing this kind of parameter may
-require that you rebuild either. Refer to the documentation of the parameter
-to check if specific actions need to be taken after a change.</p>
+require rebuilding the cache, the search index, or both. Refer to the
+parameter documentation to check whether additional actions are needed
+after a change.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Prefix your environment variables</p>
-<p>KerkoApp users must prefix parameter names with <code>KERKOAPP_</code> when configuring
-them as environment variables. However, that prefix should be omitted when
-the same parameter is set in a TOML file. See <a href="../config-basics/#environment-variables">environment variables</a> for
-details.</p>
+<p>Setting parameters in environment variables requires that you prefix their
+names with <code>KERKO_</code>. However, omit that prefix when setting the same
+parameter in a TOML file. See <a href="../config-basics/#environment-variables">environment variables</a> for details.</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">Be a minimalist, only set a parameter when necessary</p>
-<p>If a parameter's default value works for you, just omit that parameter from
-your configuration file. Your configuration file will be much smaller and
-easier to read, and you will have less things to check when eventually
-upgrading Kerko.</p>
+<p class="admonition-title">Be a minimalist, configure only what you need</p>
+<p>If a parameter's default value works for you, omit it from your
+configuration file. This keeps the file smaller and easier to read, and
+leaves you with fewer settings to check when upgrading Kerko.</p>
 </div>
 <hr />
 <h2 id="babel_default_locale"><code>BABEL_DEFAULT_LOCALE</code><a class="headerlink" href="#babel_default_locale" title="Permanent link">&para;</a></h2>
@@ -4031,7 +4100,7 @@ upgrading Kerko.</p>
 Default value: <code>"en"</code></p>
 <hr />
 <h2 id="babel_default_timezone"><code>BABEL_DEFAULT_TIMEZONE</code><a class="headerlink" href="#babel_default_timezone" title="Permanent link">&para;</a></h2>
-<p>The timezone to use for user facing times. Any timezone name supported by the
+<p>The timezone to use for user-facing times. Any timezone name supported by the
 <a href="https://pypi.org/project/pytz/">pytz</a> package should work.</p>
 <p>Type: String <br>
 Default value: <code>"UTC"</code></p>
@@ -4039,21 +4108,17 @@ Default value: <code>"UTC"</code></p>
 <h2 id="config_files"><code>CONFIG_FILES</code><a class="headerlink" href="#config_files" title="Permanent link">&para;</a></h2>
 <p>Specifies where to look for one or more TOML configuration files. The value must
 be a semicolon-separated list of file paths.</p>
-<p>The files are loaded in the specified order. The parameters from each file get
-merged into the previously known configuration. If a given parameter was already
-set, its value is overwritten by the one from the later file.</p>
-<p>Paths may be absolute or relative. Relative paths are resolved from the current
-working directory. If a specified file is not found there, it is searched by
-traversing the directories upwards. If the root directory is reached and the
-file is still not found, then the same search method is reapplied, but this time
-starting from the <a href="#instance_path"><code>INSTANCE_PATH</code></a>.</p>
+<p>Kerko processes files in the order listed, skipping those that do not exist. It
+merges each file's parameters into the configuration loaded so far; values in
+later files overwrite earlier values.</p>
+<p>Paths may be absolute or relative. Relative paths are resolved from the
+<a href="#instance_path"><code>INSTANCE_PATH</code></a>.</p>
 <p>Type: String <br>
 Default value: <code>"config.toml;instance.toml;.secrets.toml"</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Environment variable only</p>
-<p>This parameter is specific to KerkoApp and cannot be set in a TOML file. It
-can only be set as an environment variable, therefore it should actually be
-referenced as <code>KERKOAPP_CONFIG_FILES</code>. See <a href="../config-basics/#environment-variables">environment variables</a> for
+<p>This parameter cannot be set in a TOML file. Set it as an environment
+variable named <code>KERKO_CONFIG_FILES</code>. See <a href="../config-basics/#environment-variables">environment variables</a> for
 details.</p>
 </div>
 <hr />
@@ -4063,22 +4128,21 @@ index, and file attachments. This may be provided as an absolute path or as a
 relative path. If a relative path is given, it will be relative to
 <a href="#instance_path"><code>INSTANCE_PATH</code></a>.</p>
 <p>Type: String <br>
-Default value: <code>"kerko"</code></p>
+Default value: <code>"data/kerko"</code></p>
 <hr />
 <h2 id="instance_path"><code>INSTANCE_PATH</code><a class="headerlink" href="#instance_path" title="Permanent link">&para;</a></h2>
-<p>The instance path specifies a directory where the application may store data and
-configuration files.</p>
-<p>Type: String <br>
-Default value: <a href="https://flask.palletsprojects.com/en/2.3.x/config/#instance-folders">Determined by Flask</a>. In practice, the
-default for KerkoApp users is a directory named <code>instance</code> located at the same
-level as the <code>wsgi.py</code> file. You may set <code>INSTANCE_PATH</code> to a different
-directory, which you must specify as an <strong>absolute path</strong>.</p>
+<p>The instance path specifies the main folder of your project. This is where Kerko
+looks by default for configuration files. Other configuration parameters can use
+paths relative to the instance path.</p>
+<p>This parameter is <strong>required</strong>, and its value must be an <strong>absolute path</strong>.</p>
+<p>Type: String <br></p>
 <div class="admonition warning">
-<p class="admonition-title">Environment variable only</p>
-<p>This parameter is specific to KerkoApp and cannot be set in a TOML file. It
-can only be set as an environment variable, therefore it should actually be
-referenced as <code>KERKOAPP_INSTANCE_PATH</code>. See <a href="../config-basics/#environment-variables">environment variables</a> for
-details.</p>
+<p class="admonition-title">Environment variable or command line option only</p>
+<p>This parameter cannot be set in a TOML file. It should be set either by the
+<code>KERKO_INSTANCE_PATH</code> environment variable (see <a href="../config-basics/#environment-variables">environment variables</a> for
+details), or with the <code>--instance-path</code> command line option (see
+<a href="../synchronization/#command-line-interface-cli">command line options</a> for
+details).</p>
 </div>
 <hr />
 <h2 id="logging_address"><code>LOGGING_ADDRESS</code><a class="headerlink" href="#logging_address" title="Permanent link">&para;</a></h2>
@@ -4107,33 +4171,29 @@ Default value: <code>"DEBUG"</code> if the application is running in debug mode,
 <hr />
 <h2 id="secret_key"><code>SECRET_KEY</code><a class="headerlink" href="#secret_key" title="Permanent link">&para;</a></h2>
 <p>This parameter is required for generating secure tokens in web forms. It should
-have a hard to guess value, and should really remain secret.</p>
+have a hard-to-guess value and should remain secret.</p>
 <p>This parameter is <strong>required</strong> and has no default value.</p>
 <p>Type: String</p>
 <hr />
 <h2 id="zotero_api_key"><code>ZOTERO_API_KEY</code><a class="headerlink" href="#zotero_api_key" title="Permanent link">&para;</a></h2>
-<p>This parameter specifies your Zotero API key, as <a href="https://www.zotero.org/settings/keys/new">created on
-zotero.org</a>.</p>
-<p>Kerko does not need to write to your library. Thus, we recommend that your API
-key be read-only, and that it does not grant any more access to your Zotero data
-than strictly necessary.</p>
-<p>On zotero.org, the API key creation options vary on whether you want to connect
-Kerko to a personal library or to a group library:</p>
+<p>This parameter specifies your Zotero API key.</p>
+<p>You can <a href="https://www.zotero.org/settings/keys/new">create your API key on
+zotero.org</a> (you must be logged in).</p>
+<p>We recommend that you grant this API key only the strictly necessary permissions
+for read-only access to your library.</p>
+<p>Personal and group libraries have different API key options:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Personal library</label><label for="__tabbed_1_2">Group library</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Make sure to check <strong>Allow library access</strong>, as well as <strong>Allow notes
-access</strong>, unless you are certain you won't need any Kerko feature that
-relies on notes. If you are unsure at this point, we recommend that you
-allow notes access, otherwise some features might not work, and when that
-happens you might not remember that it is the API key that is blocking notes
-access. You can always edit the API key later.</p>
+<p>Enable <strong>Allow library access</strong>. Also enable <strong>Allow notes access</strong> unless
+you are certain you will not use Kerko features that rely on notes. If in
+doubt, enable notes access; otherwise, those features will not work. You can
+edit the key's permissions later.</p>
 </div>
 <div class="tabbed-block">
-<p>We recommend that you use <strong>Per group permissions</strong> so that access is
-strictly restricted to the chosen group. Make sure that <strong>Read Only</strong> is
-selected for that group. This will grant read-only access to all items of
-that group, including notes.</p>
+<p>Select <strong>Per group permissions</strong> to restrict access to the chosen group, and
+make sure <strong>Read Only</strong> is selected. This grants read-only access to all
+items in that group, including notes.</p>
 </div>
 </div>
 </div>
@@ -4146,13 +4206,14 @@ that group, including notes.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Personal library</label><label for="__tabbed_2_2">Group library</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>For a personal library, the value is your <em>userID</em>, as <a href="https://www.zotero.org/settings/keys">found on
-zotero.org</a> (you must be logged-in).</p>
+<p>For a personal library, use your <strong>User ID</strong>, which you can find on your
+zotero.org <a href="https://www.zotero.org/settings/keys">Security settings</a> (you
+must be logged in).</p>
 </div>
 <div class="tabbed-block">
-<p>For a group library this value is the <em>groupID</em> of the library, as found in
-the URL of the library (e.g., the <em>groupID</em> of the library at
-<code>https://www.zotero.org/groups/2348869/kerko_demo</code> is <code>"2348869"</code>).</p>
+<p>For a group library, use the <strong>Group ID</strong> found in the library's URL. For
+example, the Group ID in <code>https://www.zotero.org/groups/2348869/kerko_demo</code>
+is <code>"2348869"</code>.</p>
 </div>
 </div>
 </div>
@@ -4160,7 +4221,7 @@ the URL of the library (e.g., the <em>groupID</em> of the library at
 <p>Type: String</p>
 <hr />
 <h2 id="zotero_library_type"><code>ZOTERO_LIBRARY_TYPE</code><a class="headerlink" href="#zotero_library_type" title="Permanent link">&para;</a></h2>
-<p>The type of library to get data from, either <code>"user"</code> for a personal library, or
+<p>The type of library to get data from: <code>"user"</code> for a personal library or
 <code>"group"</code> for a group library.</p>
 <p>This parameter is <strong>required</strong> and has no default value.</p>
 <p>Type: String</p>
@@ -4183,7 +4244,7 @@ through any download link.</p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache and the search index schema</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko clean everything &amp;&amp; flask kerko sync</code> command.
+<code>kerko clean everything &amp;&amp; kerko sync</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="extension"><code>extension</code><a class="headerlink" href="#extension" title="Permanent link">&para;</a></h3>
@@ -4206,11 +4267,10 @@ numbers) rise above heavier ones (large numbers).</p>
 <h2 id="kerkobreadcrumb"><code>kerko.breadcrumb.</code><a class="headerlink" href="#kerkobreadcrumb" title="Permanent link">&para;</a></h2>
 <p>A breadcrumb is a navigational aid that displays the location of the current
 page in relation to the structure of a website.</p>
-<p>If enabled, the breadcrumb works in relation with the
-<a href="#kerkolink_groups"><code>kerko.link_groups.breadcrumb_base</code></a> parameter, which
-defines the base (starting links) of the breadcrumb trail, which Kerko
-dynamically completes with one or more links based on the current location
-within Kerko.</p>
+<p>If the breadcrumb is enabled, it uses the
+<a href="#kerkolink_groups"><code>kerko.link_groups.breadcrumb_base</code></a> parameter to define the
+base links of the trail. Kerko dynamically appends one or more links based on
+the current location within Kerko.</p>
 <h3 id="enabled_1"><code>enabled</code><a class="headerlink" href="#enabled_1" title="Permanent link">&para;</a></h3>
 <p>Enable the breadcrumb.</p>
 <p>Type: Boolean <br>
@@ -4223,7 +4283,7 @@ Default value: <code>true</code></p>
 <h3 id="text_max_length"><code>text_max_length</code><a class="headerlink" href="#text_max_length" title="Permanent link">&para;</a></h3>
 <p>Maximum length for a breadcrumb item's text (in number of characters). If text
 is to be truncated in the middle of a word, the whole word is discarded instead.
-Truncated text is appended with an ellipsis sign ("...").</p>
+Truncated text will end with an ellipsis (...).</p>
 <p>If set to <code>0</code>, no truncation will be applied.</p>
 <p>Type: Integer <br>
 Default value: <code>50</code></p>
@@ -4250,8 +4310,8 @@ key is used internally by Kerko to identify the facet.</p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index schema</p>
 <p>Most of the <code>kerko.facets.*</code> parameters require that you run the
-<code>flask kerko clean index &amp;&amp; flask kerko sync index</code> command after you have
-changed them. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
+<code>kerko clean index &amp;&amp; kerko sync index</code> command after you have changed them.
+See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="collection_key"><code>collection_key</code><a class="headerlink" href="#collection_key" title="Permanent link">&para;</a></h3>
 <p>Key of the Zotero collection to map the facet to. This must refer to a
@@ -4342,11 +4402,11 @@ Translations are provided by <a href="https://github.com/pycountry/pycountry">py
 Default value: <code>"en"</code></p>
 <h3 id="normalize"><code>normalize</code><a class="headerlink" href="#normalize" title="Permanent link">&para;</a></h3>
 <p>Normalize language names using the <a href="https://github.com/pycountry/pycountry">pycountry</a> language database.</p>
-<p>If this parameter is set to <code>true</code>, then slight inconsistencies in your data may
-be attenuated, preventing unwanted duplicates in the facet. For example, values
-such as <code>fr</code>, <code>FR</code>, <code>fra</code>, <code>Fra</code>, <code>fre</code>, <code>fr-FR</code>, <code>fr-fr</code>, <code>fr-CA</code>, or <code>French</code>
-will all fall under a single <code>French</code> term in the facet. The normalization
-process is case insensitive, ignores country or area codes, and recognizes:</p>
+<p>When set to <code>true</code>, this parameter normalizes minor inconsistencies in your data
+to prevent unwanted duplicates in the facet. For example, values such as <code>fr</code>,
+<code>FR</code>, <code>fra</code>, <code>Fra</code>, <code>fre</code>, <code>fr-FR</code>, <code>fr-fr</code>, <code>fr-CA</code>, or <code>French</code> are all
+grouped under the same <code>French</code> term. Normalization is case-insensitive, ignores
+country or area codes, and recognizes:</p>
 <ul>
 <li>3-letter ISO 639-3 language codes;</li>
 <li>3-letter ISO 639-2 bibliographic (B) codes;</li>
@@ -4396,6 +4456,15 @@ Default value: <code>true</code></p>
 pages.</p>
 <p>Type: Integer <br>
 Default value: <code>0</code> (i.e., no limit)</p>
+<h3 id="extra"><code>extra</code><a class="headerlink" href="#extra" title="Permanent link">&para;</a></h3>
+<p>Show the content of the Extra field on item pages.</p>
+<p>Depending on the export format, the content of the Extra field can appear in
+downloaded records regardless of this parameter.</p>
+<p>The content of the Extra field is always searchable, unless you set
+<code>kerko.search_fields.zotero.extra.enabled</code> to <code>false</code> (see
+<a href="#kerkosearch_fields"><code>kerko.search_fields.*</code></a>).</p>
+<p>Type: Boolean <br>
+Default value: <code>true</code></p>
 <h3 id="open_in_zotero_app"><code>open_in_zotero_app</code><a class="headerlink" href="#open_in_zotero_app" title="Permanent link">&para;</a></h3>
 <p>On item pages, show a button for opening the corresponding item in the Zotero
 application (through a link using the <code>zotero://</code> protocol). If this parameter
@@ -4450,11 +4519,11 @@ Default value: <code>false</code> (i.e., hide abstracts)</p>
 <h3 id="results_abstracts_toggler"><code>results_abstracts_toggler</code><a class="headerlink" href="#results_abstracts_toggler" title="Permanent link">&para;</a></h3>
 <p>Show a button letting users show or hide abstracts on search results pages.</p>
 <p>Type: Boolean <br>
-Defaults value: <code>true</code> (i.e., toggle is displayed)</p>
+Default value: <code>true</code> (i.e., the toggle is displayed)</p>
 <h3 id="results_abstracts_max_length"><code>results_abstracts_max_length</code><a class="headerlink" href="#results_abstracts_max_length" title="Permanent link">&para;</a></h3>
 <p>Truncate abstracts at the given length (in number of characters). If text is to
 be truncated in the middle of a word, the whole word is discarded instead.
-Truncated text is appended with an ellipsis sign ("...").</p>
+Truncated text will end with an ellipsis (...).</p>
 <p>Type: Integer <br>
 Default value: <code>0</code> (i.e., abstracts get displayed in their full length, without
 any truncation)</p>
@@ -4481,28 +4550,27 @@ Default value: <code>true</code></p>
 <h3 id="formats"><code>formats</code><a class="headerlink" href="#formats" title="Permanent link">&para;</a></h3>
 <p>A list of syndication feed formats to publish.</p>
 <p>If set to an empty array, no web feed will be provided. The only supported
-format at this time is <code>'atom'</code>.</p>
+format at this time is <code>"atom"</code>.</p>
 <p>Type: Array of strings <br>
 Default value: <code>["atom"]</code></p>
 <h3 id="fields"><code>fields</code><a class="headerlink" href="#fields" title="Permanent link">&para;</a></h3>
 <p>List of fields to retrieve for each feed item. Values in this list are keys
 identifying fields defined in the <code>kerko_composer</code> object, and the list must
 contain all fields that are used by the <code>kerko.templates.atom_feed</code> template.</p>
-<p>One probably only needs to change the default list when overriding the template
+<p>You usually need to change the default list only when overriding the template
 to display additional fields.</p>
 <p>Note that some fields from the default list may be required by Kerko, and
 removing those could cause crashes.</p>
 <p>Type: Dictionary</p>
 <h3 id="max_days"><code>max_days</code><a class="headerlink" href="#max_days" title="Permanent link">&para;</a></h3>
-<p>The age (in number of days) of the oldest items allowed into web feeds. The date
-field of the items is used for that purpose, and when no date is available, the
-date the item was added to Zotero is used instead.</p>
+<p>The maximum age (in days) of items included in web feeds. Kerko uses each item's
+date field for this purpose; if no date is available, it uses the date the item
+was added to Zotero.</p>
 <p>Unless your goal is to promote recent literature only, you should probably keep
 the default value.</p>
-<p>Items with missing dates will be considered as very recent, to prevent them from
-being excluded from feeds. For the same reason, items whose date lack the month
-and/or the day will be considered as from the 12<sup>th</sup> month of the year and/or the
-last day of the month.</p>
+<p>Items without dates are treated as very recent so they are not excluded from
+feeds. For the same reason, dates without a month or day are treated as if they
+were in December or on the last day of the month, respectively.</p>
 <p>Type: Integer <br>
 Default value: <code>0</code> (i.e., no age limit)</p>
 <hr />
@@ -4515,14 +4583,14 @@ Templates can use the key to retrieve a desired link group.</p>
 <p>Kerko provides default <code>navbar</code> and <code>breadcrumb_base</code> link groups. In TOML
 format, these are defined as below (the double brackets indicate a list item):</p>
 <div class="highlight"><pre><span></span><code><span class="k">[[kerko.link_groups.navbar]]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;endpoint&quot;</span>
-<span class="n">endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;kerko.search&quot;</span>
-<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Bibliography&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"endpoint"</span>
+<span class="n">endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"kerko.search"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bibliography"</span>
 
 <span class="k">[[kerko.link_groups.breadcrumb_base]]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;endpoint&quot;</span>
-<span class="n">endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;kerko.search&quot;</span>
-<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Bibliography&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"endpoint"</span>
+<span class="n">endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"kerko.search"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bibliography"</span>
 </code></pre></div>
 <h3 id="anchor"><code>anchor</code><a class="headerlink" href="#anchor" title="Permanent link">&para;</a></h3>
 <p>Anchor to append to the endpoint's URL.</p>
@@ -4530,9 +4598,9 @@ format, these are defined as below (the double brackets indicate a list item):</
 set to <code>"endpoint"</code>.</p>
 <p>Type: String</p>
 <h3 id="endpoint"><code>endpoint</code><a class="headerlink" href="#endpoint" title="Permanent link">&para;</a></h3>
-<p>Name of the endpoint within the application to use as target for the link. Use
-this for internal links. For example, the endpoint for the Kerko search page is
-<code>"kerko.search"</code>.</p>
+<p>Name of the endpoint within the application to use as the target of the link.
+Use this for internal links. For example, the endpoint for the Kerko search page
+is <code>"kerko.search"</code>.</p>
 <p>This parameter is <strong>required</strong> if the <a href="#type_1"><code>type</code></a> parameter is set to
 <code>"endpoint"</code> and has no default value.</p>
 <p>Type: String</p>
@@ -4548,8 +4616,8 @@ Default value: <code>false</code></p>
 <p>Type: Boolean <br>
 Default value: <code>false</code></p>
 <h3 id="page"><code>page</code><a class="headerlink" href="#page" title="Permanent link">&para;</a></h3>
-<p>Key of the page to use as target for the link. That page must have been defined
-in <a href="#kerkopages"><code>kerko.pages.*</code></a>.</p>
+<p>Key of the page to use as the target of the link. That page must be defined in
+<a href="#kerkopages"><code>kerko.pages.*</code></a>.</p>
 <p>This parameter is <strong>required</strong> if the <a href="#type_1"><code>type</code></a> parameter is set to
 <code>"page"</code> (and cannot be used with other <code>type</code> values).</p>
 <p>Type: String <br></p>
@@ -4594,7 +4662,7 @@ Default value: <code>0</code></p>
 <hr />
 <h2 id="kerkometa"><code>kerko.meta.</code><a class="headerlink" href="#kerkometa" title="Permanent link">&para;</a></h2>
 <h3 id="google_analytics_id"><code>google_analytics_id</code><a class="headerlink" href="#google_analytics_id" title="Permanent link">&para;</a></h3>
-<p>A Google Analytics measurement ID, e.g., <code>'G-??????????'</code>.</p>
+<p>A Google Analytics measurement ID, e.g., <code>"G-??????????"</code>.</p>
 <p>If the value is not empty <em>and</em> Flask is not running in debug mode, then the
 Google Analytics tag is inserted into the pages.</p>
 <p>Type: String <br>
@@ -4610,6 +4678,11 @@ Default value: <code>true</code> (i.e., enabled).</p>
 <h3 id="title_1"><code>title</code><a class="headerlink" href="#title_1" title="Permanent link">&para;</a></h3>
 <p>The title to display in web pages.</p>
 <p>Type: String</p>
+<h3 id="url_path_prefix"><code>url_path_prefix</code><a class="headerlink" href="#url_path_prefix" title="Permanent link">&para;</a></h3>
+<p>The prefix prepended to all the URL paths provided by Kerko. Must start with a
+slash (<code>/</code>) character.</p>
+<p>Type: String <br>
+Default value: <code>/bibliography</code>.</p>
 <hr />
 <h2 id="kerkopages"><code>kerko.pages.*.</code><a class="headerlink" href="#kerkopages" title="Permanent link">&para;</a></h2>
 <p>Simple content pages, where <code>*</code> is an arbitrary key you must choose to uniquely
@@ -4642,9 +4715,9 @@ Default value: <code>4</code></p>
 <p>Maximum memory (in megabytes) the Whoosh index writer will use for the indexing
 pool. The higher the number, the faster indexing will be.</p>
 <p>The actual memory used will be higher than this value because of interpreter
-overhead (up to twice as much!). Other operations performed by Kerko at indexing
-time use memory too. Thus, although useful as a tuning parameter, this setting
-does not allow to exactly control the memory usage.</p>
+overhead (up to twice as much). Other operations performed by Kerko during
+indexing also use memory. Although useful for tuning, this setting does not
+allow you to control memory usage precisely.</p>
 <p>Type: Integer <br>
 Default value: 128</p>
 <h3 id="whoosh_index_processors"><code>whoosh_index_processors</code><a class="headerlink" href="#whoosh_index_processors" title="Permanent link">&para;</a></h3>
@@ -4707,15 +4780,14 @@ useless, and the <code>metadata</code> scope gives the same results as the <code
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache and the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync --full</code> command.
-See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
+<code>kerko sync --full</code> command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="result_fields"><code>result_fields</code><a class="headerlink" href="#result_fields" title="Permanent link">&para;</a></h3>
 <p>List of item fields to retrieve for search results (most notably used by the
 <code>kerko.templates.search_item</code> template).</p>
 <p>Values in this list are keys identifying fields defined in the
-<code>kerko.composer.Composer</code> instance. One probably only needs to change the
-default list when overriding the template to display additional fields.</p>
+<code>kerko.composer.Composer</code> instance. You usually need to change the default list
+only when overriding the template to display additional fields.</p>
 <p>Note that some fields from the default list may be required by Kerko, and
 removing those could cause crashes.</p>
 <p>Type: Array of strings <br>
@@ -4730,13 +4802,14 @@ the list of languages that support stemming (see <code>whoosh.lang.has_stemmer()
 Default value: <code>"en"</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
-<p>Changing this parameter will require that you run the <code>sync index --full</code>
-command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
+<p>Changing this parameter will require that you run the
+<code>kerko sync index --full</code> command.
+See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <hr />
 <h2 id="kerkosearch_fields"><code>kerko.search_fields.*.</code><a class="headerlink" href="#kerkosearch_fields" title="Permanent link">&para;</a></h2>
-<p>Searchable fields, where <code>*</code> is a field key. The default fields fall into
-different tables:</p>
+<p>Searchable fields, where <code>*</code> is a field key. The default fields are grouped as
+follows:</p>
 <ul>
 <li><code>core.optional.*</code>: These fields have limited parameters. Their only allowed
   parameters are <code>boost</code>, <code>enabled</code>, and <code>scopes</code>.</li>
@@ -4749,8 +4822,8 @@ different tables:</p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index schema</p>
 <p>Changing any of the <code>kerko.search_fields.*</code> parameters will require that you
-run the <code>flask kerko clean index &amp;&amp; flask kerko sync index</code> command, except
-if you are just disabling a field or changing its <code>scopes</code> parameter.
+run the <code>kerko clean index &amp;&amp; kerko sync index</code> command, unless you are only
+disabling a field or changing its <code>scopes</code> parameter.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="analyzer"><code>analyzer</code><a class="headerlink" href="#analyzer" title="Permanent link">&para;</a></h3>
@@ -4791,9 +4864,9 @@ See <a href="../synchronization/#command-line-interface-cli">synchronization com
 <p>Enable the sort option.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>If the bibliography is considered finished, with no future additions to be
-expected, it may make sense to disable the "Recently added" sort option by
-setting the <code>kerko.sorts.recently_added.enabled</code> parameter to <code>false</code>.</p>
+<p>If no further additions to the bibliography are expected, you may want to
+disable the "Recently added" sort option by setting the
+<code>kerko.sorts.recently_added.enabled</code> parameter to <code>false</code>.</p>
 </div>
 <p>Type: Boolean</p>
 <h3 id="label_1"><code>label</code><a class="headerlink" href="#label_1" title="Permanent link">&para;</a></h3>
@@ -4806,38 +4879,43 @@ setting the <code>kerko.sorts.recently_added.enabled</code> parameter to <code>f
 <p>Type: Integer</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>It is recommended that <code>kerko.sorts.score.weight</code> has the smallest value of
-all your sort options. Thus, when a keyword search is performed, sorting by
-relevance score will be the default, and when no keywords are used in the
-search, then the sort option with the second smallest weight will be the
-default one.</p>
+<p>Assign <code>kerko.sorts.score.weight</code> the lowest value of all sort options.
+Keyword searches will then automatically default to relevance score, while
+searches without keywords will default to the option with the next-lowest
+weight.</p>
 </div>
 <hr />
 <h2 id="kerkotemplates"><code>kerko.templates.</code><a class="headerlink" href="#kerkotemplates" title="Permanent link">&para;</a></h2>
+<p>Parameters in this group allow you to override Kerko's default templates with
+your own.</p>
+<p>Templates are searched in a <code>templates</code> directory under the
+<a href="./#instance_path"><code>INSTANCE_PATH</code></a>. If a template is not found
+there, it is searched in the application's templates folder. If not found there,
+it is then searched in the Kerko blueprint's templates folder.</p>
 <h3 id="search"><code>search</code><a class="headerlink" href="#search" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template to render for the search page with list of results.</p>
+<p>Path of the Jinja2 template to render for the search page with list of results.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/search.html.jinja2"</code></p>
 <h3 id="search_item"><code>search_item</code><a class="headerlink" href="#search_item" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template to render for the search page with a single
+<p>Path of the Jinja2 template to render for the search page with a single
 bibliographic record.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/search-item.html.jinja2"</code></p>
 <h3 id="item"><code>item</code><a class="headerlink" href="#item" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template to render for the bibliographic record view.</p>
+<p>Path of the Jinja2 template to render for the bibliographic record view.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/item.html.jinja2"</code></p>
 <h3 id="atom_feed"><code>atom_feed</code><a class="headerlink" href="#atom_feed" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template used to render an Atom feed.</p>
+<p>Path of the Jinja2 template used to render an Atom feed.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/atom.xml.jinja2"</code></p>
 <h3 id="layout"><code>layout</code><a class="headerlink" href="#layout" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template that is extended by the search, search-item, and
+<p>Path of the Jinja2 template that is extended by the search, search-item, and
 item templates.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/layout.html.jinja2"</code></p>
 <h3 id="base"><code>base</code><a class="headerlink" href="#base" title="Permanent link">&para;</a></h3>
-<p>Name of the Jinja2 template that is extended by the layout template.</p>
+<p>Path of the Jinja2 template that is extended by the layout template.</p>
 <p>Type: String <br>
 Default value: <code>"kerko/base.html.jinja2"</code></p>
 <hr />
@@ -4849,21 +4927,21 @@ Default value: <code>"kerko/base.html.jinja2"</code></p>
 Default value: <code>["application/pdf"]</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache</p>
-<p>Changing this parameter will require that you run the
-<code>flask kerko sync --full</code> command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for
-details.</p>
+<p>Changing this parameter will require that you run the <code>kerko sync --full</code>
+command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="csl_style"><code>csl_style</code><a class="headerlink" href="#csl_style" title="Permanent link">&para;</a></h3>
-<p>The citation style to use for formatted references.</p>
+<p>The citation style to use for formatting references.</p>
 <p>Allowed values are either a file name (without the <code>.csl</code> extension) found in
 the <a href="https://www.zotero.org/styles/">Zotero Styles Repository</a> (e.g., <code>"apa"</code>) or the publicly accessible URL of
-a remote CSL file.</p>
+a remote CSL file. Make sure to use a valid CSL style name, otherwise
+synchronization from Zotero will fail.</p>
 <p>Type: String <br>
 Default value: <code>"apa"</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache and the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko clean everything &amp;&amp; flask kerko sync</code> command.
+<code>kerko clean everything &amp;&amp; kerko sync</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="batch_size"><code>batch_size</code><a class="headerlink" href="#batch_size" title="Permanent link">&para;</a></h3>
@@ -4872,7 +4950,7 @@ sizes can get reduced based on responses received from the Zotero API.</p>
 <p>Type: Integer <br>
 Default value: <code>50</code> (this is the maximum currently allowed)</p>
 <h3 id="child_include_re"><code>child_include_re</code><a class="headerlink" href="#child_include_re" title="Permanent link">&para;</a></h3>
-<p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to include children (e.g. notes, attachments) based
+<p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to include children (e.g., notes, attachments) based
 on their tags. Any child which does not have a tag that matches this regular
 expression will be ignored. If this value is empty (which is the default), all
 children will be accepted unless <code>kerko.zotero.child_exclude_re</code> is set and
@@ -4882,86 +4960,85 @@ Default value: <code>""</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="child_exclude_re"><code>child_exclude_re</code><a class="headerlink" href="#child_exclude_re" title="Permanent link">&para;</a></h3>
-<p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to exclude children (e.g. notes, attachments) based
-on their tags. Any child that have a tag that matches this regular expression
-will be ignored. If empty, no children will be rejected unless
-<code>kerko.zotero.child_include_re</code> is set and the tags of those children do not
-match it. By default, any child having at least one tag that begins with an
-underscore character (<code>_</code>) is rejected.</p>
+<p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to exclude children (e.g., notes, attachments) based
+on their tags. Any child that has a matching tag will be ignored. If this
+parameter is empty, no children are excluded unless
+<code>kerko.zotero.child_include_re</code> is set, in which case children without matching
+tags are ignored. By default, any child with at least one tag that begins with
+an underscore character (<code>_</code>) is rejected.</p>
 <p>Type: String <br>
 Default value: <code>"^_"</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="files"><code>files</code><a class="headerlink" href="#files" title="Permanent link">&para;</a></h3>
-<p>Enable file attachments. If set to <code>true</code>, files are downloaded from Zotero and
-saved on the server as part of the cache. Files may be made available for
-download by end users depending on other configuration parameters
-<code>kerko.zotero.attachments_mime_types</code>, <code>kerko.zotero.item_include_re</code>,
-<code>kerko.zotero.item_exclude_re</code>.</p>
+<p>Enable file attachments. When set to <code>true</code>, Kerko downloads files from Zotero
+and caches them locally. Whether end users can download files also depends on
+these configuration parameters: <code>kerko.zotero.attachment_mime_types</code>,
+<code>kerko.zotero.item_include_re</code>, and <code>kerko.zotero.item_exclude_re</code>.</p>
 <p>Type: Boolean <br>
 Default value: <code>true</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache and the search index</p>
-<p>Changing this parameter will require that you run the
-<code>flask kerko sync --full</code> command.
-See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
+<p>Changing this parameter will require that you run the <code>kerko sync --full</code>
+command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="item_include_re"><code>item_include_re</code><a class="headerlink" href="#item_include_re" title="Permanent link">&para;</a></h3>
 <p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to include items based on their tags. Any item which
 does not have a tag that matches this regular expression will be ignored. If
-this value is empty (which is the default), all items will be accepted unless
-<code>kerko.zotero.item_exclude_re</code> is set which can cause some items to be rejected.</p>
+this value is empty (the default), all items will be accepted unless
+<code>kerko.zotero.item_exclude_re</code> is set, in which case some items may be rejected.</p>
 <p>Type: String <br>
 Default value: <code>""</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="item_exclude_re"><code>item_exclude_re</code><a class="headerlink" href="#item_exclude_re" title="Permanent link">&para;</a></h3>
 <p><a href="https://docs.python.org/3/library/re.html">Regular expression</a> to use to exclude items based on their tags. Any item that
-have a tag that matches this regular expression will be excluded. If empty
-(which is the default), no items will be excluded unless
-<code>kerko.zotero.item_include_re</code> is set, in which case items that do not have any
-tag that matches it will be excluded.</p>
+has a tag matching this regular expression will be excluded. If this value is
+empty (the default), no items will be excluded unless
+<code>kerko.zotero.item_include_re</code> is set, in which case items without a tag
+matching the latter will be excluded.</p>
 <p>Type: String <br>
 Default value: <code>""</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="locale_1"><code>locale</code><a class="headerlink" href="#locale_1" title="Permanent link">&para;</a></h3>
-<p>The locale to use with Zotero API calls. This dictates the locale of Zotero item
-types, field names, creator types and citations.
-Supported locales are listed at https://api.zotero.org/schema, under "locales".</p>
+<p>The locale to use for Zotero API calls. This controls the language used for item
+types, field names, creator types, and citation formatting.</p>
+<p>Supported locales are listed under "locales" at https://api.zotero.org/schema.
+Use a supported locale name; synchronization from Zotero will fail otherwise.</p>
+<p>Note that some CSL styles are designed for a single language and may ignore this
+parameter.</p>
 <p>Type: String <br>
 Default value: <code>"en-US"</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the cache and the search index</p>
-<p>Changing this parameter will require that you run the
-<code>flask kerko sync --full</code> command.
-See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
+<p>Changing this parameter will require that you run the <code>kerko sync --full</code>
+command. See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="max_attempts"><code>max_attempts</code><a class="headerlink" href="#max_attempts" title="Permanent link">&para;</a></h3>
-<p>Maximum number of tries for a Zotero API call that returns an error or that does
-not respond.</p>
+<p>Maximum number of attempts for a Zotero API call that returns an error or fails
+to respond.</p>
 <p>Type: Integer <br>
 Default value: <code>10</code></p>
 <h3 id="max_concurrent_requests"><code>max_concurrent_requests</code><a class="headerlink" href="#max_concurrent_requests" title="Permanent link">&para;</a></h3>
-<p>Maximum number of allowed connections to the Zotero API at any given time. When
-the limit is reached, any new request is queued and will wait until a prior
-connection finishes.</p>
+<p>Maximum number of concurrent connections to the Zotero API. When the limit is
+reached, new requests are queued until a connection finishes.</p>
 <p>Type: Integer <br>
 Default value: <code>20</code></p>
 <h3 id="tag_include_re"><code>tag_include_re</code><a class="headerlink" href="#tag_include_re" title="Permanent link">&para;</a></h3>
@@ -4974,7 +5051,7 @@ Default value: <code>""</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="tag_exclude_re"><code>tag_exclude_re</code><a class="headerlink" href="#tag_exclude_re" title="Permanent link">&para;</a></h3>
@@ -4988,7 +5065,7 @@ Default value: <code>"^_"</code></p>
 <div class="admonition warning">
 <p class="admonition-title">Modifies the search index</p>
 <p>Changing this parameter will require that you run the
-<code>flask kerko sync index --full</code> command.
+<code>kerko sync index --full</code> command.
 See <a href="../synchronization/#command-line-interface-cli">synchronization commands</a> for details.</p>
 </div>
 <h3 id="wait"><code>wait</code><a class="headerlink" href="#wait" title="Permanent link">&para;</a></h3>
@@ -4999,18 +5076,16 @@ Zotero API.</p>
 Default value: <code>2</code></p>
 <hr />
 <h2 id="kerkoappproxy_fix"><code>kerkoapp.proxy_fix.</code><a class="headerlink" href="#kerkoappproxy_fix" title="Permanent link">&para;</a></h2>
-<p>When an application is running behind a proxy server, WSGI may see the request
-as coming from that server rather than the real client. Proxies set various
-headers to track where the request actually came from.</p>
-<p>In that case you must tell the application how many proxies set each header so
-it knows what values to trust. However, enable this ONLY if the application is
-actually running behind a proxy; it would be a security issue to trust values
-that came directly from the client rather than a proxy.</p>
+<p>When an application is running behind a proxy server, WSGI sees the request as
+coming from that server rather than the real client. Proxies may set
+<code>X-Forwarded-</code> headers to allow the application to track where a request really
+came from. This configuration parameter tells the application how many proxies
+are in front of it, so it can determine which value to trust.</p>
+<p>Enable this parameter <strong>only</strong> if the application is actually running behind a
+proxy, and make sure you set the correct number of proxies.</p>
+<p>Clients can fake the headers, so trusting values coming from clients is a
+security issue.</p>
 <p>Refer to <a href="https://flask.palletsprojects.com/en/2.3.x/deploying/proxy_fix/">Tell Flask it is behind a proxy</a> for details.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>This parameter is specific to KerkoApp.</p>
-</div>
 <h3 id="enabled_6"><code>enabled</code><a class="headerlink" href="#enabled_6" title="Permanent link">&para;</a></h3>
 <p>Enable the proxy parameters.</p>
 <p>All other <code>kerkoapp.proxy_fix</code> parameters are ignored unless this is set to
@@ -5149,10 +5224,10 @@ Default value: <code>0</code></p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -378,6 +378,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#about-the-synchronization-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About the synchronization process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-line-interface-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -385,6 +396,45 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Command line interface (CLI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#running-commands-within-the-virtual-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running commands within the virtual environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telling-kerko-the-path-of-the-instance-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telling Kerko the path of the instance folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronization-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronization commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -530,6 +580,33 @@
     
   
     Localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../customizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to customize
   
 
     
@@ -706,6 +783,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#about-the-synchronization-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About the synchronization process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-line-interface-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -713,6 +801,45 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Command line interface (CLI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#running-commands-within-the-virtual-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running commands within the virtual environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telling-kerko-the-path-of-the-instance-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telling Kerko the path of the instance folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronization-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronization commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -761,6 +888,7 @@
 
 
 <h1 id="synchronization">Synchronization<a class="headerlink" href="#synchronization" title="Permanent link">&para;</a></h1>
+<h2 id="about-the-synchronization-process">About the synchronization process<a class="headerlink" href="#about-the-synchronization-process" title="Permanent link">&para;</a></h2>
 <p>Kerko synchronizes its data from Zotero in two steps:</p>
 <ol>
 <li>Update a cache from your Zotero library.</li>
@@ -772,116 +900,175 @@ library on zotero.org.</p>
 <p>The search index is a database that is optimized for search. To build it, Kerko
 reads data from the cache and structures it for the search index. No Zotero API
 or network requests are made during this step.</p>
-<p>The first time synchronization is performed, Kerko will fetch your whole Zotero
-library. This may take some time if the library is large. However, subsequent
-updates should complete much faster as Kerko implements both incremental cache
-synchronization and incremental indexing, where it processes just the items that
-are new, modified, or deleted.</p>
-<p>During cache synchronization, the search index remains available (and unchanged)
-while the cache is being updated. Even while the indexing process is running,
-online users still see the data as it was before indexing started. It is only
-after indexing has fully completed that search index changes are committed all
-at once and become visible to users.</p>
-<p>The cache and the search index manage their own copies of file attachments. The
-search index manages hard links to relevant cache files. This way, both sets of
-files can live independendly, while saving space compared to file copies.</p>
-<p>Certain Kerko configuration changes will require full re-synchronization to
-ensure they are applied across the whole cache and/or search index. Although
-both cache and search index synchronization steps are required for Kerko to be
-up-to-date with your Zotero library, it is possible and sometimes useful to run
-a specific step alone. For example, certain configuration changes do not affect
-the cache but require a full rebuild of just the search index.</p>
+<p>On the first synchronization, Kerko fetches your entire Zotero library. This may
+take some time if the library is large, but subsequent updates should complete
+much faster because Kerko synchronizes the cache and updates the index
+incrementally, processing only items that are new, modified, or deleted.</p>
+<p>The existing search index remains available while Kerko updates the cache and
+builds a new index. Users continue to see the old index during that process.
+Once it is complete, Kerko makes the new index available all at once.</p>
+<p>The cache and search index each maintain a directory of file attachments. The
+index directory uses hard links to files in the cache, avoiding duplicate
+storage while allowing each directory to be managed separately.</p>
+<p>Some Kerko configuration changes require a full synchronization to apply them to
+the cache, the search index, or both. Although both synchronization steps are
+required to keep Kerko up to date with your Zotero library, you can sometimes
+run either step on its own. For example, some configuration changes do not
+affect the cache but require a full rebuild of the search index.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The synchronization process is unidirectional, where Kerko pulls data from
-Zotero. Kerko will never try to write anything to your Zotero library.</p>
+<p>The synchronization process is unidirectional: Kerko pulls data from Zotero
+and never writes anything to your Zotero library.</p>
 </div>
 <h2 id="command-line-interface-cli">Command line interface (CLI)<a class="headerlink" href="#command-line-interface-cli" title="Permanent link">&para;</a></h2>
-<p>Kerko provides an integration with the <a href="https://flask.palletsprojects.com/en/latest/cli/">Flask command line interface</a>.
-The <code>flask</code> command will work with your virtual environment active.</p>
-<p>Before running a command, go to the application's directory (where the <code>wsgi.py</code>
-file is found). That is the easiest way to help Flask discover the application.</p>
+<p>Synchronization is managed using Kerko's command line interface. For Kerko
+commands to work, there are a few requirements:</p>
+<ol>
+<li>The command must be invoked in the context of its Python virtual environment.</li>
+<li>Kerko must be told the path of the instance folder.</li>
+</ol>
+<p>First, we'll look at how to meet these requirements, then review the
+synchronization commands.</p>
+<h3 id="running-commands-within-the-virtual-environment">Running commands within the virtual environment<a class="headerlink" href="#running-commands-within-the-virtual-environment" title="Permanent link">&para;</a></h3>
+<p>Suppose your virtual environment is located in <code>/path/to/venv</code>. You can invoke
+Kerko commands within that environment in either of two ways:</p>
+<ul>
+<li>
+<p>Activating the virtual environment once per shell session:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>/path/to/venv/bin/activate
+</code></pre></div>
+<p>Then run one or more Kerko commands, such as:</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>--help
+</code></pre></div>
+</li>
+</ul>
+<p><em>OR</em></p>
+<ul>
+<li>
+<p>Invoking the command using its full path within the virtual environment:</p>
+<div class="highlight"><pre><span></span><code>/path/to/venv/bin/kerko<span class="w"> </span>--help
+</code></pre></div>
+</li>
+</ul>
+<h3 id="telling-kerko-the-path-of-the-instance-folder">Telling Kerko the path of the instance folder<a class="headerlink" href="#telling-kerko-the-path-of-the-instance-folder" title="Permanent link">&para;</a></h3>
+<p>Kerko looks for its configuration in the instance folder. There are a few ways
+for you to tell Kerko where to find it. The examples below assume that the
+folder is at <code>/path/to/my_bibliography</code> and that the virtual environment has
+been activated:</p>
+<ul>
+<li>
+<p>Setting the <code>KERKO_INSTANCE_PATH</code> environment variable in a <code>.env</code> file:</p>
+<div class="highlight"><span class="filename">/path/to/my_bibliography/.env</span><pre><span></span><code><span class="nv">KERKO_INSTANCE_PATH</span><span class="o">=</span><span class="s2">"/path/to/my_bibliography"</span>
+</code></pre></div>
+<p>Then running the Kerko command from the directory that contains <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/path/to/my_bibliography
+kerko<span class="w"> </span>sync
+</code></pre></div>
+<p>If you created your configuration with the <code>kerko startproject</code> command (see
+<a href="../getting-started/">Getting started</a>), this is probably the most natural
+approach because the <code>.env</code> file has already been created in the instance
+folder for you .</p>
+</li>
+</ul>
+<p><em>OR</em></p>
+<ul>
+<li>
+<p>Using the <code>--instance-path</code> command option:</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>sync<span class="w"> </span>--instance-path<span class="w"> </span><span class="s2">"/path/to/my_bibliography"</span>
+</code></pre></div>
+<p>The command can be invoked from any directory.</p>
+</li>
+</ul>
+<p><em>OR</em></p>
+<ul>
+<li>
+<p>Exporting the <code>KERKO_INSTANCE_PATH</code> environment variable in the shell:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">KERKO_INSTANCE_PATH</span><span class="o">=</span><span class="s2">"/path/to/my_bibliography"</span>
+</code></pre></div>
+<p>Then running the Kerko command, from any directory:</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>sync
+</code></pre></div>
+</li>
+</ul>
+<h3 id="synchronization-commands">Synchronization commands<a class="headerlink" href="#synchronization-commands" title="Permanent link">&para;</a></h3>
 <p>Some frequently used commands are:</p>
 <dl>
-<dt><code>flask kerko --help</code></dt>
+<dt><code>kerko --help</code></dt>
 <dd>
 <p>Lists all commands provided by Kerko.</p>
 </dd>
-<dt><code>flask kerko sync</code></dt>
+<dt><code>kerko sync</code></dt>
 <dd>
 <p>Synchronizes everything: the cache (from Zotero) and the search index (from
   the cache).</p>
 <div class="admonition tip">
-<p class="admonition-title">Tip: Getting more verbose outputs</p>
-<p>The <code>--debug</code> option may be used with any Flask command and will cause
-Kerko to output more information. It will tell quite a bit more about
-what is happening during the synchronization process. For example:</p>
-<div class="highlight"><pre><span></span><code>flask<span class="w"> </span>--debug<span class="w"> </span>kerko<span class="w"> </span>sync
+<p class="admonition-title">Getting more detailed output</p>
+<p>The <code>--debug</code> option may be used with any Kerko command to show more
+detail about what is happening during synchronization. For example:</p>
+<div class="highlight"><pre><span></span><code>kerko<span class="w"> </span>--debug<span class="w"> </span>sync
 </code></pre></div>
 </div>
 </dd>
-<dt><code>flask kerko sync --help</code></dt>
+<dt><code>kerko sync --help</code></dt>
 <dd>
-<p>Shows help specifically about the <code>sync</code> command:</p>
+<p>Shows help specifically about the <code>sync</code> command.</p>
 </dd>
-<dt><code>flask kerko sync index</code></dt>
+<dt><code>kerko sync index</code></dt>
 <dd>
 <p>Synchronizes just the search index (from the cache).</p>
 <p>While this process runs, the Kerko web interface continues to use the
 preexisting search index (if any), and will automatically switch to the
 updated one after synchronization finishes.</p>
 </dd>
-<dt><code>flask kerko sync index --full</code></dt>
+<dt><code>kerko sync index --full</code></dt>
 <dd>
 <p>Whenever possible, the synchronization process performs an incremental update
-  of just the new, changed or deleted items. Here, the <code>--full</code> option forces a
-  full update of the search index, even if no or just some items have changed
-  since last time.</p>
+  of only the new, modified, or deleted items. Here, the <code>--full</code> option forces a
+  full update of the search index, even if no items or only some items have
+  changed since the previous update.</p>
 <p>This can be useful after changing configuration parameters that alter the
 data stored in the search index.</p>
 </dd>
-<dt><code>flask kerko clean --help</code></dt>
+<dt><code>kerko clean --help</code></dt>
 <dd>
 <p>Shows help about the clean command.</p>
 </dd>
-<dt><code>flask kerko clean cache</code></dt>
+<dt><code>kerko clean cache</code></dt>
 <dd>
-<p>Deletes just the cache. A subsequent execution of <code>flask kerko sync</code> will
+<p>Deletes just the cache. A subsequent execution of <code>kerko sync</code> will
   perform a full update from Zotero, but will not re-download all file
   attachments because <code>clean</code> preserves them by default.</p>
 <p>This does not affect the search index. Thus, if the index was built before
 <code>clean cache</code>, users will still be able to access the bibliography using the
 Kerko web interface.</p>
 </dd>
-<dt><code>flask kerko clean index</code></dt>
+<dt><code>kerko clean index</code></dt>
 <dd>
 <p>Deletes just the search index. The bibliography will become unavailable to the
-  Kerko web interface until the search index gets re-synchronized.</p>
-<p>Cleaning the search index can be necessary after changing certain
-configuration parameters that have deeper consequences, altering not only
-what is stored in the search index, but also its structure (schema). A
-simple <code>flask kerko sync index --full</code> would fail at rebuilding the search
-index because it would be trying to use a schema that was designed for the
-previous configuration.</p>
+  Kerko web interface until the search index is synchronized again.</p>
+<p>Cleaning the search index is necessary after changing a configuration
+parameter that affects not just the data stored in the search index, but
+the structure (or schema) of the index. In that case, a simple
+<code>kerko sync index --full</code> would fail because it would try to use the schema
+from the previous configuration.</p>
 <p>The <a href="../config-params/">configuration parameters documentation</a> indicates
 whether changing a given parameter requires a <code>clean</code> or a <code>sync --full</code>.
-If neither is mentioned, then neither <code>clean</code> nor <code>sync</code> are required, and
-restarting the application will be sufficient for the parameter change to
-become effective.</p>
+If neither action is mentioned, you do not need to run <code>clean</code> or <code>sync</code>;
+restarting the application is sufficient for the change to take effect.</p>
 </dd>
-<dt><code>flask kerko clean everything --files</code></dt>
+<dt><code>kerko clean everything --files</code></dt>
 <dd>
 <p>Deletes all of Kerko's data: cache, search index, and file attachments.</p>
 </dd>
-<dt><code>flask kerko config</code></dt>
+<dt><code>kerko config</code></dt>
 <dd>
-<p>Shows a consolidated view of all configuration parameters, from all of your
-  configuration files, also including the defaults provided by Kerko that you
-  may not have explicitly configured.</p>
+<p>Shows a consolidated view of all active configuration parameters, based on
+  the configuration files that could be found, including the defaults provided
+  by Kerko that may not have explicitly been configured.</p>
 </dd>
 </dl>
 <h2 id="monitoring-data-synchronization">Monitoring data synchronization<a class="headerlink" href="#monitoring-data-synchronization" title="Permanent link">&para;</a></h2>
-<p>Kerko provides a web API endpoint that you could use to monitor data
+<p>Kerko provides a web API endpoint that you can use to monitor data
 synchronization.</p>
 <p>In the description below, <code>BASE_URL</code> should be replaced with the protocol,
 domain, port, and Kerko URL path prefix that are relevant to your installation,
@@ -891,8 +1078,9 @@ e.g., <code>https://example.com/bibliography</code>.</p>
 <dt><code>BASE_URL/api/last-sync</code></dt>
 <dd>
 <p>Returns a JSON object with information about the last synchronization from
-  Zotero. If no sync has been performed yet, it returns an empty JSON object,
-  otherwise the returned object contains the following values:</p>
+  Zotero. If no synchronization has been performed, the endpoint returns an
+  empty JSON object; otherwise, the returned object contains the following
+  values:</p>
 <dl>
 <dt><code>hours_ago</code></dt>
 <dd>
@@ -904,8 +1092,8 @@ e.g., <code>https://example.com/bibliography</code>.</p>
 </dd>
 </dl>
 <div class="highlight"><span class="filename">Sample JSON output</span><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;hours_ago&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">17.029</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;when&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2023-05-24T11:10:29.093335-04:00&quot;</span>
+<span class="w">  </span><span class="nt">"hours_ago"</span><span class="p">:</span><span class="w"> </span><span class="mf">17.029</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"when"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-05-24T11:10:29.093335-04:00"</span>
 <span class="p">}</span>
 </code></pre></div>
 </dd>
@@ -1022,10 +1210,10 @@ e.g., <code>https://example.com/bibliography</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "header.autohide", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.view", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
