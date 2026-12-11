@@ -43,7 +43,7 @@ def init_app(app):
 
     root = logging.getLogger()
     if app.config.get("LOGGING_HANDLER") == "syslog":
-        from logging.handlers import SysLogHandler
+        from logging.handlers import SysLogHandler  # noqa: PLC0415
 
         syslog_handler = SysLogHandler(app.config.get("LOGGING_ADDRESS", "/dev/log"))
         syslog_handler.setFormatter(
