@@ -14,7 +14,7 @@ FIXTURES_DUMMY_ZOTERO_LIBRARY_ID = 4507457
 FIXTURES_EMPTY_ZOTERO_LIBRARY_ID = 4709422
 
 # Options for generating a cache with the same parameters as Kerko.
-FIXTURES_KARBONI_SYNC_OPTIONS = --full --style apa --export-format ris --export-format coins --export-format bibtex --fulltext --no-files
+FIXTURES_KARBONI_SYNC_OPTIONS = --full --style apa --export-format ris --export-format coins --export-format bibtex --no-fulltext --no-files
 
 # Internal template for generating fixtures.
 # Usage: $(call generate-fixture,fixture-name,zotero-library-id)
@@ -26,7 +26,10 @@ define generate-fixture
 	@echo "Generating fixtures '$(1)' from Zotero library $(2)..."
 	@mkdir -p $(FIXTURES_DIR)/$(1)/cache
 	@mkdir -p $(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache
-	@KARBONI_DATA_PATH=$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache \
+	@ZOTERO_LIBRARY_PREFIX=groups \
+		ZOTERO_LIBRARY_ID=$(2) \
+		ZOTERO_API_KEY=$(ZOTERO_API_KEY) \
+		KARBONI_DATA_PATH=$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache \
 		KARBONI_DATABASE_URL=sqlite:///$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache/library.sqlite \
 		karboni init
 	@ZOTERO_LIBRARY_PREFIX=groups \
@@ -35,7 +38,7 @@ define generate-fixture
 		KARBONI_DATA_PATH=$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache \
 		KARBONI_DATABASE_URL=sqlite:///$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache/library.sqlite \
 		karboni sync $(FIXTURES_KARBONI_SYNC_OPTIONS)
-	@sqlite3 $(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache/library.sqlite .dump > $(FIXTURES_DIR)/$(1)/cache/library.sql
+	@python -c "import sqlite3; print('\n'.join(sqlite3.connect('$(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache/library.sqlite').iterdump()))" > $(FIXTURES_DIR)/$(1)/cache/library.sql
 	@echo "Created $(FIXTURES_DIR)/$(1)/cache/library.sql"
 	@rm -f $(FIXTURES_GENERATION_TMP_DIR)/$(1)/cache/library.sqlite
 	@echo "Fixtures '$(1)' generated successfully"
