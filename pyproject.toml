@@ -101,10 +101,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build]
 artifacts = [
-    "*.mo",
+    "/src/**/*.mo",
 ]
 exclude = [
     ".git-blame-ignore-revs",
+    ".github",
 ]
 
 [tool.hatch.build.hooks.custom]

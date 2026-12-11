@@ -10,6 +10,10 @@ Bug fixes:
 
 - Fix "missing value" filters not working (regression from 1.4.0alpha0).
 
+Other changes:
+
+- Exclude irrelevant files from hatch builds.
+
 
 ## 1.4.0alpha1 (2026-12-11)
 
@@ -67,6 +71,7 @@ Other changes:
 - Add explicit SQLAlchemy dependency. Fixes [#40](https://github.com/whiskyechobravo/kerko/issues/40).
 - Move Babel configuration from `babel.cfg` to `pyproject.toml`.
 - Fix minor lint issues.
+- Replace pre-commit with prek.
 
 Breaking changes:
 
@@ -97,7 +102,6 @@ Breaking changes:
     - `kerko.specs.PageSpec.__init__()`
     - `kerko.specs.ScopeSpec.__init__()`
     - `kerko.specs.SortSpec.__init__()`
-- Development: Replace pre-commit with prek.
 
 
 ## 1.4.0alpha0 (2026-02-27)
