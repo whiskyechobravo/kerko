@@ -4,6 +4,13 @@ Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.
 
 
+## Unreleased
+
+Bug fixes:
+
+- Fix "missing value" filters not working (regression from 1.4.0alpha0).
+
+
 ## 1.4.0alpha1 (2026-12-11)
 
 New features:

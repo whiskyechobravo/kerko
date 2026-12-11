@@ -83,7 +83,9 @@ class Criteria:
 
     def has_filters(self):
         """Return `True` if criteria includes active filters."""
-        return any(self.filters.values())
+        # The empty string is a valid filter value; it selects items that have
+        # no value for the facet.
+        return any(self.filters.getlist(key) for key in self.filters.keys())
 
     def is_searching(self):
         return self.has_keywords() or self.has_filters()
@@ -144,7 +146,9 @@ class Criteria:
 
     def initialize_filters(self, initial):
         for spec in composer().facets.values():
-            values = [v for v in initial.getlist(spec.filter_key) if v.strip()]
+            # The empty string is a valid filter value (it selects items that have no value for the
+            # facet), but we reject whitespace-only values.
+            values = [v for v in initial.getlist(spec.filter_key) if v == "" or v.strip()]
             if values:
                 self.filters.setlist(spec.filter_key, values)
 
