@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from flask import Flask
-from flask_babel import Babel, Domain
+from flask_babel import Babel
 from flask_bootstrap import Bootstrap4
 
 import kerko
@@ -62,8 +62,7 @@ def _create_app(data_path: Path, url_prefix: str) -> Flask:
     app.register_blueprint(kerko.make_blueprint(), url_prefix=url_prefix)
 
     # Initialize extensions.
-    babel_domain = Domain()
-    babel = Babel(default_domain=babel_domain)
+    babel = Babel()
     babel.init_app(app)
     bootstrap = Bootstrap4()
     bootstrap.init_app(app)

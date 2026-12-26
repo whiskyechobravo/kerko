@@ -8,6 +8,7 @@ documentation.
 Changes:
 
 - Add Traditional Chinese (zh_TW) translation. Thanks to [Alan Chan](https://github.com/alanchan-io).
+- Add compatibility with Flask-Babel 5.0 (use `tzdata` instead of `pytz`).
 
 
 ## 1.4.0alpha2 (2026-12-12)

@@ -47,8 +47,8 @@ Default value: `"en"`
 
 ## `BABEL_DEFAULT_TIMEZONE`
 
-The timezone to use for user-facing times. Any timezone name supported by the
-[pytz] package should work.
+The timezone to use for user-facing times. Any timezone name from the [IANA
+time zone database] should work.
 
 Type: String <br>
 Default value: `"UTC"`
@@ -1559,7 +1559,7 @@ Default value: `0`
 [ISO 639-3]: https://iso639-3.sil.org/code_tables/639/data/all
 [Python logging documentation]: https://docs.python.org/3/library/logging.html
 [pycountry]: https://github.com/pycountry/pycountry
-[pytz]: https://pypi.org/project/pytz/
+[IANA time zone database]: https://www.iana.org/time-zones
 [Regular expression]: https://docs.python.org/3/library/re.html
 [synchronization commands]: synchronization.md#command-line-interface-cli
 [Zotero Styles Repository]: https://www.zotero.org/styles/
