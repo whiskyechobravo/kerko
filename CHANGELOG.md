@@ -3,6 +3,12 @@
 Before doing an upgrade, please check the "How to upgrade" section of the Kerko
 documentation.
 
+## 1.4.x (unreleased)
+
+Changes:
+
+- Add Traditional Chinese (zh_TW) translation. Thanks to [Alan Chan](https://github.com/alanchan-io).
+
 
 ## 1.4.0alpha2 (2026-12-12)
 
@@ -77,6 +83,7 @@ Other changes:
 - Move Babel configuration from `babel.cfg` to `pyproject.toml`.
 - Fix minor lint issues.
 - Replace pre-commit with prek.
+- Updated and polished the documentation throughout.
 
 Breaking changes:
 
