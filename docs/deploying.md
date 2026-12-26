@@ -168,7 +168,15 @@ server and [nginx] as an HTTP server and reverse proxy.
 
     [Service]
     EnvironmentFile=/home/kerko/instance/.env
-    ExecStart=/home/kerko/venv/bin/gunicorn kerko.app.wsgi:app --name kerko --user kerko --group www-data --workers 4 --log-level warning --error-logfile - --access-logfile - --bind unix:/run/kerko.sock
+    ExecStart=/home/kerko/venv/bin/gunicorn \
+        --name kerko \
+        --user kerko --group www-data \
+        --workers 4 \
+        --log-level warning \
+        --error-logfile - \
+        --access-logfile - \
+        --bind unix:/run/kerko.sock \
+        kerko.app.wsgi:app
     ExecReload=/bin/kill -s HUP $MAINPID
     ExecStop=/bin/kill -s TERM $MAINPID
     PrivateTmp=true
