@@ -1,0 +1,745 @@
+# Traditional Chinese translations for Kerko.
+# This file is distributed under the same license as the Kerko project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Kerko 1.4alpha0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 17:05-0500\n"
+"PO-Revision-Date: 2026-12-26 00:00+0800\n"
+"Last-Translator: alanchan-io\n"
+"Language: zh_TW\n"
+"Language-Team: zh_TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/kerko/codecs.py:91
+msgid "yes"
+msgstr "是"
+
+#: src/kerko/codecs.py:91
+msgid "no"
+msgstr "否"
+
+#: src/kerko/codecs.py:211
+#, python-brace-format
+msgid "In {}"
+msgstr "在 {} 中"
+
+#: src/kerko/codecs.py:212
+#, python-brace-format
+msgid "Between {} and {}"
+msgstr "介於 {} 與 {} 之間"
+
+#: src/kerko/composer.py:104 src/kerko/composer.py:112
+msgid "Everywhere"
+msgstr "所有地方"
+
+#: src/kerko/composer.py:105 src/kerko/composer.py:113
+msgid "In authors or contributors"
+msgstr "在作者或貢獻者中"
+
+#: src/kerko/composer.py:106 src/kerko/composer.py:114
+msgid "In titles"
+msgstr "在標題中"
+
+#: src/kerko/composer.py:107 src/kerko/composer.py:115
+msgid "In publication years"
+msgstr "在出版年份中"
+
+#: src/kerko/composer.py:108 src/kerko/composer.py:116
+msgid "In all fields"
+msgstr "在所有欄位中"
+
+#: src/kerko/composer.py:109 src/kerko/composer.py:117
+msgid "In documents"
+msgstr "在文件中"
+
+#: src/kerko/composer.py:121
+msgid "Search your keywords in all bibliographic record fields and in the text content of the available documents."
+msgstr "在所有書目記錄欄位及可用文件的文字內容中搜尋您的關鍵字。"
+
+#: src/kerko/composer.py:124
+msgid "Search your keywords in author or contributor names."
+msgstr "在作者或貢獻者姓名中搜尋您的關鍵字。"
+
+#: src/kerko/composer.py:125
+msgid "Search your keywords in titles."
+msgstr "在標題中搜尋您的關鍵字。"
+
+#: src/kerko/composer.py:127
+#, python-format
+msgid "Search a specific publication year (you may use the <strong>%(or_op)s</strong> operator with your keywords to find records having different publication years, e.g., <code>2020 %(or_op)s 2021</code>)."
+msgstr "搜尋特定出版年份（您可以在關鍵字中使用 <strong>%(or_op)s</strong> 運算子，找出不同出版年份的記錄，例如 <code>2020 %(or_op)s 2021</code>）。"
+
+#: src/kerko/composer.py:130 src/kerko/searcher.py:109
+#: src/kerko/templates/kerko/_search-help.html.jinja2:38
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
+msgid "OR"
+msgstr "OR"
+
+#: src/kerko/composer.py:132
+msgid "Search your keywords in all bibliographic record fields."
+msgstr "在所有書目記錄欄位中搜尋您的關鍵字。"
+
+#: src/kerko/composer.py:133
+msgid "Search your keywords in the text content of the available documents."
+msgstr "在可用文件的文字內容中搜尋您的關鍵字。"
+
+#: src/kerko/composer.py:617
+msgid "Topic"
+msgstr "主題"
+
+#: src/kerko/composer.py:633 src/kerko/templates/kerko/item.html.jinja2:125
+msgid "Resource type"
+msgstr "資源類型"
+
+#: src/kerko/composer.py:647
+msgid "Publication year"
+msgstr "出版年份"
+
+#: src/kerko/composer.py:648
+msgid "Unknown"
+msgstr "未知"
+
+#: src/kerko/composer.py:658
+msgid "Resource language"
+msgstr "資源語言"
+
+#: src/kerko/composer.py:670
+msgid "Online resource"
+msgstr "線上資源"
+
+#: src/kerko/composer.py:701
+msgid "Relevance"
+msgstr "相關性"
+
+#: src/kerko/composer.py:712
+msgid "Recently added"
+msgstr "最近新增"
+
+#: src/kerko/composer.py:732
+msgid "Newest first"
+msgstr "最新優先"
+
+#: src/kerko/composer.py:750
+msgid "Oldest first"
+msgstr "最舊優先"
+
+#: src/kerko/composer.py:763
+msgid "Author A-Z"
+msgstr "作者 A-Z"
+
+#: src/kerko/composer.py:776
+msgid "Author Z-A"
+msgstr "作者 Z-A"
+
+#: src/kerko/composer.py:794
+msgid "Title A-Z"
+msgstr "標題 A-Z"
+
+#: src/kerko/composer.py:807
+msgid "Title Z-A"
+msgstr "標題 Z-A"
+
+#: src/kerko/composer.py:841
+msgid "RIS"
+msgstr "RIS"
+
+#: src/kerko/composer.py:843
+msgid "Recommended format for most reference management software"
+msgstr "大多數參考文獻管理軟體的建議格式"
+
+#: src/kerko/composer.py:852
+msgid "BibTeX"
+msgstr "BibTeX"
+
+#: src/kerko/composer.py:854
+msgid "Recommended format for BibTeX-specific software"
+msgstr "BibTeX 專用軟體的建議格式"
+
+#: src/kerko/composer.py:873
+msgid "Cites"
+msgstr "引用"
+
+#: src/kerko/composer.py:879
+msgid "Cited by"
+msgstr "被引用"
+
+#: src/kerko/composer.py:887
+msgid "Related"
+msgstr "相關"
+
+#: src/kerko/searcher.py:108
+#: src/kerko/templates/kerko/_search-help.html.jinja2:37
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
+msgid "AND"
+msgstr "AND"
+
+#: src/kerko/searcher.py:110
+#: src/kerko/templates/kerko/_search-help.html.jinja2:39
+msgid "NOT"
+msgstr "NOT"
+
+#: src/kerko/app/templates/kerkoapp/400.html.jinja2:1
+msgid "Bad request"
+msgstr "錯誤的請求"
+
+#: src/kerko/app/templates/kerkoapp/400.html.jinja2:5
+msgid "The browser (or a proxy) sent a request that this site could not understand."
+msgstr "瀏覽器（或代理伺服器）傳送了本站無法理解的請求。"
+
+#: src/kerko/app/templates/kerkoapp/403.html.jinja2:1
+msgid "Access denied"
+msgstr "拒絕存取"
+
+#: src/kerko/app/templates/kerkoapp/403.html.jinja2:5
+msgid "Access to the required page is not authorized."
+msgstr "未獲授權存取所要求的頁面。"
+
+#: src/kerko/app/templates/kerkoapp/404.html.jinja2:1
+msgid "Page not found"
+msgstr "找不到頁面"
+
+#: src/kerko/app/templates/kerkoapp/404.html.jinja2:5
+#, fuzzy
+msgid "The required page does not exist or has moved."
+msgstr "所要求的頁面不存在或已移動。"
+
+#: src/kerko/app/templates/kerkoapp/404.html.jinja2:6
+#, python-format
+msgid "You might want to use our <a href=\"%(url)s\">search engine</a> to try finding the desired resource."
+msgstr "您可以試著使用我們的<a href=\"%(url)s\">搜尋引擎</a>尋找所需的資源。"
+
+#: src/kerko/app/templates/kerkoapp/500.html.jinja2:1
+msgid "Internal server error"
+msgstr "伺服器內部錯誤"
+
+#: src/kerko/app/templates/kerkoapp/500.html.jinja2:5
+msgid "The required page could not be loaded because of an internal server error. Please try again later. If the error persists, please contact the site's administrators."
+msgstr "因伺服器內部錯誤，無法載入所要求的頁面。請稍後再試一次。若錯誤持續，請聯絡網站管理員。"
+
+#: src/kerko/app/templates/kerkoapp/503.html.jinja2:1
+msgid "Service unavailable"
+msgstr "服務無法使用"
+
+#: src/kerko/app/templates/kerkoapp/503.html.jinja2:5
+msgid "The service is temporarily unavailable. Please try again later."
+msgstr "服務暫時無法使用。請稍後再試一次。"
+
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:15
+#, python-brace-format
+msgid "Remove the '{}' search term"
+msgstr "移除搜尋詞「{}」"
+
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:28
+msgid "None of your search criteria could be recognized."
+msgstr "無法辨識您的任何搜尋條件。"
+
+#: src/kerko/templates/kerko/_breadbox.html.jinja2:29
+#: src/kerko/templates/kerko/_search-help.html.jinja2:22
+#: src/kerko/templates/kerko/search.html.jinja2:50
+msgid "Reset search"
+msgstr "重設搜尋"
+
+#: src/kerko/templates/kerko/_breadcrumb.html.jinja2:42
+msgid "Breadcrumb"
+msgstr "麵包屑導覽"
+
+#: src/kerko/templates/kerko/_collapse.html.jinja2:6
+msgid "Show more"
+msgstr "顯示更多"
+
+#: src/kerko/templates/kerko/_collapse.html.jinja2:9
+msgid "Show less"
+msgstr "顯示更少"
+
+#: src/kerko/templates/kerko/_facet_field.html.jinja2:8
+#, python-brace-format
+msgid "Search with the '{}' filter"
+msgstr "以「{}」篩選條件搜尋"
+
+#: src/kerko/templates/kerko/_facets.html.jinja2:11
+#, python-brace-format
+msgid "Add the '{}' filter"
+msgstr "新增「{}」篩選條件"
+
+#: src/kerko/templates/kerko/_facets.html.jinja2:13
+#, python-brace-format
+msgid "Remove the '{}' filter"
+msgstr "移除「{}」篩選條件"
+
+#: src/kerko/templates/kerko/_facets.html.jinja2:18
+msgid "Expand subfilters"
+msgstr "展開子篩選條件"
+
+#: src/kerko/templates/kerko/_facets.html.jinja2:20
+msgid "Collapse subfilters"
+msgstr "收合子篩選條件"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:5
+msgid "Previous page"
+msgstr "上一頁"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:13
+msgid "Next page"
+msgstr "下一頁"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
+#, python-format
+msgid "Page %(page_num)s"
+msgstr "第 %(page_num)s 頁"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
+msgid "Current page"
+msgstr "目前頁面"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:20
+msgid "Last page"
+msgstr "最後一頁"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:46
+msgid "Search results pagination"
+msgstr "搜尋結果分頁"
+
+#: src/kerko/templates/kerko/_pager.html.jinja2:89
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "第 %(current)s 頁，共 %(total)s 頁"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:8
+#: src/kerko/templates/kerko/item.html.jinja2:279
+msgid "Preferences"
+msgstr "偏好設定"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:9
+#: src/kerko/templates/kerko/_preferences.html.jinja2:41
+msgid "Close preferences"
+msgstr "關閉偏好設定"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:22
+#: src/kerko/templates/kerko/_preferences.html.jinja2:32
+#, python-brace-format
+msgid "\"{}\" button"
+msgstr "「{}」按鈕"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:22
+#: src/kerko/templates/kerko/_preferences.html.jinja2:24
+#: src/kerko/templates/kerko/item.html.jinja2:111
+msgid "Open in Zotero"
+msgstr "在 Zotero 中開啟"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:24
+#, python-brace-format
+msgid "Show or hide the \"{}\" button on full bibliographic record pages. This button allows you to open the record in the Zotero application. It might be useful only if you have the Zotero application installed on your device, and if you were granted access to the Zotero library that holds the record."
+msgstr "在完整書目記錄頁面上顯示或隱藏「{}」按鈕。此按鈕可讓您在 Zotero 應用程式中開啟記錄。僅當您的裝置已安裝 Zotero 應用程式，且您獲准存取保存該記錄的 Zotero 資料庫時，才可能有用。"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:32
+#: src/kerko/templates/kerko/_preferences.html.jinja2:34
+#: src/kerko/templates/kerko/item.html.jinja2:116
+msgid "View on zotero.org"
+msgstr "在 zotero.org 上檢視"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:34
+#, python-brace-format
+msgid "Show or hide the \"{}\" button on full bibliographic record pages. This button allows you to view the record on zotero.org. It might be useful only if you were granted access to the Zotero library that holds the record."
+msgstr "在完整書目記錄頁面上顯示或隱藏「{}」按鈕。此按鈕可讓您在 zotero.org 上檢視記錄。僅當您獲准存取保存該記錄的 Zotero 資料庫時，才可能有用。"
+
+#: src/kerko/templates/kerko/_preferences.html.jinja2:41
+#: src/kerko/templates/kerko/_search-help.html.jinja2:74
+#: src/kerko/templates/kerko/search.html.jinja2:203
+msgid "Close"
+msgstr "關閉"
+
+#: src/kerko/templates/kerko/_search-form.html.jinja2:8
+msgid "Search within results for..."
+msgstr "在結果中搜尋…"
+
+#: src/kerko/templates/kerko/_search-form.html.jinja2:8
+msgid "Search for..."
+msgstr "搜尋…"
+
+#: src/kerko/templates/kerko/_search-form.html.jinja2:15
+msgid "Search in..."
+msgstr "搜尋範圍…"
+
+#: src/kerko/templates/kerko/_search-form.html.jinja2:19
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#: src/kerko/templates/kerko/_search-help.html.jinja2:18
+#: src/kerko/templates/kerko/_search-help.html.jinja2:67
+#: src/kerko/templates/kerko/search.html.jinja2:30
+msgid "Search"
+msgstr "搜尋"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:8
+#: src/kerko/templates/kerko/search.html.jinja2:37
+msgid "Help"
+msgstr "說明"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:9
+#: src/kerko/templates/kerko/_search-help.html.jinja2:74
+msgid "Close Help panel"
+msgstr "關閉說明面板"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#, python-brace-format
+msgid "The search interface is made of three sections: <strong>{}</strong>, <strong>{}</strong>, and <strong>{}</strong>. These are described in detail below."
+msgstr "搜尋介面由三個部分組成：<strong>{}</strong>、<strong>{}</strong> 與 <strong>{}</strong>。以下詳細說明。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#: src/kerko/templates/kerko/_search-help.html.jinja2:49
+#: src/kerko/templates/kerko/_search-help.html.jinja2:68
+#: src/kerko/templates/kerko/search.html.jinja2:43
+#: src/kerko/templates/kerko/search.html.jinja2:182
+#: src/kerko/templates/kerko/search.html.jinja2:194
+msgid "Explore"
+msgstr "探索"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:16
+#: src/kerko/templates/kerko/_search-help.html.jinja2:57
+msgid "Results"
+msgstr "結果"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:17
+#, python-brace-format
+msgid "You may start searching either from the <strong>{}</strong> section or from the <strong>{}</strong> section."
+msgstr "您可以從 <strong>{}</strong> 部分或 <strong>{}</strong> 部分開始搜尋。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:19
+msgid "This section shows your current search criteria and allows you to submit keywords to search in the bibliography."
+msgstr "此部分顯示您目前的搜尋條件，並讓您提交關鍵字在書目中搜尋。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:21
+msgid "Each new submission adds the entered keywords to the list of search criteria."
+msgstr "每次新提交都會將輸入的關鍵字加入搜尋條件清單。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:22
+#, python-brace-format
+msgid "To start a new search instead of adding keywords to the current search, use the <strong>{}</strong> button, then enter your new keywords."
+msgstr "若要開始新的搜尋而非將關鍵字加入目前搜尋，請使用 <strong>{}</strong> 按鈕，然後輸入新的關鍵字。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:23
+msgid "To replace an already submitted keyword, first remove it by unchecking its checkbox, then submit a new keyword."
+msgstr "若要取代已提交的關鍵字，請先取消勾選其核取方塊將其移除，然後提交新的關鍵字。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:25
+msgid "You may control the extent of your search by selecting where to search. The options are:"
+msgstr "您可以選擇搜尋範圍來控制搜尋的廣度。選項如下："
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:29
+msgid ": "
+msgstr "："
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:35
+msgid "You may use boolean operators with your keywords. For instance:"
+msgstr "您可以在關鍵字中使用布林運算子。例如："
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:37
+#, python-brace-format
+msgid "<strong>{and_op}</strong>: Finds entries that contain all specified terms. This is the default relation between terms when no operator is specified, e.g., <code>a b</code> is the same as <code>a {and_op} b</code>."
+msgstr "<strong>{and_op}</strong>：找出包含所有指定詞彙的條目。這是未指定運算子時詞彙之間的預設關係，例如 <code>a b</code> 與 <code>a {and_op} b</code> 相同。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:38
+#, python-brace-format
+msgid "<strong>{or_op}</strong>: Finds entries that contain any of the specified terms, e.g., <code>a {or_op} b</code>."
+msgstr "<strong>{or_op}</strong>：找出包含任一指定詞彙的條目，例如 <code>a {or_op} b</code>。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:39
+#, python-brace-format
+msgid "<strong>{not_op}</strong>: Excludes entries that contain the specified terms, e.g., <code>{not_op} a</code>."
+msgstr "<strong>{not_op}</strong>：排除包含指定詞彙的條目，例如 <code>{not_op} a</code>。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:40
+msgid "Boolean operators must be entered in UPPERCASE."
+msgstr "布林運算子必須以大寫輸入。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:43
+#, python-brace-format
+msgid "You may use logical groupings (with parentheses) to eliminate ambiguities when using multiple boolean operators, e.g., <code>(a {or_op} b) {and_op} c</code>."
+msgstr "使用多個布林運算子時，您可以使用邏輯分組（括號）消除歧義，例如 <code>(a {or_op} b) {and_op} c</code>。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:44
+msgid "You may require exact sequences of words (with double quotes), e.g., <code>\"a b c\"</code>. The default difference between word positions is 1, meaning that an entry will match if it contains the words next to each other, but a different maximum distance may be specified (with the tilde character), e.g., <code>\"web search\"~2</code> allows up to 1 word between <code>web</code> and <code>search</code>, meaning it could match <code>web site search</code> as well as <code>web search</code>."
+msgstr "您可以要求詞彙的確切順序（使用雙引號），例如 <code>\"a b c\"</code>。詞彙位置的預設差異為 1，表示條目包含相鄰的詞彙即符合；但可以指定不同的最大距離（使用波浪號），例如 <code>\"web search\"~2</code> 允許 <code>web</code> 與 <code>search</code> 之間最多有 1 個詞彙，表示它也可以符合 <code>web site search</code> 以及 <code>web search</code>。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:45
+msgid "You may specify that some words are more important than others (with the caret), e.g., <code>faceted^2 search browsing^0.5</code> specifies that <code>faceted</code> is twice as important as <code>search</code> when computing the relevance score of the results, while <code>browsing</code> is half as important. Such term boosting may be applied to a logical grouping, e.g., <code>(a b)^3 c</code>."
+msgstr "您可以指定某些詞彙比其他詞彙更重要（使用插入符號），例如 <code>faceted^2 search browsing^0.5</code> 表示在計算結果相關性分數時，<code>faceted</code> 的重要性是 <code>search</code> 的兩倍，而 <code>browsing</code> 則是一半。這種詞彙加權也可以套用到邏輯分組，例如 <code>(a b)^3 c</code>。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:46
+msgid "Keyword search is case-insentitive, accents are folded, and punctuation is ignored."
+msgstr "關鍵字搜尋不區分大小寫，重音符號會被摺疊，標點符號會被忽略。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:47
+msgid "Stemming is performed on terms from most text fields, e.g., title, abstract, notes. Words are thus reduced to their root form, saving you from having to specify all variants of a word when searching, e.g., terms such as <code>search</code>, <code>searches</code>, and <code>searching</code> all produce the same results. Stemming is <em>not</em> applied to text in name fields, e.g., authors/contributors, publisher, publication."
+msgstr "大多數文字欄位（例如標題、摘要、備註）中的詞彙會進行詞幹還原。詞彙因此會被還原為其詞根形式，讓您在搜尋時不必指定詞彙的所有變體，例如 <code>search</code>、<code>searches</code> 與 <code>searching</code> 都會產生相同的結果。詞幹還原<em>不</em>套用到名稱欄位中的文字，例如作者/貢獻者、出版者、出版品。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:50
+msgid "This section allows you to explore categories associated with the references."
+msgstr "此部分讓您探索與參考文獻相關聯的類別。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:52
+msgid "Categories can be used to filter your search. Check a category to add it to your search criteria and narrow your search. Your search results will then only show entries that are associated with that category."
+msgstr "類別可用來篩選您的搜尋。勾選一個類別，將其加入搜尋條件並縮小搜尋範圍。您的搜尋結果之後只會顯示與該類別相關聯的條目。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:53
+msgid "Uncheck a category to remove it from your search criteria and broaden your search results."
+msgstr "取消勾選類別，將其從搜尋條件中移除並擴大搜尋結果。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:54
+msgid "The numbers shown next to the categories indicate how many entries are associated with each category in the current set of results. Those numbers will vary based on your search criteria to always describe the current set of results. Likewise, categories and whole facets will disappear when the result set has no entry associated to them."
+msgstr "類別旁顯示的數字表示目前結果集中與每個類別相關聯的條目數量。這些數字會依您的搜尋條件而變化，始終描述目前的結果集。同樣地，當結果集中沒有條目與某些類別及整個面向相關聯時，它們會消失。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:55
+#, python-brace-format
+msgid "An arrow icon ({}) appearing next to a category indicates that subcategories are available. You may press it to expand a list of more specific categories. You may press it again later to collapse the list. Expanding or collapsing subcategories will not change your current search; this allows you to quickly explore a hierarchy of categories if desired."
+msgstr "類別旁出現的箭頭圖示（{}）表示有子類別可用。您可以按一下它展開更具體類別的清單。之後可以再按一次收合清單。展開或收合子類別不會變更您目前的搜尋；這讓您在需要時快速探索類別階層。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:58
+#, python-brace-format
+msgid "This section shows the search results. When no search criteria has been given, it shows the full content of the bibliography (up to {page_len} entries per page)."
+msgstr "此部分顯示搜尋結果。未提供搜尋條件時，它會顯示書目的完整內容（每頁最多 {page_len} 個條目）。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:60
+msgid "Each entry of the results list is a link to its full bibliographic record. From the bibliographic record view, you may continue exploring the search results by going to previous or following records in your search results, or you may return to the list of results."
+msgstr "結果清單中的每個條目都是連向其完整書目記錄的連結。在書目記錄檢視中，您可以前往搜尋結果中的上一筆或下一筆記錄繼續探索，或返回結果清單。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:61
+msgid "Additional links, such as <strong>Read document</strong> or <strong>View on <em>[website name]</em></strong>, may appear under a result. These give you quick access to the resource. Those links will also be available in the full bibliographic record."
+msgstr "結果下方可能會出現其他連結，例如 <strong>閱讀文件</strong> 或 <strong>在 <em>[網站名稱]</em> 上檢視</strong>。這些連結讓您快速存取資源。這些連結在完整書目記錄中也可用。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:63
+msgid "The <strong>Abstracts</strong> button lets you toggle the display of abstracts within the list of search results. Enabling abstracts, however, will have no effect on results for which no abstract is available."
+msgstr "<strong>摘要</strong>按鈕讓您切換搜尋結果清單中摘要的顯示。不過，啟用摘要對沒有摘要的結果不會有任何影響。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:66
+msgid "Various options are provided to let you sort the search results. One of them is the <strong>Relevance</strong> option, which ranks the results from most relevant to least relevant. The score used for ranking takes into account word frequencies as well as the fields where they appear. For instance, if a search term occurs frequently in an entry or is one of very few terms used in that entry, that entry will probably rank higher than another where the search term occurs less frequently or where lots of other words also occur. Likewise, a search term will have more effect on the scores if it is rare in the whole bibliography than if it is very common. Also, if a search term appears in, e.g., the title of an entry, it will have more effect on the score of that entry than if it appeared in a less important field such as the abstract."
+msgstr "提供了多種選項讓您排序搜尋結果。其中之一是<strong>相關性</strong>選項，它將結果從最相關到最不相關排序。用於排序的分數會考慮詞彙頻率及其出現的欄位。例如，若搜尋詞彙在條目中經常出現，或是該條目使用的少數詞彙之一，該條目可能比搜尋詞彙出現較少或同時出現許多其他詞彙的條目排名更高。同樣地，若搜尋詞彙在整個書目中罕見，它對分數的影響會比非常常見時更大。此外，若搜尋詞彙出現在條目的標題中，它對該條目分數的影響會比出現在摘要等較不重要的欄位時更大。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:67
+#, python-brace-format
+msgid "The <strong>Relevance</strong> sort is only available after keywords have been submitted using the <strong>{search}</strong> section."
+msgstr "<strong>相關性</strong>排序僅在使用 <strong>{search}</strong> 部分提交關鍵字後可用。"
+
+#: src/kerko/templates/kerko/_search-help.html.jinja2:68
+#, python-brace-format
+msgid "Categories selected in the <strong>{explore}</strong> section have no effect on the relevance score. Their only effect is to filter the list of results."
+msgstr "在 <strong>{explore}</strong> 部分選取的類別對相關性分數沒有影響。它們唯一的作用是篩選結果清單。"
+
+#: src/kerko/templates/kerko/_search-result.html.jinja2:14
+msgid "View details"
+msgstr "檢視詳細資料"
+
+#: src/kerko/templates/kerko/_search-result.html.jinja2:46
+#: src/kerko/templates/kerko/item.html.jinja2:67
+msgid "Read documents"
+msgstr "閱讀文件"
+
+#: src/kerko/templates/kerko/_search-result.html.jinja2:59
+#: src/kerko/templates/kerko/item.html.jinja2:80
+#, python-brace-format
+msgid "Read '{}'"
+msgstr "閱讀「{}」"
+
+#: src/kerko/templates/kerko/_search-result.html.jinja2:60
+#: src/kerko/templates/kerko/item.html.jinja2:81
+msgid "Read document"
+msgstr "閱讀文件"
+
+#: src/kerko/templates/kerko/_search-result.html.jinja2:66
+#, python-brace-format
+msgid "View on {}"
+msgstr "在 {} 上檢視"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:4
+#, python-brace-format
+msgid "Sort by {sort_option}"
+msgstr "依 {sort_option} 排序"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:5
+msgid "Current sort"
+msgstr "目前排序"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:10
+msgid "Sort by..."
+msgstr "排序方式…"
+
+#: src/kerko/templates/kerko/_sorter.html.jinja2:11
+#, python-brace-format
+msgid "Sort by: {sort_option}"
+msgstr "排序方式：{sort_option}"
+
+#: src/kerko/templates/kerko/item.html.jinja2:40
+msgid "Permanent link to this bibliographic record"
+msgstr "此書目記錄的永久連結"
+
+#: src/kerko/templates/kerko/item.html.jinja2:88
+msgid "Print this record"
+msgstr "列印此記錄"
+
+#: src/kerko/templates/kerko/item.html.jinja2:96
+#: src/kerko/templates/kerko/search.html.jinja2:133
+#, python-format
+msgid "Download this record"
+msgid_plural "Download %(count_formatted)s records"
+msgstr[0] "下載 %(count_formatted)s 筆記錄"
+
+#: src/kerko/templates/kerko/item.html.jinja2:100
+#: src/kerko/templates/kerko/search.html.jinja2:137
+#, python-brace-format
+msgid "Download in {download_option} format"
+msgstr "以 {download_option} 格式下載"
+
+#: src/kerko/templates/kerko/item.html.jinja2:125
+#, python-brace-format
+msgid "Search the '{}' resource type"
+msgstr "搜尋「{}」資源類型"
+
+#: src/kerko/templates/kerko/item.html.jinja2:130
+msgid "Author/contributor"
+msgid_plural "Authors/contributors"
+msgstr[0] "作者/貢獻者"
+
+#: src/kerko/templates/kerko/item.html.jinja2:135
+#, python-brace-format
+msgid "Search '{}'"
+msgstr "搜尋「{}」"
+
+#: src/kerko/templates/kerko/item.html.jinja2:172
+msgid "Link"
+msgid_plural "Links"
+msgstr[0] "連結"
+
+#: src/kerko/templates/kerko/item.html.jinja2:184
+msgid "Notes"
+msgstr "備註"
+
+#: src/kerko/templates/kerko/item.html.jinja2:187
+msgid "Citation"
+msgstr "引用"
+
+#: src/kerko/templates/kerko/item.html.jinja2:199
+msgid "Document"
+msgid_plural "Documents"
+msgstr[0] "文件"
+
+#: src/kerko/templates/kerko/item.html.jinja2:211
+msgid "Link to this record"
+msgstr "此記錄的連結"
+
+#: src/kerko/templates/kerko/item.html.jinja2:227
+msgid "Relations"
+msgstr "關係"
+
+#: src/kerko/templates/kerko/item.html.jinja2:269
+#: src/kerko/templates/kerko/search.html.jinja2:158
+#, python-format
+msgid "Processing time: %(time)s seconds"
+msgstr "處理時間：%(time)s 秒"
+
+#: src/kerko/templates/kerko/item.html.jinja2:295 src/kerko/views/search.py:98
+#: src/kerko/views/search.py:184
+msgid "Full bibliography"
+msgstr "完整書目"
+
+#: src/kerko/templates/kerko/layout.html.jinja2:43
+msgid "Toggle navigation"
+msgstr "切換導覽"
+
+#: src/kerko/templates/kerko/layout.html.jinja2:82
+msgid "Remove this message"
+msgstr "移除此訊息"
+
+#: src/kerko/templates/kerko/layout.html.jinja2:110
+#, python-brace-format
+msgid "Powered by {zotero} and {kerko}."
+msgstr "由 {zotero} 與 {kerko} 提供技術支援。"
+
+#: src/kerko/templates/kerko/search-item.html.jinja2:12
+#: src/kerko/templates/kerko/search.html.jinja2:18
+#: src/kerko/templates/kerko/search.html.jinja2:28 src/kerko/views/search.py:96
+msgid "Your search"
+msgstr "您的搜尋"
+
+#: src/kerko/templates/kerko/search-item.html.jinja2:26
+msgid "Return to list of results"
+msgstr "返回結果清單"
+
+#: src/kerko/templates/kerko/search.html.jinja2:9
+msgid "Hide abstracts"
+msgstr "隱藏摘要"
+
+#: src/kerko/templates/kerko/search.html.jinja2:9
+msgid "Show abstracts"
+msgstr "顯示摘要"
+
+#: src/kerko/templates/kerko/search.html.jinja2:77
+#, python-format
+msgid "%(count_formatted)s resource"
+msgid_plural "%(count_formatted)s resources"
+msgstr[0] "%(count_formatted)s 個資源"
+
+#: src/kerko/templates/kerko/search.html.jinja2:102
+msgid "Abstracts"
+msgstr "摘要"
+
+#: src/kerko/templates/kerko/search.html.jinja2:125
+#, python-format
+msgid "Print this citation"
+msgid_plural "Print %(count_formatted)s citations"
+msgstr[0] "列印 %(count_formatted)s 筆引用"
+
+#: src/kerko/templates/kerko/search.html.jinja2:161
+#, fuzzy, python-format
+msgid "Last update: %(when)s"
+msgstr "上次更新：%(when)s"
+
+#: src/kerko/templates/kerko/search.html.jinja2:167
+msgid "Suggestions:"
+msgstr "建議："
+
+#: src/kerko/templates/kerko/search.html.jinja2:169
+msgid "Make sure that all words are spelled correctly."
+msgstr "請確認所有詞彙拼寫正確。"
+
+#: src/kerko/templates/kerko/search.html.jinja2:170
+msgid "Try different words."
+msgstr "試試不同的詞彙。"
+
+#: src/kerko/templates/kerko/search.html.jinja2:171
+msgid "Try more general terms."
+msgstr "試試更一般的詞彙。"
+
+#: src/kerko/templates/kerko/search.html.jinja2:195
+#: src/kerko/templates/kerko/search.html.jinja2:203
+msgid "Close Explore panel"
+msgstr "關閉探索面板"
+
+#: src/kerko/views/routes.py:133 src/kerko/views/search.py:243
+msgid "Custom feed"
+msgstr "自訂摘要來源"
+
+#: src/kerko/views/routes.py:135 src/kerko/views/search.py:245
+msgid "Main feed"
+msgstr "主要摘要來源"
+
+#: src/kerko/views/routes.py:266
+msgid "The document you have requested has been removed. Please check below for the latest documents available."
+msgstr "您要求的文件已被移除。請在下方查看最新可用的文件。"
+
+#: src/kerko/views/search.py:41
+msgid "Your search did not match any resources"
+msgstr "您的搜尋沒有符合任何資源"
+
+#: src/kerko/views/search.py:182
+msgid "Result"
+msgid_plural "Results"
+msgstr[0] "結果"
+
+#: src/kerko/views/search.py:242
+msgid "Custom feed based on your search"
+msgstr "根據您的搜尋建立的自訂摘要來源"
